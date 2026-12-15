@@ -266,11 +266,13 @@ body.dark #stats-inner > div > div {
   background: #242019 !important;
 }
 
-/* topnav 버튼 (책장 상단) */
-body.dark .topbar-btn {
-  border-color: rgba(240,236,228,0.2) !important;
-  color: rgba(240,236,228,0.7) !important;
-}
+/* topnav 버튼은 --ink-* 램프를 쓰므로 다크 모드 덮어쓰기가 필요 없다.
+   다만 다크 테마의 --accent(#5a7aa8) 위에 흰 글자는 대비가 4.4:1 로 기준(4.5)
+   아래다. 어두운 화면의 주동작은 밝은 면에 어두운 글자가 맞다. */
+body.dark .topbar-btn--accent,
+body.dark .lt-box .btn-solid { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-page); }
+body.dark .topbar-btn--accent:hover,
+body.dark .lt-box .btn-solid:hover { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-page); opacity: .9; }
 
 /* 스터디 앞면 카드 */
 body.dark .card__word { color: #f0ece4 !important; }
@@ -324,7 +326,7 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   }
   .dock__btn:hover { background: var(--bg-input); }
   .dock__btn--active { background: var(--gold-bg); }
-  .dock__btn span:first-child { font-size: 26px !important; width: 30px !important; text-align: center; }
+  .dock__ic { width: 24px !important; height: 24px !important; }
   .dock__btn span:last-child { font-size: 16px !important; }
 
   /* 상세 화면(단어 목록·암기 카드 등)은 사이드바를 그리지 않는다. 그런데 왼쪽
@@ -421,7 +423,8 @@ body { word-break: keep-all; overflow-wrap: break-word; }
   .auth-feat .ic { font-size: 20px; width: 26px; text-align: center; flex-shrink: 0; }
   /* PC: 사이드바 하단 액션 영역 (관리/Premium/알림/앱소개/My) */
   .dock-bottom { display: flex !important; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--ink-07); }
-  .dock-mini { background: none; border: none; border-radius: 10px; padding: 11px 14px; font-family: var(--font-body); font-size: 13.5px; font-weight: 600; color: var(--ink-60); cursor: pointer; text-align: left; transition: background .15s; }
+  .dock-mini { display: flex; align-items: center; gap: 12px; position: relative; background: none; border: none; border-radius: 10px; padding: 12px 14px; font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-60); cursor: pointer; text-align: left; transition: background .15s ease, color .15s ease; }
+  .dock-mini:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
   .dock-mini:hover { background: var(--bg-input); }
   .dock-mini--accent { color: var(--accent); }
   /* PC에선 책장 상단 우측 버튼(관리/My 등) 숨김 — 사이드바 하단으로 이동 */
@@ -443,7 +446,8 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .topnav__title { font-size: 13px; color: var(--ink-60); letter-spacing: -0.02em; }
 .topnav__right { font-size: 16px; cursor: pointer; padding: 4px 0 4px 8px; }
 .dock { position: fixed; bottom: 0; left: 50%; transform: translateX(-50%); width: 100%; max-width: 430px; height: 80px; display: flex; justify-content: space-around; align-items: flex-start; padding-top: 12px; background: rgba(247,242,234,0.82); border-top: 1px solid var(--hairline); backdrop-filter: blur(24px) saturate(1.4); -webkit-backdrop-filter: blur(24px) saturate(1.4); box-shadow: 0 -8px 24px rgba(40,25,10,0.05); z-index: 20; }
-.dock__btn { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px 20px; font-size: 10px; color: var(--ink-40); background: none; border: none; font-family: var(--font-body); }
+.dock__btn { display: flex; flex-direction: column; align-items: center; gap: 4px; cursor: pointer; padding: 4px 20px; font-size: 10px; color: var(--ink-40); background: none; border: none; font-family: var(--font-body); transition: color .15s ease; }
+.dock__ic { position: relative; display: flex; align-items: center; justify-content: center; width: 24px; height: 24px; }
 .dock__btn--active { color: var(--accent); }
 button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-row:active, .page-row:active, .chip:active {
   opacity: 0.6 !important;
@@ -452,7 +456,6 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 }
 .btn:active { filter: brightness(0.88); transform: scale(0.98); transition: transform 0.05s, filter 0.05s; }
 .ox-btn:active { filter: brightness(0.85); transform: scale(0.96); transition: transform 0.05s, filter 0.05s; }
-.dock__glyph { font-family: var(--font-display); font-size: 22px; line-height: 1; letter-spacing: -0.04em; }
 .btn { width: 100%; padding: 15px 14px; border-radius: 13px; font-family: var(--font-body); font-weight: 600; font-size: 15px; cursor: pointer; border: none; text-align: center; letter-spacing: -0.01em; transition: transform .12s ease, box-shadow .18s ease, filter .12s ease; }
 .btn-solid { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0) 60%), var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(15,34,56,0.18), 0 10px 22px rgba(15,34,56,0.18); }
 @media (hover: hover) and (pointer: fine) { .btn-solid:hover { box-shadow: 0 3px 8px rgba(15,34,56,0.22), 0 14px 30px rgba(15,34,56,0.22); transform: translateY(-1px); } }
@@ -539,10 +542,29 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .dock-bottom { display: none; }
 .dock--detail { display: none; }  /* 상세화면 사이드바는 모바일에서 숨김 */
 /* 책장 상단 버튼: 항상 한 줄 — My 는 오른쪽 고정, 나머지는 넘치면 좌우 스크롤 */
-.topbar-actions { display: flex; align-items: center; gap: 6px; }
+.topbar-actions { display: flex; align-items: center; gap: 8px; }
+/* 상단바 버튼 — 전에는 다섯 개가 각자 인라인 스타일을 들고 있었고 색이
+   rgba(0,0,0,..) 로 박혀 있어서 다크 모드를 !important 로 덮어야 했다. */
+.topbar-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 8px; background: var(--bg-card); color: var(--ink-60); font-family: var(--font-body); font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
+.topbar-btn:hover { color: var(--ink-100); border-color: var(--ink-40); }
+.topbar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.topbar-btn--accent { background: var(--accent); border-color: var(--accent); color: #fff; }
+.topbar-btn--accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.topbar-btn--ink { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-card); }
+.topbar-btn--ink:hover { color: var(--bg-card); border-color: var(--ink-100); opacity: .88; }
+.topbar-btn--gold { background: var(--gold-bg); border-color: var(--ink-12); color: var(--accent); }
+.topbar-btn--gold:hover { color: var(--accent); border-color: var(--accent); }
+.topbar-btn--icon { width: 32px; padding: 0; justify-content: center; position: relative; }
+/* 안 읽은 개수 — 전에는 자리마다 #c0392b 를 따로 적어 넣었다 */
+.badge-count { display: flex; align-items: center; justify-content: center; min-width: 16px; height: 16px; padding: 0 4px; box-sizing: border-box; border-radius: 99px; background: #b23b2e; color: #fff; font-size: 9px; font-weight: 600; line-height: 1; pointer-events: none; }
+.badge-count:empty { display: none; }
+.badge-count--corner { position: absolute; top: -5px; right: -5px; }
+.badge-count--dock { position: absolute; top: -6px; right: -8px; font-size: 10px; }
+.badge-count--mini { position: absolute; top: 8px; right: 12px; }
+.ic-l { flex-shrink: 0; }
 .topbar-scroll { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; overflow-x: auto; margin-left: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
 .topbar-scroll::-webkit-scrollbar { display: none; }
-.topbar-actions .topbar-btn { flex-shrink: 0; font-size: 12px !important; padding: 6px 12px !important; }
+.topbar-actions .topbar-btn { flex-shrink: 0; }
 /* 좁은 화면: 책장 화면만 제목을 버튼 한 줄 아래로 내려 겹침 방지 —
    즐겨찾기·검색 등 다른 scr-wide 화면은 복습·명예의 전당과 같은 높이(50px) 유지 */
 @media (max-width: 640px) {
@@ -1680,7 +1702,36 @@ function TT(ko,en){ if(userNativeLang==='ko')return ko; const d=UI_XL[userNative
 // TX(ko, en, vars): 동적 값이 들어가는 이중언어 텍스트. 문장 속 {v0}·{v1}… 자리에 vars 값을 끼워 넣는다.
 // 번역 사전(UI_XL)은 영어 템플릿({v0} 포함 문자열)을 키로 조회하므로 언어마다 어순이 달라도 안전하다.
 function TX(ko,en,vars){ let s; if(userNativeLang==='ko'){ s=ko; } else { const d=UI_XL[userNativeLang]; s=(d&&d[en]!==undefined)?d[en]:en; } return String(s).replace(/\{(\w+)\}/g,(m,k)=>(vars&&vars[k]!==undefined)?String(vars[k]):m); }
-// UI_XL: ko 이외 언어의 번역 사전 — 영어 문장이 키. TT()·toast()·applyStaticI18n() 이 공용으로 사용.
+
+// ── 아이콘 한 세트 ──────────────────────────────────────────────
+// 탭바와 헤더가 이모지(📚⭐📆🏆🔍✨📖🔔)로 되어 있었다. 이모지는 기기마다
+// 다른 그림이 나오고(애플·삼성·구글이 전부 다르다), 자기 색을 들고 와서
+// 조용해야 할 크롬에서 가장 눈에 띄는 것이 되고, 크기를 맞출 수가 없다.
+// lucide 한 세트, 1.5 굵기, currentColor — 아이콘이 글자 색을 따라간다.
+const _ICONS = {
+  library:  '<rect x="3" y="3" width="8" height="18" rx="1"/><path d="M7 3v18"/><path d="M20.4 18.9c.2.5-.1 1.1-.6 1.3l-1.9.7c-.5.2-1.1-.1-1.3-.6L11.1 5.1c-.2-.5.1-1.1.6-1.3l1.9-.7c.5-.2 1.1.1 1.3.6Z"/>',
+  eye:      '<path d="M2.06 12.35a1 1 0 0 1 0-.7 10.75 10.75 0 0 1 19.88 0 1 1 0 0 1 0 .7 10.75 10.75 0 0 1-19.88 0"/><circle cx="12" cy="12" r="3"/>',
+  compass:  '<path d="m16.24 7.76-1.8 5.39a2 2 0 0 1-1.29 1.29l-5.39 1.8 1.8-5.39a2 2 0 0 1 1.29-1.29z"/><circle cx="12" cy="12" r="10"/>',
+  star:     '<path d="M12 2.6l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.42l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.95z"/>',
+  calendar: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
+  trophy:   '<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>',
+  search:   '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
+  book:     '<path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/>',
+  bell:     '<path d="M10.27 21a2 2 0 0 0 3.46 0"/><path d="M3.26 15.33A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.67C19.41 13.96 18 12.5 18 8A6 6 0 0 0 6 8c0 4.5-1.41 5.96-2.74 7.33"/>',
+  file:     '<path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M16 13H8M16 17H8M10 9H8"/>',
+  settings: '<path d="M20 7h-9M14 17H5"/><circle cx="17" cy="17" r="3"/><circle cx="7" cy="7" r="3"/>',
+  pulse:    '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
+  user:     '<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+  users:    '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
+  chevron:  '<path d="m6 9 6 6 6-6"/>',
+  award:    '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
+  plus:     '<path d="M5 12h14M12 5v14"/>',
+};
+function _ic(name, size){
+  const d = _ICONS[name]; if (!d) return '';
+  const n = size || 18;
+  return `<svg class="ic-l" width="${n}" height="${n}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+}// UI_XL: ko 이외 언어의 번역 사전 — 영어 문장이 키. TT()·toast()·applyStaticI18n() 이 공용으로 사용.
 // 사전에 없는 문장은 영어로 폴백되므로, 언어별로 부분 번역 상태여도 안전하게 동작한다.
 const UI_XL = {
   ja: {
@@ -8876,7 +8927,7 @@ async function renderOfficialPicker(){
   }).join('');
   const hasLv = list.some(b => /^Lv\.(\d+)\s*$/.test(String(b.title||'').trim()));
   if (hasLv) _ltPrefetch();
-  const testBtn = hasLv ? `<button onclick="startLevelTest('picker')" style="width:100%;margin:2px 0 10px;padding:11px;border-radius:11px;border:1.5px solid var(--accent);background:var(--gold-bg);color:var(--accent);font-size:13px;font-weight:700;font-family:var(--font-body);cursor:pointer;">🎯 ${TT('몇 레벨부터 할지 찾아드릴게요 (1분)','Find my level (1 min)')}</button>` : '';
+  const testBtn = hasLv ? `<button onclick="startLevelTest('picker')" style="width:100%;margin:2px 0 10px;padding:11px;border-radius:11px;border:1.5px solid var(--accent);background:var(--gold-bg);color:var(--accent);font-size:13px;font-weight:700;font-family:var(--font-body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;">${_ic('compass',16)}${TT('몇 레벨부터 할지 찾아드릴게요 (1분)','Find my level (1 min)')}</button>` : '';
   box.innerHTML = testBtn + `<div style="font-size:12px;color:var(--ink-60);margin:2px 0 6px;font-weight:600;">📗 ${TT('우리가 만든 단어장 — 원하는 것만 추가하세요','Our wordbooks — add the ones you want')}</div>
     <div id="official-picker-list" style="border:1px solid var(--ink-07);border-radius:12px;padding:2px 12px;max-height:230px;overflow-y:auto;">${rows}</div>`;
 }
@@ -10814,7 +10865,15 @@ function renderScanLoading(done=0, total=1) {
 
 function buildDock() {
   const tab = currentTab();
-  return `<div class="dock"><button class="dock__btn ${tab==='books'?'dock__btn--active':''}" onclick="goTab('books')"><span style="font-size:22px;line-height:1;">📚</span><span>${t('booksTab')}</span></button><button class="dock__btn ${tab==='favorites'?'dock__btn--active':''}" onclick="goTab('favorites')"><span style="font-size:22px;line-height:1;">⭐</span><span>${TT('즐겨찾기','Favorites')}</span></button><button class="dock__btn ${tab==='review'?'dock__btn--active':''}" onclick="goTab('review')" style="position:relative;"><span style="position:relative;display:inline-block;font-size:22px;line-height:1;">📆${window._reviewBadgeCount>0?`<span style="position:absolute;top:-6px;right:-8px;background:#c0392b;color:#fff;font-size:10px;font-weight:700;min-width:16px;height:16px;border-radius:99px;display:flex;align-items:center;justify-content:center;padding:0 4px;line-height:1;pointer-events:none;">${window._reviewBadgeCount}</span>`:''}</span><span>${t('review')}</span></button><button class="dock__btn ${tab==='stats'?'dock__btn--active':''}" onclick="goTab('stats')"><span style="font-size:22px;line-height:1;">🏆</span><span>${TT('명예의 전당','Hall')}</span></button><button class="dock__btn ${tab==='search'?'dock__btn--active':''}" onclick="goTab('search')"><span style="font-size:22px;line-height:1;">🔍</span><span>${t('search')}</span></button>`
+  const n = window._reviewBadgeCount;
+  const badge = (n > 0) ? `<span class="badge-count badge-count--dock">${n}</span>` : '';
+  const item = (key, icon, label, extra) => `<button class="dock__btn${tab===key?' dock__btn--active':''}" onclick="goTab('${key}')" aria-current="${tab===key?'page':'false'}"><span class="dock__ic">${_ic(icon,20)}${extra||''}</span><span>${label}</span></button>`;
+  return `<div class="dock">`
+    + item('books',     'library',  t('booksTab'))
+    + item('favorites', 'star',     TT('즐겨찾기','Favorites'))
+    + item('review',    'calendar', t('review'), badge)
+    + item('stats',     'trophy',   TT('명예의 전당','Hall'))
+    + item('search',    'search',   t('search'))
     + buildDockBottom()
     + `</div>`;
 }
@@ -10826,19 +10885,21 @@ function pcSidebar() {
 }
 
 function buildDockBottom() {
-  const ko = userNativeLang==='ko';
   const isAdmin = currentUser && currentUser.email==='koreayjk@gmail.com';
+  const mini = (icon, label, onclick, cls, extra) =>
+    `<button class="dock-mini${cls?' '+cls:''}" onclick="${onclick}">${_ic(icon,18)}<span>${label}</span>${extra||''}</button>`;
   return `<div class="dock-bottom">`
-    + `<button class="dock-mini" onclick="goExternal('https://imvoca.app/guide.html?lang='+guideLang())">📖 ${TT('사용법','Guide')}</button>`
-    + (userOrg ? `<button class="dock-mini" onclick="${_isTestAdmin()?'goOrgTestsTab()':'showMyTests()'}">📝 ${_isTestAdmin()?(TT('시험 출제','Tests')):(TT('시험','Tests'))}</button>` : '')
-    + (isAdmin ? `<button class="dock-mini" onclick="goExternal('https://imvoca.app/admin.html')">${TT('⚙️ 관리','⚙️ Admin')}</button>` : '')
-    + (isAdmin ? `<button class="dock-mini" onclick="showHealthDashboard()">🩺 ${TT('상태','Health')}</button>` : '')
-    + ((userPlan!=='premium' && canShowBilling()) ? `<button class="dock-mini dock-mini--accent" onclick="track('view_pricing',{from:'sidebar'});goExternal('https://imvoca.app/pricing.html')">✨ Premium</button>` : '')
-    + `<button class="dock-mini" onclick="showNotices()" style="position:relative;">🔔 ${TT('알림','Notices')}<span id="notice-badge-pc" style="display:none;position:absolute;top:2px;right:8px;background:#c0392b;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:99px;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box;line-height:1;"></span></button>`
-    + `<button class="dock-mini" onclick="showMyMenu()">${TT('👤 마이페이지','👤 My')}</button>`
+    + mini('book', TT('사용법','Guide'), `goExternal('https://imvoca.app/guide.html?lang='+guideLang())`)
+    + (userOrg ? mini('file', _isTestAdmin()?TT('시험 출제','Tests'):TT('시험','Tests'), _isTestAdmin()?'goOrgTestsTab()':'showMyTests()') : '')
+    + (isAdmin ? mini('settings', TT('관리','Admin'), `goExternal('https://imvoca.app/admin.html')`) : '')
+    + (isAdmin ? mini('pulse', TT('상태','Health'), 'showHealthDashboard()') : '')
+    + ((userPlan!=='premium' && canShowBilling())
+        ? mini('award', 'Premium', `track('view_pricing',{from:'sidebar'});goExternal('https://imvoca.app/pricing.html')`, 'dock-mini--accent') : '')
+    + mini('bell', TT('알림','Notices'), 'showNotices()', null,
+           `<span id="notice-badge-pc" class="badge-count badge-count--mini"></span>`)
+    + mini('user', TT('마이페이지','My'), 'showMyMenu()')
     + ((userOrgRole==='owner' || isPendingOwner())
-        ? `<button class="dock-mini dock-mini--accent" onclick="goOrgAdmin()">${userOrgRole==='owner'?(TT('🏫 단체 관리','🏫 Org Admin')):(TT('🏫 단체 만들기','🏫 Create Org'))}</button>`
-        : '')
+        ? mini('users', userOrgRole==='owner'?TT('단체 관리','Org Admin'):TT('단체 만들기','Create Org'), 'goOrgAdmin()', 'dock-mini--accent') : '')
     + `</div>`;
 }
 
@@ -11024,19 +11085,19 @@ function render() {
             </div>
             <div class="muted" style="font-size:12px;margin-top:2px;">${_shelfStatLine(myBooks)}</div>
             <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:var(--gold-bg);border:1px solid var(--ink-12);border-radius:99px;padding:4px 11px;">
-              <span style="font-size:11px;">🏅</span><span style="font-size:10.5px;font-weight:700;color:var(--accent);letter-spacing:0.01em;">${TT('특허출원 기술 · 제10-2026-0127089호','Patent Pending · KR 10-2026-0127089')}</span>
+              ${_ic('award',12)}<span style="font-size:10.5px;font-weight:600;color:var(--accent);">${TT('특허출원 기술 · 제10-2026-0127089호','Patent Pending · KR 10-2026-0127089')}</span>
             </div>
           </div>
-          <button class="lib-add-btn" onclick="${isGuest()?`needsLogin('${jsq(TT('책을 책장에 담으려면 로그인이 필요해요.','Saving a book to your shelf needs an account.'))}')`:'openAddBookModal()'}" style="background:var(--accent);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">＋ ${TT('책 추가','Add Book')}</button>
+          <button class="lib-add-btn" onclick="${isGuest()?`needsLogin('${jsq(TT('책을 책장에 담으려면 로그인이 필요해요.','Saving a book to your shelf needs an account.'))}')`:'openAddBookModal()'}" style="background:var(--accent);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">${_ic('plus',16)}${TT('책 추가','Add Book')}</button>
         </div>
         <div class="scr-scroll">
           ${isGuest() ? `
             <div style="display:flex;align-items:center;gap:10px;background:var(--gold-bg);border:1px solid var(--ink-12);border-radius:12px;padding:12px 14px;margin-bottom:14px;">
-              <span style="font-size:18px;flex-shrink:0;">👀</span>
+              <span style="flex-shrink:0;color:var(--ink-45);display:flex;">${_ic('eye',18)}</span>
               <div style="flex:1;min-width:0;font-size:12.5px;color:var(--ink-70);line-height:1.6;">${books.length ? TT('둘러보는 중이에요. <b>Day 1</b> 은 지금 바로 외워볼 수 있어요.<br>로그인하면 외운 단어와 복습 일정이 저장돼요.','Just looking around — <b>Day 1</b> is yours to study right now.<br>Log in to save your words and review schedule.') : TT('둘러보는 중이에요. 아래 <b>책 추가</b>로 단어장을 만들어 바로 외워볼 수 있어요.<br>로그인하면 외운 단어와 복습 일정이 저장돼요.','Just looking around — tap <b>Add Book</b> below to build a wordbook and start.<br>Log in to save your words and review schedule.')}</div>
               <button onclick="exitGuest('signup')" style="flex-shrink:0;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:9px 13px;font-family:var(--font-body);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">${TT('로그인','Log in')}</button>
             </div>
-            ${_officialBooksForMe() ? `<button onclick="startLevelTest('guest')" style="width:100%;margin-bottom:14px;padding:12px;border-radius:11px;border:1.5px solid var(--accent);background:var(--gold-bg);color:var(--accent);font-size:13.5px;font-weight:700;font-family:var(--font-body);cursor:pointer;">🎯 ${TT('몇 레벨부터 할지 찾아드릴게요 (1분)','Find my level (1 min)')}</button>` : ''}` : ''}
+            ${_officialBooksForMe() ? `<button onclick="startLevelTest('guest')" style="width:100%;margin-bottom:14px;padding:12px;border-radius:11px;border:1.5px solid var(--accent);background:var(--gold-bg);color:var(--accent);font-size:13.5px;font-weight:700;font-family:var(--font-body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;">${_ic('compass',16)}${TT('몇 레벨부터 할지 찾아드릴게요 (1분)','Find my level (1 min)')}</button>` : ''}` : ''}
           <div id="my-tests-banner"></div>
           ${assignmentBannerHTML()}
           ${(!myBooks.length && !isGuest() && !orgIsAdmin() && _officialBooksForMe()) ? `
@@ -11123,14 +11184,14 @@ function render() {
         </div>
         <div class="topbar-actions" style="position:absolute;top:14px;left:22px;right:22px;z-index:30;">
           <div class="topbar-scroll">
-          ${currentUser && currentUser.email==='koreayjk@gmail.com'?`<button onclick="goExternal('https://imvoca.app/admin.html')" class="topbar-btn" style="background:var(--ink-100);border:none;border-radius:20px;font-family:var(--font-body);cursor:pointer;color:#fff;font-weight:700;">${TT('⚙️ 관리','⚙️ Admin')}</button>`:''}
-          ${(userPlan!=='premium' && canShowBilling())?`<button onclick="track('view_pricing',{from:'topbar'});goExternal('https://imvoca.app/pricing.html')" class="topbar-btn" style="background:var(--accent);border:none;border-radius:20px;font-family:var(--font-body);cursor:pointer;color:#fff;font-weight:700;">✨ Premium</button>`:''}
-          ${(userOrgRole==='owner' || isPendingOwner())?`<button onclick="goOrgAdmin()" class="topbar-btn" style="background:var(--gold-bg);border:1px solid rgba(28,53,83,0.25);border-radius:20px;font-family:var(--font-body);cursor:pointer;color:var(--accent);font-weight:800;">${userOrgRole==='owner'?(TT('🏫 단체 관리','🏫 Org Admin')):(TT('🏫 단체 만들기','🏫 Create Org'))}</button>`:''}
-          <button onclick="goExternal('https://imvoca.app/guide.html?lang='+guideLang())" class="topbar-btn" style="background:none;border:1px solid rgba(0,0,0,0.12);border-radius:20px;font-family:var(--font-body);cursor:pointer;color:rgba(0,0,0,0.6);">📖 ${TT('사용법','Guide')}</button>
-          ${userOrg?`<button onclick="${_isTestAdmin()?'goOrgTestsTab()':'showMyTests()'}" class="topbar-btn" style="background:#1c3553;border:none;border-radius:20px;font-family:var(--font-body);cursor:pointer;color:#fff;font-weight:800;">📝 ${_isTestAdmin()?(TT('시험 출제','Tests')):(TT('시험','Tests'))}</button>`:''}
-          <button onclick="showNotices()" class="topbar-btn" style="background:none;border:1px solid rgba(0,0,0,0.12);border-radius:20px;font-family:var(--font-body);cursor:pointer;color:rgba(0,0,0,0.6);position:relative;">🔔<span id="notice-badge" style="display:none;position:absolute;top:-5px;right:-5px;background:#c0392b;color:#fff;font-size:9px;font-weight:700;min-width:16px;height:16px;border-radius:99px;align-items:center;justify-content:center;padding:0 4px;box-sizing:border-box;line-height:1;"></span></button>
+          ${currentUser && currentUser.email==='koreayjk@gmail.com'?`<button onclick="goExternal('https://imvoca.app/admin.html')" class="topbar-btn topbar-btn--ink">${_ic('settings',16)}${TT('관리','Admin')}</button>`:''}
+          ${(userPlan!=='premium' && canShowBilling())?`<button onclick="track('view_pricing',{from:'topbar'});goExternal('https://imvoca.app/pricing.html')" class="topbar-btn topbar-btn--accent">Premium</button>`:''}
+          ${(userOrgRole==='owner' || isPendingOwner())?`<button onclick="goOrgAdmin()" class="topbar-btn topbar-btn--gold">${_ic('users',16)}${userOrgRole==='owner'?(TT('단체 관리','Org Admin')):(TT('단체 만들기','Create Org'))}</button>`:''}
+          <button onclick="goExternal('https://imvoca.app/guide.html?lang='+guideLang())" class="topbar-btn">${_ic('book',16)}${TT('사용법','Guide')}</button>
+          ${userOrg?`<button onclick="${_isTestAdmin()?'goOrgTestsTab()':'showMyTests()'}" class="topbar-btn topbar-btn--ink">${_ic('file',16)}${_isTestAdmin()?(TT('시험 출제','Tests')):(TT('시험','Tests'))}</button>`:''}
+          <button onclick="showNotices()" class="topbar-btn topbar-btn--icon" aria-label="${TT('알림','Notices')}">${_ic('bell',16)}<span id="notice-badge" class="badge-count badge-count--corner"></span></button>
           </div>
-          <button onclick="showMyMenu()" class="topbar-btn" style="background:none;border:1px solid rgba(0,0,0,0.12);border-radius:20px;font-family:var(--font-body);cursor:pointer;color:rgba(0,0,0,0.6);font-weight:700;">My ▾</button>
+          <button onclick="showMyMenu()" class="topbar-btn">${TT('마이','My')}${_ic('chevron',14)}</button>
         </div>
       </div>` + dock;
   }
