@@ -457,6 +457,37 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .btn-solid { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0) 60%), var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(15,34,56,0.18), 0 10px 22px rgba(15,34,56,0.18); }
 @media (hover: hover) and (pointer: fine) { .btn-solid:hover { box-shadow: 0 3px 8px rgba(15,34,56,0.22), 0 14px 30px rgba(15,34,56,0.22); transform: translateY(-1px); } }
 .btn-outline { background: var(--bg-card); color: var(--ink-100); border: 1.5px solid var(--ink-12); box-shadow: var(--shadow-sm); }
+/* ── 레벨 테스트 오버레이 ──────────────────────────────────────────
+   진행 표시는 '책등 열두 개'다. 이분 탐색은 후보 범위를 좁히기만 하므로
+   되돌아가는 법이 없다 — 전에 쓰던 라운드 내 퍼센트 막대는 네 번 0 으로
+   돌아갔다(4문항마다 리셋). 좁혀진 범위는 영구적이고, 지금 묻는 책만
+   안에서 차오른다. */
+.lt-box { word-break: keep-all; line-height: 1.6; font-variant-numeric: tabular-nums; }
+.lt-box :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.lt-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+.lt-kicker { font-size: 12px; color: var(--ink-45); }
+.lt-x { width: 32px; height: 32px; margin: -6px -6px -6px 0; display: flex; align-items: center; justify-content: center; border: none; background: none; border-radius: 8px; color: var(--ink-45); cursor: pointer; transition: background .15s ease, color .15s ease; }
+.lt-x:hover { background: var(--ink-05); color: var(--ink-100); }
+.lt-spines { display: flex; gap: 4px; height: 32px; }
+.lt-spine { flex: 1; box-sizing: border-box; border-radius: 4px; background: var(--ink-05); border: 1px solid transparent; }
+.lt-spine.is-live { background: none; border-color: var(--ink-40); }
+.lt-spine.is-now { background: none; position: relative; overflow: hidden; }
+.lt-spine.is-now > b, .lt-spine.is-now > i { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); }
+.lt-spine.is-now > b { top: 0; opacity: 0.22; }
+.lt-caption { font-size: 12px; color: var(--ink-45); margin: 8px 0 24px; }
+.lt-word { text-align: center; font-family: var(--font-display); font-size: 32px; font-weight: 600; line-height: 1.2; color: var(--ink-100); margin-bottom: 24px; word-break: break-word; }
+.lt-opt { display: block; width: 100%; text-align: left; padding: 12px 16px; margin-bottom: 8px; border-radius: 12px; border: 1px solid var(--ink-12); background: var(--bg-input); color: var(--ink-100); font-size: 14px; line-height: 1.5; font-family: var(--font-body); cursor: pointer; transition: border-color .15s ease; }
+.lt-opt:hover { border-color: var(--ink-40); }
+.lt-quiet { display: block; width: auto; padding: 12px 16px; margin: 16px auto 0; border: none; background: none; border-radius: 8px; color: var(--ink-45); font-size: 13px; font-family: var(--font-body); cursor: pointer; transition: color .15s ease; }
+.lt-quiet:hover { color: var(--ink-100); }
+.lt-more { padding: 8px 0 0; font-size: 12px; color: var(--ink-45); }
+/* 작은 모달 안에서 .btn-solid 의 흰 그라데이션 + 그림자 2겹은 과하다 */
+.lt-box .btn { border-radius: 12px; }
+.lt-box .btn-solid { background: var(--accent); box-shadow: none; }
+.lt-box .btn-solid:hover { background: var(--accent-dark); box-shadow: none; transform: none; }
+.lt-miss { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--ink-07); font-size: 13px; line-height: 1.5; }
+.lt-miss b { font-family: var(--font-display); font-weight: 600; color: var(--ink-100); white-space: nowrap; }
+.lt-miss span { color: var(--ink-45); text-align: right; }
 /* ── 단체 관리(LMS) 앱셸: 왼쪽 고정 사이드바 + 오른쪽 콘텐츠 ── */
 .org-app { position: fixed; inset: 0; background: var(--bg-page); }
 .org-sidebar { position: fixed; left: 0; top: 0; bottom: 0; width: 244px; background: var(--bg-card); border-right: 1px solid var(--ink-07); padding: 22px 16px 18px; overflow-y: auto; z-index: 15; display: flex; flex-direction: column; gap: 3px; box-shadow: 1px 0 0 rgba(44,33,24,0.02); }
@@ -1160,6 +1191,11 @@ let userNativeLang = (function(){
   return fallback;
 })();
 let userTargetLang = localStorage.getItem('imvoca.targetLang')||'en';
+// 한국어·일본어·중국어 화면은 lang 이 있어야 브라우저가 그 문자의 글자꼴과
+// 줄바꿈 규칙을 쓴다. 이 파일에는 <html> 태그가 아예 없어서(파서가 만들어준다)
+// lang 이 비어 있었다 — 한글이 일본어 글리프로 떨어질 수 있는 상태였다.
+function _applyDocLang(){ try { document.documentElement.lang = userNativeLang || 'en'; } catch(e){} }
+_applyDocLang();
 // 브라우저 언어가 지원 목록에 있는지 — 있으면 그게 사용자의 실제 언어다.
 function _browserLangSupported(){
   try {
@@ -1190,6 +1226,7 @@ function _browserLangSupported(){
     const code = GEO_LANG[String((d&&d.country)||'').toUpperCase()];
     if (!code || code===userNativeLang || !LANG_OPTIONS.some(l=>l.code===code)) return;
     userNativeLang = code; // 저장은 안 함 — 사용자가 설정 화면에서 직접 저장할 때만 고정
+    _applyDocLang();
     try { if (typeof applyStaticI18n==='function') applyStaticI18n(); if (typeof render==='function') render(); } catch(e){}
   }).catch(()=>{});
 })();
@@ -1203,7 +1240,7 @@ function uiLocale(){ return ({ko:'ko-KR',zh:'zh-CN',es:'es-ES',ja:'ja-JP',fr:'fr
 function adPage(){ return userNativeLang==='ko' ? 'ad_ko.html' : (userNativeLang==='zh' ? 'ad_zh.html' : 'ad_en.html'); }
 function getNativeLang(){return LANG_OPTIONS.find(l=>l.code===userNativeLang)||LANG_OPTIONS[0];}
 function getTargetLang(){return TARGET_LANG_OPTIONS.find(l=>l.code===userTargetLang)||TARGET_LANG_OPTIONS[0];}
-function saveLangSettings(native,target){userNativeLang=native;userTargetLang=target;localStorage.setItem('imvoca.nativeLang',native);localStorage.setItem('imvoca.targetLang',target);if(typeof applyStaticI18n==='function')applyStaticI18n();}
+function saveLangSettings(native,target){userNativeLang=native;userTargetLang=target;_applyDocLang();localStorage.setItem('imvoca.nativeLang',native);localStorage.setItem('imvoca.targetLang',target);if(typeof applyStaticI18n==='function')applyStaticI18n();}
 
 const UI_TEXT = {
   ja:{
@@ -8374,8 +8411,9 @@ async function startLevelTest(from){
   _ltLog('started');
   const ov = document.createElement('div');
   ov.id = 'lt-overlay';
+  ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true');
   ov.style.cssText = 'position:fixed;inset:0;background:rgba(0,0,0,0.55);z-index:10001;display:flex;align-items:center;justify-content:center;padding:20px;';
-  ov.innerHTML = `<div class="lt-box" style="background:var(--bg-card);border-radius:18px;padding:22px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,0.25);"></div>`;
+  ov.innerHTML = `<div class="lt-box" style="background:var(--bg-card);border-radius:16px;padding:20px;max-width:360px;width:100%;box-shadow:0 12px 40px rgba(0,0,0,0.25);"></div>`;
   ov.onclick = e => { if (e.target === ov) closeLevelTest(); };
   document.body.appendChild(ov);
   openLevelTest();
@@ -8485,7 +8523,7 @@ async function openLevelTest(){
   // 12권 전부의 단어를 미리 받으면 3MB가 넘는다 — 이분 탐색이 실제로 들르는
   // 레벨(보통 3~4권)만 그때그때 받고, 오답 보기 풀도 받은 만큼만 쓴다.
   _lt = { by, levels, lo: levels[0], hi: levels[levels.length-1], pool: [],
-          q: [], at: 0, right: 0, asked: 0, done: false, result: null,
+          q: [], at: 0, right: 0, asked: 0, missed: [], done: false, result: null,
           shown: false, openedAt: window._ltOpenedAt || Date.now(),
           from: window._ltFrom || '?' };
   _ltRound();
@@ -8497,7 +8535,7 @@ function _ltAddPool(row){
 }
 function _ltLoading(){
   const box = document.getElementById('lt-overlay')?.querySelector('.lt-box');
-  if (box) box.innerHTML = `<div style="text-align:center;padding:34px 10px;color:var(--ink-45);font-size:13px;">${TT('단어를 불러오는 중…','Loading…')}</div>`;
+  if (box) box.innerHTML = `<div style="text-align:center;padding:36px 8px;color:var(--ink-45);font-size:13px;">${TT('단어를 불러오는 중…','Loading…')}</div>`;
 }
 async function _ltRound(){
   const t = _lt;
@@ -8526,6 +8564,9 @@ async function _ltRound(){
 }
 function _ltAnswer(ok){
   const t = _lt;
+  // 틀린 단어를 남겨둔다 — 결과 화면이 'Lv.7' 숫자 하나로 끝나지 않게 한다.
+  // 8단어를 풀고 받는 것이 숫자 하나뿐이면 그 숫자를 믿을 근거가 없다.
+  if (!ok) { const cur = t.q[t.at]; if (cur) t.missed.push(cur); }
   if (ok) t.right++;
   t.at++; t.asked++;
   // 이 라운드의 판정이 이미 끝났으면 남은 문항은 물어봐야 소용이 없다.
@@ -8547,21 +8588,42 @@ function _ltFinish(level){
   _ltLog('finished', { lv: t.result, asked: t.asked });
   _ltRender();
 }
+// 책등 열두 개 — 이 테스트의 진행 표시이자 이 앱만의 표식이다.
+// 살아있는 후보(lo~hi)는 잉크색, 탈락한 레벨은 흐리게, 지금 묻는 레벨은
+// 남색으로 칠하고 그 안에서만 이번 라운드의 문항만큼 차오른다.
+// 범위는 좁아지기만 하므로 되돌아가는 칸이 없다.
+function _ltSpines(t, fill){
+  return `<div class="lt-spines" aria-hidden="true">` + t.levels.map(n => {
+    if (n === t.mid && fill != null) return `<div class="lt-spine is-now"><b></b><i style="height:${fill}%"></i></div>`;
+    return `<div class="lt-spine${(n >= t.lo && n <= t.hi) ? ' is-live' : ''}"></div>`;
+  }).join('') + `</div>`;
+}
 function _ltRender(){
   const t = _lt, el = document.getElementById('lt-overlay');
   if (!el) return;
   const box = el.querySelector('.lt-box');
   if (t.done) {
     const lv = t.result, b = t.by[lv];
+    const sub = b ? _officialAuthor(b) : '';
+    const days = b && Array.isArray(b.voca_pages) ? b.voca_pages.length : 0;
+    const meta = [sub, days ? TX(`{v0}일`,`{v0} days`,{v0:days}) : ''].filter(Boolean).join(' · ');
+    const miss = (t.missed || []).slice(0, 3);
+    // 놓친 단어가 곧 근거다. 하나도 안 틀렸으면 보여줄 근거가 없으니 그렇게 말한다.
+    const evidence = (t.missed || []).length
+      ? `<div class="lt-caption" style="margin:24px 0 0;text-align:left;">${TX(`{v0}단어 중 {v1}개를 놓쳤어요`,`Missed {v1} of {v0} words`,{v0:t.asked,v1:t.missed.length})}</div>
+         ${miss.map(w => `<div class="lt-miss"><b>${esc(w.en)}</b><span>${esc(w.ko)}</span></div>`).join('')}
+         ${t.missed.length > 3 ? `<div class="lt-more">${TX(`외 {v0}개`,`and {v0} more`,{v0:t.missed.length-3})}</div>` : ''}
+         <div style="height:24px;"></div>`
+      : `<div class="lt-caption" style="margin:24px 0;">${TX(`물어본 {v0}단어를 모두 맞혔어요`,`You got all {v0} words right`,{v0:t.asked})}</div>`;
     box.innerHTML = `
       <div style="text-align:center;">
-        <div style="font-size:40px;line-height:1;margin-bottom:12px;">🎯</div>
-        <div style="font-family:var(--font-display);font-size:19px;font-weight:600;color:var(--ink-100);">${TT('여기서 시작하세요','Start here')}</div>
-        <div style="font-family:var(--font-display);font-size:46px;font-weight:700;color:var(--accent);margin:12px 0 4px;letter-spacing:-0.02em;">Lv.${lv}</div>
-        <div class="muted" style="font-size:12.5px;margin-bottom:20px;">${TX(`{v0}단어를 물어본 결과예요`,`based on {v0} words`,{v0:(t.asked)})}</div>
-        <button class="btn btn-solid" style="width:100%;padding:13px;font-size:14px;" onclick="_ltAdd(${lv})">${TX(`Lv.{v0} Day 1 바로 시작`,`Start Lv.{v0} Day 1`,{v0:(lv)})}</button>
-        <button onclick="closeLevelTest()" style="width:100%;padding:11px;margin-top:6px;background:none;border:none;color:var(--ink-45);font-size:13px;cursor:pointer;font-family:var(--font-body);">${TT('직접 고를게요','I\u2019ll choose myself')}</button>
-      </div>`;
+        <div style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--ink-100);">${TT('여기서 시작하세요','Start here')}</div>
+        <div style="font-family:var(--font-display);font-size:48px;font-weight:700;color:var(--accent);margin:8px 0 4px;letter-spacing:-0.02em;line-height:1.1;">Lv.${lv}</div>
+        ${meta ? `<div class="lt-caption" style="margin:0;">${esc(meta)}</div>` : ''}
+      </div>
+      <div style="text-align:left;">${evidence}</div>
+      <button class="btn btn-solid" style="padding:14px;font-size:14px;" onclick="_ltAdd(${lv})">${TX(`Lv.{v0} Day 1 바로 시작`,`Start Lv.{v0} Day 1`,{v0:(lv)})}</button>
+      <button type="button" class="lt-quiet" onclick="closeLevelTest()">${TT('직접 고를게요','I’ll choose myself')}</button>`;
     return;
   }
   const q = t.q[t.at];
@@ -8572,18 +8634,20 @@ function _ltRender(){
     if (c && !opts.includes(c)) opts.push(c);
   }
   for (let i = opts.length-1; i > 0; i--) { const j = Math.floor(Math.random()*(i+1)); [opts[i],opts[j]]=[opts[j],opts[i]]; }
-  const prog = Math.round((t.at / t.q.length) * 100);
+  const left = t.hi - t.lo + 1, total = t.levels.length;
+  const caption = left >= total
+    ? TX(`{v0}권 중 어디서 시작할지 찾고 있어요`,`Finding where to start among {v0} books`,{v0:total})
+    : TX(`{v0}권 중 {v1}권까지 좁혔어요`,`Narrowed to {v1} of {v0} books`,{v0:total,v1:left});
   box.innerHTML = `
-    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;">
-      <div class="muted" style="font-size:11.5px;">${TT('레벨 테스트','Level test')} · ${TX(`{v0}번째 단어`,`word {v0}`,{v0:(t.asked+1)})}</div>
-      <span onclick="closeLevelTest()" style="font-size:18px;color:var(--ink-40);cursor:pointer;line-height:1;">✕</span>
+    <div class="lt-head">
+      <div class="lt-kicker">${TT('레벨 테스트','Level test')}</div>
+      <button type="button" class="lt-x" onclick="closeLevelTest()" aria-label="${TT('닫기','Close')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
     </div>
-    <div style="height:3px;background:var(--ink-07);border-radius:9px;overflow:hidden;margin-bottom:22px;">
-      <div style="height:100%;width:${prog}%;background:var(--accent);transition:width .25s ease;"></div>
-    </div>
-    <div style="text-align:center;font-family:var(--font-display);font-size:30px;font-weight:600;color:var(--ink-100);margin-bottom:22px;word-break:break-word;">${esc(q.en)}</div>
-    ${opts.map(o => `<button onclick="_ltAnswer(${o===q.ko})" style="display:block;width:100%;text-align:left;padding:13px 15px;margin-bottom:8px;border-radius:11px;border:1px solid var(--ink-12);background:var(--bg-input);color:var(--ink-100);font-size:14px;font-family:var(--font-body);cursor:pointer;">${esc(o)}</button>`).join('')}
-    <button onclick="_ltAnswer(false)" style="display:block;width:100%;padding:11px;margin-top:4px;background:none;border:none;color:var(--ink-45);font-size:13px;cursor:pointer;font-family:var(--font-body);">${TT('모르겠어요','I don\u2019t know')}</button>`;
+    ${_ltSpines(t, Math.round(((t.at+1)/t.q.length)*100))}
+    <div class="lt-caption">${caption}</div>
+    <div class="lt-word">${esc(q.en)}</div>
+    ${opts.map(o => `<button type="button" class="lt-opt" onclick="_ltAnswer(${o===q.ko})">${esc(o)}</button>`).join('')}
+    <button type="button" class="lt-quiet" onclick="_ltAnswer(false)">${TT('모르겠어요','I don’t know')}</button>`;
 }
 // 틱톡·인스타에서 ?lt=1 로 들어온 사람은 비회원으로 테스트를 푼다.
 // 결과를 보고 'Day 1 시작'을 누르는 순간이 이 퍼널에서 의향이 가장 높은 지점인데,
