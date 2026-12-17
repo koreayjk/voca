@@ -85,6 +85,7 @@
   --gold: #1c3553; --gold-bg: rgba(28,53,83,0.09);
   --bg-page: #f3ece0; --bg-card: #faf6ef; --bg-input: #efe7d8;
   --accent: #1c3553; --accent-dark: #0f2238;
+  --ok: #2f6b45; --warn: #9c4a3c;
   /* 상태색 (통일 1벌) — 신규 코드는 raw hex 대신 이 토큰 사용 */
   --ok: #1c7c3c; --ok-bg: #e6f4ea; --warn: #b35900; --warn-bg: #fff3e0; --danger: #c0392b; --danger-bg: #fdecea;
   /* 프리미엄 그림자 스케일 (레이어드 소프트 섀도우) */
@@ -100,6 +101,7 @@ body.dark {
   --gold-bg: rgba(90,122,168,0.16);
   --bg-page: #1a1714; --bg-card: #242019; --bg-input: #2e2923;
   --accent: #5a7aa8; --accent-dark: #1c3553;
+  --ok: #7fb08f; --warn: #d08b7e;
 }
 /* 기본 */
 body.dark { background: var(--bg-page); color: #f0ece4; } /* 하드코딩 #111 → 토큰: 다크모드 표면을 따뜻한 갈색 계열로 통일 */
@@ -133,8 +135,6 @@ body.dark .page-row__right, body.dark .sect-row__count { color: rgba(240,236,228
 
 /* 카드/배경 */
 body.dark .book-cover { opacity: 0.9; }
-body.dark .face-front { background: #2e2923; }
-body.dark .back__word, body.dark .back__meaning { color: #f0ece4; }
 body.dark .done__tile { background: #2e2923; border-color: rgba(240,236,228,0.1); }
 body.dark .done__tile-value { color: #f0ece4; }
 
@@ -215,12 +215,7 @@ body.dark .scr select {
 }
 body.dark .scr input::placeholder { color: rgba(240,236,228,0.35) !important; }
 
-/* 퀴즈 보기 버튼 */
-body.dark .quiz-choice {
-  background: #242019 !important;
-  color: #f0ece4 !important;
-  border-color: rgba(240,236,228,0.15) !important;
-}
+/* 퀴즈 보기 버튼은 --ink-* 램프를 쓰므로 다크 모드 덮어쓰기가 필요 없다 */
 
 /* 단어 선택 카드 */
 body.dark .word-sel-card {
@@ -275,9 +270,6 @@ body.dark .topbar-btn--accent:hover,
 body.dark .lt-box .btn-solid:hover { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-page); opacity: .9; }
 
 /* 스터디 앞면 카드 */
-body.dark .card__word { color: #f0ece4 !important; }
-body.dark .card__ipa { color: rgba(240,236,228,0.5) !important; }
-body.dark .card__tap { color: rgba(240,236,228,0.4) !important; }
 
 /* ox 버튼 */
 
@@ -545,7 +537,7 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .topbar-actions { display: flex; align-items: center; gap: 8px; }
 /* 상단바 버튼 — 전에는 다섯 개가 각자 인라인 스타일을 들고 있었고 색이
    rgba(0,0,0,..) 로 박혀 있어서 다크 모드를 !important 로 덮어야 했다. */
-.topbar-btn { display: inline-flex; align-items: center; gap: 6px; height: 32px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 8px; background: var(--bg-card); color: var(--ink-60); font-family: var(--font-body); font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
+.topbar-btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 8px; background: var(--bg-card); color: var(--ink-60); font-family: var(--font-body); font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
 .topbar-btn:hover { color: var(--ink-100); border-color: var(--ink-40); }
 .topbar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .topbar-btn--accent { background: var(--accent); border-color: var(--accent); color: #fff; }
@@ -693,46 +685,70 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .radio--on { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-page); }
 .list-row { display: flex; align-items: center; gap: 12px; padding: 13px 0; border-bottom: 1px solid var(--ink-07); cursor: pointer; }
 .list-row:last-child { border-bottom: none; }
-.study { position: fixed; inset: 0; height: 100dvh; display: flex; flex-direction: column; padding: 18px 22px 16px; z-index: 25; background: var(--bg-page); overflow: hidden; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
-.study__top { display: flex; justify-content: space-between; align-items: center; }
-.study__info { font-size: 11px; color: var(--ink-60); }
-.study__close { font-size: 16px; cursor: pointer; padding: 4px; color: var(--ink-100); }
-.study__bar { height: 3px; background: var(--ink-07); border-radius: 99px; margin-top: 10px; overflow: hidden; }
+.study { position: fixed; inset: 0; height: 100dvh; display: flex; flex-direction: column; padding: 16px 20px 16px; z-index: 25; background: var(--bg-page); overflow: hidden; padding-bottom: calc(16px + env(safe-area-inset-bottom, 0px)); }
+.study__top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.study__info { font-size: 12px; color: var(--ink-60); font-variant-numeric: tabular-nums; }
+.study__close { width: 32px; height: 32px; margin-right: -6px; display: flex; align-items: center; justify-content: center; border: none; background: none; border-radius: 8px; color: var(--ink-45); cursor: pointer; transition: background .15s ease, color .15s ease; }
+.study__close:hover { background: var(--ink-05); color: var(--ink-100); }
+/* 자동 읽기 토글 — 이모지 대신 아이콘, 꺼짐이 기본 상태로 읽히게 */
+.auto-chip { display: inline-flex; align-items: center; gap: 8px; height: 28px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 8px; background: none; color: var(--ink-60); font-family: var(--font-body); font-size: 12px; cursor: pointer; white-space: nowrap; transition: color .15s ease, border-color .15s ease; }
+.auto-chip:hover { color: var(--ink-100); border-color: var(--ink-40); }
+.auto-chip.is-on { color: var(--accent); border-color: var(--accent); }
+.study__bar { height: 3px; background: var(--ink-07); border-radius: 4px; margin-top: 12px; overflow: hidden; }
 .study__fill { height: 100%; background: var(--accent); } /* width transition은 매 카드 innerHTML 재렌더로 재생된 적 없는 죽은 코드라 제거 — 살리려면 scaleX+엘리먼트 유지로 별도 작업 */
-.study__round { font-size: 10px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--ink-40); margin-top: 8px; }
-.card-wrap { flex: 1 1 auto; min-height: 0; position: relative; perspective: 1400px; cursor: pointer; margin: 10px 0 8px; }
-.ox-row { display: flex; gap: 10px; flex: 0 0 auto; margin-top: 4px; }
-.ox-hint { text-align: center; flex: 0 0 auto; margin-top: 10px; background: var(--gold-bg); border: 1px solid var(--ink-12); border-radius: 12px; padding: 8px 10px; }
-.ox-hint__nav { font-size: 12.5px; font-weight: 600; color: var(--ink-100); letter-spacing: 0.01em; }
-.ox-hint__sub { font-size: 11px; color: var(--ink-60); margin-top: 4px; }
-.ox-hint__sub .hx { color: var(--ink-100); font-weight: 700; }
-.ox-hint__sub .ho { color: var(--accent); font-weight: 700; }
+.study__round { font-size: 11px; color: var(--ink-40); margin-top: 8px; }
+.card-wrap { flex: 1 1 auto; min-height: 0; position: relative; perspective: 1400px; cursor: pointer; margin: 16px 0 0; }
+.ox-row { display: flex; gap: 8px; flex: 0 0 auto; margin-top: 16px; }
+/* 전에는 터치 안내와 키보드 안내가 한 상자에 두 줄로 겹쳐 있었다(👈🔄👉 포함).
+   버튼에 글자를 붙였으니 터치 쪽은 설명이 필요 없다 — 뒤집는 법 한 줄만 남긴다. */
+.ox-hint { text-align: center; flex: 0 0 auto; margin-top: 12px; font-size: 12px; color: var(--ink-45); }
+/* 퀴즈 보기 — 레벨 테스트의 .lt-opt 와 같은 모양으로 맞춘다 */
+.quiz-choice { display: block; width: 100%; text-align: left; padding: 12px 16px; border-radius: 12px; border: 1px solid var(--ink-12); background: var(--bg-input); color: var(--ink-100); font-family: var(--font-body); font-size: 14px; line-height: 1.5; word-break: keep-all; cursor: pointer; transition: border-color .15s ease; }
+.quiz-choice:hover { border-color: var(--ink-40); }
+.quiz-choice:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 /* 키보드 단축키 안내: 키보드 있는 기기(PC)에서만 노출 */
 .kbd-only { display: none; }
-@media (hover: hover) and (pointer: fine) { .kbd-only { display: inline; } }
-.kbd-only kbd { font-family: var(--font-body); font-size: 9.5px; background: var(--gold-bg); border: 1px solid var(--ink-12); border-radius: 5px; padding: 1px 6px; color: var(--accent); }
+@media (hover: hover) and (pointer: fine) { .kbd-only { display: block; margin-top: 6px; } }
+.kbd-only kbd { font-family: var(--font-body); font-size: 10px; background: var(--bg-input); border: 1px solid var(--ink-12); border-radius: 4px; padding: 1px 6px; color: var(--ink-60); }
 .card { position: absolute; inset: 0; transform-style: preserve-3d; transition: transform 260ms cubic-bezier(0.32, 0.72, 0, 1); }
 .card--flip { transform: rotateY(180deg); }
-.face { position: absolute; inset: 0; border-radius: 22px; -webkit-backface-visibility: hidden; backface-visibility: hidden; padding: 26px; display: flex; flex-direction: column; box-shadow: 0 10px 30px rgba(70,45,15,0.13), 0 2px 6px rgba(70,45,15,0.08); }
-.face-front { background: #fbf8f2; border: 1px solid rgba(120,90,60,0.1); }
-.face-back { background: linear-gradient(160deg, #3a2c1d 0%, #251a10 100%); border: 1px solid rgba(255,255,255,0.08); transform: rotateY(180deg); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
-.face-front__center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; }
+.face { position: absolute; inset: 0; border-radius: 16px; -webkit-backface-visibility: hidden; backface-visibility: hidden; padding: 24px; display: flex; flex-direction: column; box-shadow: 0 8px 24px rgba(44,33,24,0.10); }
+.face-front { background: var(--bg-card); border: 1px solid var(--ink-07); }
+.face-back { background: var(--bg-card); border: 1px solid var(--ink-07); transform: rotateY(180deg); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; overflow-y:auto; }
+.face-front__center { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
 .card__word { font-family: var(--font-display); font-size: 44px; font-weight: 500; letter-spacing: -0.02em; color: var(--ink-100); text-align: center; line-height: 1.02; }
-.card__ipa { font-size: 14px; color: var(--ink-40); letter-spacing: 0.02em; }
-.card__tap { font-size: 11px; color: var(--ink-40); text-align: center; margin-top: 16px; letter-spacing: 0.02em; }
-.back__word { font-family: var(--font-display); font-size: 27px; font-weight: 500; letter-spacing: -0.02em; color: #f7efe2; text-align:center; }
-.back__label { font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(247,239,226,0.42); margin-top: 16px; text-align:center; }
-.back__meaning { font-size: 17px; margin-top: 5px; line-height: 1.4; color: #f7efe2; text-align:center; }
+.card__ipa { font-size: 14px; color: var(--ink-45); }
+/* 배지였던 것 — 빨간 알약과 CEFR 무지개를 조용한 글자로 내린다 */
+.card__tags { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; font-size: 12px; color: var(--ink-45); font-variant-numeric: tabular-nums; }
+.card__tap { font-size: 12px; color: var(--ink-45); text-align: center; margin-top: 16px; }
+.back__word { font-family: var(--font-display); font-size: 27px; font-weight: 600; letter-spacing: -0.02em; color: var(--ink-100); text-align:center; }
+.back__label { font-size: 11px; color: var(--ink-45); margin-top: 16px; text-align:center; }
+.back__meaning { font-size: 17px; margin-top: 4px; line-height: 1.5; color: var(--ink-100); text-align:center; word-break: keep-all; }
 /* 공식 단어장 카드: 미리보기처럼 밝은 크림 배경 + 뒷면 좌측정렬/스크롤 */
-.card--official .face-back { background:#fbf8f2; border:1px solid rgba(120,90,60,0.12); align-items:center; justify-content:safe center; text-align:left; overflow-y:auto; }
-body.dark .card--official .face-front { background:#fbf8f2; }
-body.dark .card--official .face-back { background:#fbf8f2; }
-body.dark .card--official .card__word { color:#1c3553 !important; }
-body.dark .card--official .card__ipa { color:#8a8a8a !important; }
-body.dark .card--official .card__tap { color:#9a8f7a !important; }
-.ox-btn { flex: 1; height: 52px; border-radius: 13px; display: flex; align-items: center; justify-content: center; font-family: var(--font-display); font-size: 22px; cursor: pointer; border: none; }
-.ox-x { border: 1.5px solid var(--ink-12); background: var(--bg-card); color: var(--ink-100); }
-.ox-o { background: var(--accent); color: #fff; }
+.card--official .face-back { background: var(--bg-card); border: 1px solid var(--ink-07); align-items:center; justify-content:safe center; text-align:left; overflow-y:auto; }
+/* 공식 카드 뒷면 — 상자 여섯 개를 라벨 붙은 줄로 내리고, 예문 하나만 남긴다 */
+.bk-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 12px; margin-bottom: 16px; border-bottom: 1px solid var(--ink-07); }
+.bk-word { font-family: var(--font-display); font-size: 24px; font-weight: 600; color: var(--ink-100); letter-spacing: -0.01em; }
+.bk-ipa { font-size: 13px; color: var(--ink-45); white-space: nowrap; }
+.bk-row { display: flex; gap: 12px; margin-bottom: 12px; }
+.bk-label { flex: 0 0 60px; font-size: 11px; line-height: 1.7; color: var(--ink-45); }
+.bk-body { flex: 1; min-width: 0; font-size: 14px; line-height: 1.6; color: var(--ink-100); word-break: keep-all; }
+.bk-mean { font-size: 15px; line-height: 1.6; color: var(--ink-100); word-break: keep-all; }
+.bk-no { color: var(--ink-45); margin-right: 6px; }
+.bk-pos { color: var(--ink-45); font-size: 13px; margin-right: 6px; }
+/* 이 카드에서 밝은 것은 여기 하나다 */
+.bk-ex { background: var(--bg-input); border: 1px solid var(--ink-07); border-radius: 12px; padding: 12px 16px; }
+.bk-ex__src { font-size: 11px; color: var(--ink-45); margin-bottom: 8px; }
+.bk-ex__en { font-size: 15px; line-height: 1.6; color: var(--ink-100); }
+.bk-ex__en b { color: var(--accent); font-weight: 600; }
+.bk-ex__ko { font-size: 13px; line-height: 1.6; color: var(--ink-45); margin-top: 4px; word-break: keep-all; }
+.ox-btn { flex: 1; height: 52px; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 8px; font-family: var(--font-body); font-size: 15px; font-weight: 500; cursor: pointer; border: 1px solid transparent; transition: background .15s ease, border-color .15s ease; }
+.ox-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.ox-x { border-color: var(--ink-12); background: var(--bg-card); color: var(--ink-100); }
+.ox-x:hover { border-color: var(--ink-40); }
+.ox-o { background: var(--accent); border-color: var(--accent); color: #fff; }
+.ox-o:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+body.dark .ox-o { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-page); }
 .ox-btn:disabled { opacity: 0.3; cursor: default; }
 .done { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 0 8px; }
 .done__n { font-family: var(--font-display); font-size: 44px; letter-spacing: -0.05em; color: var(--accent); line-height: 1; }
@@ -1308,12 +1324,12 @@ const UI_TEXT = {
     "quizMode":"テストモード",
     "toBookshelf":"本棚へ",
     "toBookshelf2":"本棚へ",
-    "quizDone":"テスト完了！",
+    "quizDone":"テスト完了",
     "quizResult":"テスト結果",
     "correct":"正解",
     "wrong":"不正解",
-    "wrongOnly":"❌ 間違いだけやり直す",
-    "retryAll":"🔄 すべてやり直す",
+    "wrongOnly":"間違いだけやり直す",
+    "retryAll":"すべてやり直す",
     "retryQuiz":"もう一度",
     "sendToCard":"暗記カードで覚える",
     "adminMenu":"AI 設定",
@@ -1355,10 +1371,10 @@ const UI_TEXT = {
     "noSearchFound":"見つかりませんでした",
     "quizQuestion":"この単語の意味は？",
     "correctLabel":"正解",
-    "rateMsg80":"🎉 すばらしい！",
-    "rateMsg50":"👍 よくできました！",
-    "rateMsgBad":"💪 もう一度！",
-    "wrongWordList":"❌ 間違えた単語",
+    "rateMsg80":"すばらしい",
+    "rateMsg50":"よくできました",
+    "rateMsgBad":"もう一度",
+    "wrongWordList":"間違えた単語",
     "step1":"1日目",
     "step2":"2日目",
     "step3":"3日目",
@@ -1403,8 +1419,8 @@ const UI_TEXT = {
     "deletedBook":"削除された単語帳",
     "wordInput":"単語を入力してください",
     "whichBook":"どの単語帳を学習しますか？",
-    "flashCard":"🃏 暗記カード",
-    "quizModeBtn":"🎯 テストモード",
+    "flashCard":"暗記カード",
+    "quizModeBtn":"テストモード",
     "shootPageBtn":"📷 ページを撮る",
     "manualAddBtn":"✏️ 手入力",
     "pronounce":"🔊 発音",
@@ -1438,8 +1454,8 @@ const UI_TEXT = {
     langSetting:'언어 설정',nativeLang:'내 언어 (모국어)',targetLangLabel:'공부할 언어',langDesc:'모국어와 공부할 언어를 선택하세요',
     save:'저장하기',cancel:'취소',cancelBtn:'취소',saving:'저장 중...',
     memoryDone:'모두 외웠어요',wordsMemorized:'words memorized',studyAgain:'다시 외우기',quizMode:'퀴즈 모드로',toBookshelf:'책장으로',toBookshelf2:'책장으로',
-    quizDone:'퀴즈 완료!',quizResult:'퀴즈 결과',correct:'정답',wrong:'오답',
-    wrongOnly:'❌ 틀린 것만 다시 풀기',retryAll:'🔄 전체 다시 풀기',retryQuiz:'다시 풀기',
+    quizDone:'퀴즈 완료',quizResult:'퀴즈 결과',correct:'정답',wrong:'오답',
+    wrongOnly:'틀린 것만 다시 풀기',retryAll:'전체 다시 풀기',retryQuiz:'다시 풀기',
     sendToCard:'암기 카드로 보내기',
     adminMenu:'AI 설정',memberMgmt:'회원 관리',demoLink:'데모 링크 생성',
     reviewStatus:'복습 현황',
@@ -1460,8 +1476,8 @@ const UI_TEXT = {
     noStatsYet:'아직 학습 기록이 없어요',statsSubHint:'암기 카드를 완료하면 여기에 기록돼요',
     noSearchResult:'단어를 입력하세요',noSearchFound:'검색 결과가 없어요',
     quizQuestion:'이 단어의 뜻은?',correctLabel:'정답',
-    rateMsg80:'🎉 훌륭해요!',rateMsg50:'👍 잘 하고 있어요!',rateMsgBad:'💪 다시 도전해봐요!',
-    wrongWordList:'❌ 틀린 단어',
+    rateMsg80:'훌륭해요',rateMsg50:'잘 하고 있어요',rateMsgBad:'다시 도전해봐요',
+    wrongWordList:'틀린 단어',
     step1:'1일차',step2:'2일차',step3:'3일차',step6:'6일차',step15:'15일차',step30:'30일차',
     reviewBannerStep:'망각 전에 복습하면 기억이 오래 유지돼요',
     pageAndWords:'개 페이지, 약',wordsApprox:'개 단어',
@@ -1481,9 +1497,9 @@ const UI_TEXT = {
     totalCount:'총 학습 횟수',bookCount:'등록 책 수',recentRecord:'최근 학습 기록',
     deletedBook:'삭제된 책',wordInput:'단어를 입력하세요',
     whichBook:'어느 책의 단어를 외울까요',
-    flashCard:'🃏 암기 카드',quizModeBtn:'🎯 퀴즈 모드',
+    flashCard:'암기 카드',quizModeBtn:'퀴즈 모드',
     shootPageBtn:'📷 페이지 촬영',manualAddBtn:'✏️ 직접 입력',
-    pronounce:'🔊 발음 듣기',cardFront:'탭해서 뜻 보기',cardMeaning:'기본 뜻',cardContext:'이 페이지에선',
+    pronounce:'발음 듣기',cardFront:'탭해서 뜻 보기',cardMeaning:'기본 뜻',cardContext:'이 페이지에선',
     pageWords:'페이지별 단어',savedBook:'저장된 책',noWords:'아직 저장된 단어가 없어요',
     scanning:'단어 인식 중',analyzing:'단어를 분석하고 있어요',
     cefrLabel:'CEFR 기준',basicMeaning:'기본 뜻 + 문맥 뜻',
@@ -1505,8 +1521,8 @@ const UI_TEXT = {
     langSetting:'Language Settings',nativeLang:'My Language (Native)',targetLangLabel:'Language to Study',langDesc:'Select your native and study language',
     save:'Save',cancel:'Cancel',cancelBtn:'Cancel',saving:'Saving...',
     memoryDone:'All Memorized!',wordsMemorized:'words memorized',studyAgain:'Study Again',quizMode:'Quiz Mode',toBookshelf:'Bookshelf',toBookshelf2:'Bookshelf',
-    quizDone:'Quiz Complete!',quizResult:'Quiz Result',correct:'Correct',wrong:'Wrong',
-    wrongOnly:'❌ Retry Wrong Only',retryAll:'🔄 Retry All',retryQuiz:'Retry',
+    quizDone:'Quiz Complete',quizResult:'Quiz Result',correct:'Correct',wrong:'Wrong',
+    wrongOnly:'Retry Wrong Only',retryAll:'Retry All',retryQuiz:'Retry',
     sendToCard:'Study with Flashcards',
     adminMenu:'AI Settings',memberMgmt:'Members',demoLink:'Generate Demo Link',
     reviewStatus:'Review Status',
@@ -1527,8 +1543,8 @@ const UI_TEXT = {
     noStatsYet:'No study records yet',statsSubHint:'Complete flashcards to see records here',
     noSearchResult:'Enter a word',noSearchFound:'No results found',
     quizQuestion:'What does this word mean?',correctLabel:'Correct',
-    rateMsg80:'🎉 Excellent!',rateMsg50:'👍 Good job!',rateMsgBad:'💪 Try again!',
-    wrongWordList:'❌ Wrong Words',
+    rateMsg80:'Excellent',rateMsg50:'Good job',rateMsgBad:'Try again',
+    wrongWordList:'Wrong Words',
     step1:'Day 1',step2:'Day 2',step3:'Day 3',step6:'Day 6',step15:'Day 15',step30:'Day 30',
     reviewBannerStep:'Review before forgetting to retain memory longer',
     pageAndWords:' pages, about',wordsApprox:' words',
@@ -1548,9 +1564,9 @@ const UI_TEXT = {
     totalCount:'Total Sessions',bookCount:'Books',recentRecord:'Recent Records',
     deletedBook:'Deleted Book',wordInput:'Enter a word',
     whichBook:'Which book to study?',
-    flashCard:'🃏 Flashcards',quizModeBtn:'🎯 Quiz Mode',
+    flashCard:'Flashcards',quizModeBtn:'Quiz Mode',
     shootPageBtn:'📷 Shoot Page',manualAddBtn:'✏️ Manual Input',
-    pronounce:'🔊 Pronounce',cardFront:'Tap to see meaning',cardMeaning:'Meaning',cardContext:'In context',
+    pronounce:'Pronounce',cardFront:'Tap to see meaning',cardMeaning:'Meaning',cardContext:'In context',
     pageWords:'Words by Page',savedBook:'Saved Book',noWords:'No words saved yet',
     scanning:'Recognizing Words',analyzing:'Analyzing words...',
     cefrLabel:'CEFR',basicMeaning:'Meaning + Context',
@@ -1572,8 +1588,8 @@ const UI_TEXT = {
     langSetting:'语言设置',nativeLang:'我的语言（母语）',targetLangLabel:'学习语言',langDesc:'请选择母语和要学习的语言',
     save:'保存',cancel:'取消',cancelBtn:'取消',saving:'保存中...',
     memoryDone:'全部记住了！',wordsMemorized:'个单词已记住',studyAgain:'再背一次',quizMode:'测验模式',toBookshelf:'回到书架',toBookshelf2:'回到书架',
-    quizDone:'测验完成！',quizResult:'测验结果',correct:'答对',wrong:'答错',
-    wrongOnly:'❌ 只重做错题',retryAll:'🔄 全部重做',retryQuiz:'再做一次',
+    quizDone:'测验完成',quizResult:'测验结果',correct:'答对',wrong:'答错',
+    wrongOnly:'只重做错题',retryAll:'全部重做',retryQuiz:'再做一次',
     sendToCard:'用记忆卡片背单词',
     adminMenu:'AI 设置',memberMgmt:'成员管理',demoLink:'生成演示链接',
     reviewStatus:'复习进度',
@@ -1594,8 +1610,8 @@ const UI_TEXT = {
     noStatsYet:'还没有学习记录',statsSubHint:'完成记忆卡片后这里会显示记录',
     noSearchResult:'请输入单词',noSearchFound:'没有找到结果',
     quizQuestion:'这个单词是什么意思？',correctLabel:'答对',
-    rateMsg80:'🎉 太棒了！',rateMsg50:'👍 做得好！',rateMsgBad:'💪 再试一次！',
-    wrongWordList:'❌ 错题单词',
+    rateMsg80:'太棒了',rateMsg50:'做得好',rateMsgBad:'再试一次',
+    wrongWordList:'错题单词',
     step1:'第1天',step2:'第2天',step3:'第3天',step6:'第6天',step15:'第15天',step30:'第30天',
     reviewBannerStep:'在遗忘之前复习，记得更久',
     pageAndWords:' 页，约',wordsApprox:' 个单词',
@@ -1615,9 +1631,9 @@ const UI_TEXT = {
     totalCount:'学习次数',bookCount:'书籍数',recentRecord:'最近记录',
     deletedBook:'已删除的书',wordInput:'请输入单词',
     whichBook:'要学习哪本书？',
-    flashCard:'🃏 记忆卡片',quizModeBtn:'🎯 测验模式',
+    flashCard:'记忆卡片',quizModeBtn:'测验模式',
     shootPageBtn:'📷 拍摄书页',manualAddBtn:'✏️ 手动输入',
-    pronounce:'🔊 发音',cardFront:'点击查看释义',cardMeaning:'释义',cardContext:'语境释义',
+    pronounce:'发音',cardFront:'点击查看释义',cardMeaning:'释义',cardContext:'语境释义',
     pageWords:'按页查看单词',savedBook:'已保存的书',noWords:'还没有保存的单词',
     scanning:'正在识别单词',analyzing:'正在分析单词...',
     cefrLabel:'CEFR',basicMeaning:'基本释义 + 语境释义',
@@ -1639,8 +1655,8 @@ const UI_TEXT = {
     langSetting:'Idioma',nativeLang:'Mi idioma (nativo)',targetLangLabel:'Idioma a estudiar',langDesc:'Elige tu idioma nativo y el que estudias',
     save:'Guardar',cancel:'Cancelar',cancelBtn:'Cancelar',saving:'Guardando...',
     memoryDone:'¡Todo memorizado!',wordsMemorized:'palabras memorizadas',studyAgain:'Estudiar de nuevo',quizMode:'Modo test',toBookshelf:'A la estantería',toBookshelf2:'A la estantería',
-    quizDone:'¡Test completado!',quizResult:'Resultado del test',correct:'Correcta',wrong:'Incorrecta',
-    wrongOnly:'❌ Repetir solo los fallos',retryAll:'🔄 Repetir todo',retryQuiz:'Repetir',
+    quizDone:'Test completado',quizResult:'Resultado del test',correct:'Correcta',wrong:'Incorrecta',
+    wrongOnly:'Repetir solo los fallos',retryAll:'Repetir todo',retryQuiz:'Repetir',
     sendToCard:'Estudiar con tarjetas',
     adminMenu:'Ajustes de IA',memberMgmt:'Miembros',demoLink:'Generar enlace demo',
     reviewStatus:'Estado de repaso',
@@ -1661,8 +1677,8 @@ const UI_TEXT = {
     noStatsYet:'Aún no hay registros de estudio',statsSubHint:'Completa las tarjetas y aparecerán aquí',
     noSearchResult:'Escribe una palabra',noSearchFound:'Sin resultados',
     quizQuestion:'¿Qué significa esta palabra?',correctLabel:'Correctas',
-    rateMsg80:'🎉 ¡Excelente!',rateMsg50:'👍 ¡Buen trabajo!',rateMsgBad:'💪 ¡Inténtalo otra vez!',
-    wrongWordList:'❌ Palabras falladas',
+    rateMsg80:'¡Excelente',rateMsg50:'¡Buen trabajo',rateMsgBad:'¡Inténtalo otra vez',
+    wrongWordList:'Palabras falladas',
     step1:'Día 1',step2:'Día 2',step3:'Día 3',step6:'Día 6',step15:'Día 15',step30:'Día 30',
     reviewBannerStep:'Repasa antes de olvidar para retener más tiempo',
     pageAndWords:' páginas, unas',wordsApprox:' palabras',
@@ -1682,9 +1698,9 @@ const UI_TEXT = {
     totalCount:'Sesiones totales',bookCount:'Libros',recentRecord:'Registros recientes',
     deletedBook:'Libro eliminado',wordInput:'Escribe una palabra',
     whichBook:'¿Qué libro estudiamos?',
-    flashCard:'🃏 Tarjetas',quizModeBtn:'🎯 Modo test',
+    flashCard:'Tarjetas',quizModeBtn:'Modo test',
     shootPageBtn:'📷 Fotografiar página',manualAddBtn:'✏️ Añadir a mano',
-    pronounce:'🔊 Pronunciar',cardFront:'Toca para ver el significado',cardMeaning:'Significado',cardContext:'En contexto',
+    pronounce:'Pronunciar',cardFront:'Toca para ver el significado',cardMeaning:'Significado',cardContext:'En contexto',
     pageWords:'Palabras por página',savedBook:'Libro guardado',noWords:'Aún no hay palabras guardadas',
     scanning:'Reconociendo palabras',analyzing:'Analizando palabras...',
     cefrLabel:'CEFR',basicMeaning:'Significado + contexto',
@@ -1726,6 +1742,10 @@ const _ICONS = {
   chevron:  '<path d="m6 9 6 6 6-6"/>',
   award:    '<circle cx="12" cy="8" r="6"/><path d="M15.48 12.89 17 22l-5-3-5 3 1.52-9.11"/>',
   plus:     '<path d="M5 12h14M12 5v14"/>',
+  volume:   '<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.4 5.6a9 9 0 0 1 0 12.8"/>',
+  volumeOff:'<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6M16 9l6 6"/>',
+  check:    '<path d="M20 6 9 17l-5-5"/>',
+  x:        '<path d="M18 6 6 18M6 6l12 12"/>',
 };
 function _ic(name, size){
   const d = _ICONS[name]; if (!d) return '';
@@ -8692,7 +8712,7 @@ function _ltRender(){
   box.innerHTML = `
     <div class="lt-head">
       <div class="lt-kicker">${TT('레벨 테스트','Level test')}</div>
-      <button type="button" class="lt-x" onclick="closeLevelTest()" aria-label="${TT('닫기','Close')}"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg></button>
+      <button type="button" class="lt-x" onclick="closeLevelTest()" aria-label="${TT('닫기','Close')}">${_ic('x',18)}</button>
     </div>
     ${_ltSpines(t, Math.round(((t.at+1)/t.q.length)*100))}
     <div class="lt-caption">${caption}</div>
@@ -11599,49 +11619,59 @@ function _cardFrontBody(w){
   const a=w.analysis||{}, ex=a.exam||{}, lv=w.level||'';
   const isScore=/^\d+$/.test(lv);   // 토익(600/800/900)은 수능 기출·CEFR 배지 미표시
   const pos=a.pos || (a.meanings&&a.meanings[0]&&a.meanings[0].pos) || '';
+  // 전에는 빨간 알약(수능 기출)과 무지개 알약(CEFR)이 카드 맨 위에 혼자 떠 있었다.
+  // 단어와 380px 떨어져 있어서 고아로 읽혔고, 카드에서 가장 밝은 것이 단어가
+  // 아니라 배지였다. 정보는 그대로 두고 단어 밑으로 내려 조용한 글자로 쓴다.
+  const tags = [
+    (!isScore&&ex.tested) ? TX(`수능 기출 {v0}회`,`{v0}× on the exam`,{v0:(ex.exams||ex.count||0)}) : '',
+    (!isScore&&lv) ? `CEFR ${lv}` : '',
+  ].filter(Boolean);
   return `<div style="display:flex;flex-direction:column;height:100%;width:100%;">
-    <div style="display:flex;gap:7px;justify-content:center;flex-wrap:wrap;">
-      ${(!isScore&&ex.tested)?`<span style="font-size:11px;font-weight:700;color:#fff;background:#c0392b;border-radius:99px;padding:3px 11px;">🎯 수능 기출 ${ex.exams||ex.count||0}회</span>`:''}
-      ${(!isScore&&lv)?`<span style="font-size:11px;font-weight:700;color:#fff;background:${_LVC[lv]||'#999'};border-radius:99px;padding:3px 11px;">CEFR ${lv}</span>`:''}
-    </div>
-    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;">
+    <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;">
       <div class="card__word" style="font-size:clamp(28px,7.5vw,46px);" dir="auto">${esc(w.en)}</div>
-      <div class="card__ipa">${w.ipa||''}</div>
-      ${pos?`<div style="font-size:14px;color:#9a7b3a;font-style:italic;">${pos}</div>`:''}
-      ${_hasTts(w) ? `<button onclick="event.stopPropagation();_playSmart('${jsq(w.en)}','${_audioUrl(w,'w')}',null,${_noDeviceTts(w)})" style="background:var(--gold-bg);border:1px solid var(--ink-12);border-radius:99px;padding:8px 18px;font-size:13px;cursor:pointer;font-family:var(--font-body);color:var(--accent);margin-top:6px;">${t('pronounce')}</button>` : ''}
+      ${w.ipa?`<div class="card__ipa">${w.ipa}</div>`:''}
+      ${(pos||tags.length)?`<div class="card__tags">${pos?`<span>${esc(pos)}</span>`:''}${tags.map(x=>`<span>${esc(x)}</span>`).join('')}</div>`:''}
+      ${_hasTts(w) ? `<button type="button" class="auto-chip" onclick="event.stopPropagation();_playSmart('${jsq(w.en)}','${_audioUrl(w,'w')}',null,${_noDeviceTts(w)})">${_ic('volume',16)}${t('pronounce')}</button>` : ''}
     </div>
     <div class="card__tap">${t('cardFront')}</div>
   </div>`;
 }
 // 카드 뒷면 본문
+// 전에는 상자 여섯 개가 각자 다른 색이었다 — 예문(크림) 동의어·파생(청회색)
+// 빈출표현(초록) 팁(금색) 어원(크림). 색이 전부 하드코딩이라 다크 모드에서
+// 통째로 깨졌다(#2b2b2b 글자에 #faf6ef 바탕).
+// 이 카드에서 밝아야 할 것은 하나다 — **예문**. 이 제품의 주장 전체가
+// "사전 뜻이 아니라 이 문장에서의 뜻"이고, 그 증거가 예문이다.
+// 나머지는 라벨 붙은 조용한 줄로 내리고, 색은 전부 램프에서 꺼낸다.
 function _cardBackBody(w){
-  const a=w.analysis||{}, ko=userNativeLang==='ko';
+  const a=w.analysis||{};
   if(!a._official){
     return `<div class="back__label">${t('cardMeaning')}</div><div class="back__meaning">${esc(w.base||'')}</div>`+
-      (_usageBadge(w)?`<div style="margin:6px 0 2px;">${_usageBadge(w)}</div>`:'')+
+      (_usageBadge(w)?`<div style="margin:8px 0 0;">${_usageBadge(w)}</div>`:'')+
       (w.ctx?`<div class="back__label">${t('cardContext')}</div><div class="back__meaning">${esc(w.ctx)}</div>`:'')+
       _literalLine(w)+
       (w.sentence?`<div class="back__label">${TT('예문','Example')}</div><div class="back__meaning" style="font-size:14px;" dir="auto">${esc(w.sentence)}</div>`:'');
   }
-  let h=`<div style="display:flex;align-items:baseline;gap:10px;justify-content:space-between;border-bottom:1px solid rgba(0,0,0,0.08);padding-bottom:10px;margin-bottom:13px;">
-    <span style="font-family:var(--font-display);font-size:24px;font-weight:600;color:#1c3553;" dir="auto">${esc(w.en)}</span>
-    <span style="font-size:13px;color:#8a8a8a;white-space:nowrap;">${w.ipa||''}</span></div>`;
-  h+=`<div style="font-size:11px;font-weight:700;color:#9a7b3a;letter-spacing:0.04em;margin-bottom:5px;">${TT('뜻','MEANING')}</div>`;
+  const row = (label, body) => `<div class="bk-row"><div class="bk-label">${label}</div><div class="bk-body">${body}</div></div>`;
+  let h=`<div class="bk-head">
+    <span class="bk-word" dir="auto">${esc(w.en)}</span>
+    <span class="bk-ipa">${w.ipa||''}</span></div>`;
   const ms=(a.meanings&&a.meanings.length)?a.meanings:[{pos:a.pos||'',ko:w.base||''}].concat(w.ctx?[{pos:'',ko:w.ctx}]:[]);
-  h+=ms.map((m,i)=>`<div style="font-size:15px;color:#2b2b2b;margin:3px 0;line-height:1.4;"><span style="color:#b8860b;font-weight:700;">${['①','②','③','④'][i]||'·'}</span> ${m.pos?`<span style="color:#9a7b3a;font-style:italic;font-size:13px;">${m.pos}</span> `:''}${m.ko||''}</div>`).join('');
+  h+=row(TT('뜻','Meaning'), ms.map((m,i)=>`<div class="bk-mean"><span class="bk-no">${['①','②','③','④'][i]||'·'}</span>${m.pos?`<span class="bk-pos">${esc(m.pos)}</span>`:''}${m.ko||''}</div>`).join(''));
   const ex=a.example||w.sentence;
   if(ex){
-    h+=`<div style="background:#faf6ef;border:1px solid #efe6d6;border-radius:11px;padding:11px 13px;margin-top:15px;">`;
-    if(a.src) h+=`<div style="display:inline-block;font-size:11px;font-weight:700;color:#b03a2e;background:#fbeae7;border-radius:7px;padding:2px 9px;margin-bottom:7px;">🎯 ${a.src} · ${TT('기출 변형','adapted')}</div>`;
-    h+=`<div style="font-size:14px;line-height:1.55;color:#26303d;" dir="auto">${_boldWord(ex,w.en)}</div>`;
-    if(a.example_kr) h+=`<div style="font-size:12.5px;color:#6b7682;margin-top:4px;">${a.example_kr}</div>`;
-    h+=`</div>`;
+    // 이 카드의 유일한 밝은 것. 단어가 문장 안에서 남색으로 살아 있다.
+    h+=row(TT('예문','Example'), `<div class="bk-ex">`
+      + (a.src?`<div class="bk-ex__src">${esc(a.src)} · ${TT('기출 변형','adapted')}</div>`:'')
+      + `<div class="bk-ex__en" dir="auto">${_boldWord(ex,w.en)}</div>`
+      + (a.example_kr?`<div class="bk-ex__ko">${a.example_kr}</div>`:'')
+      + `</div>`);
   }
-  if(a.synonyms&&a.synonyms.length) h+=`<div style="margin-top:12px;"><span style="display:inline-block;font-size:12.5px;background:#eef2f7;color:#3a4a5e;border-radius:9px;padding:6px 12px;"><b style="color:#1c3553;">${TT('동의어','Syn')}</b> ${a.synonyms.join(' · ')}</span></div>`;
-  if(a.deriv&&a.deriv.length) h+=`<div style="margin-top:7px;"><span style="display:inline-block;font-size:12.5px;background:#eef2f7;color:#3a4a5e;border-radius:9px;padding:6px 12px;"><b style="color:#1c3553;">${TT('파생','Deriv')}</b> ${a.deriv.join(' · ')}</span></div>`;
-  if(a.colloc&&a.colloc.length) h+=`<div style="background:#eef5ee;border:1px solid #dcead9;border-radius:11px;padding:10px 13px;margin-top:12px;"><div style="font-size:11px;font-weight:700;color:#3a7a4e;letter-spacing:0.04em;margin-bottom:4px;">${TT('빈출 표현','COLLOCATIONS')}</div>${a.colloc.map(c=>`<div style="font-size:13px;color:#2f4a38;line-height:1.6;">· ${c}</div>`).join('')}</div>`;
-  if(a.tip) h+=`<div style="font-size:12.5px;color:#8a6d1f;background:#fdf7e3;border:1px solid #f2e5b8;border-radius:9px;padding:8px 12px;margin-top:10px;line-height:1.5;">💡 ${a.tip}</div>`;
-  if(a.etym) h+=`<div style="background:#faf6ef;border:1px solid #efe6d6;border-radius:11px;padding:10px 13px;margin-top:12px;"><div style="font-size:11px;font-weight:700;color:#9a7b3a;margin-bottom:3px;">${TT('어원','ETYMOLOGY')}</div><div style="font-size:13px;color:#5a4e33;line-height:1.5;">${a.etym}</div></div>`;
+  if(a.synonyms&&a.synonyms.length) h+=row(TT('동의어','Synonyms'), esc(a.synonyms.join(' · ')));
+  if(a.deriv&&a.deriv.length)       h+=row(TT('파생','Derived'),   esc(a.deriv.join(' · ')));
+  if(a.colloc&&a.colloc.length)     h+=row(TT('빈출 표현','Collocations'), a.colloc.map(c=>`<div class="bk-mean">· ${esc(c)}</div>`).join(''));
+  if(a.tip)  h+=row(TT('팁','Tip'),    a.tip);
+  if(a.etym) h+=row(TT('어원','Origin'), a.etym);
   return `<div style="width:100%;max-width:560px;margin:0 auto;">${h}</div>`;
 }
 // ===== 저장 음원(Gemini TTS) 우선 재생, 없으면 기기 TTS 폴백 =====
@@ -11807,10 +11837,10 @@ function _autoQuizAfterRender(w){
 }
 // 버튼 모양만 바꾼다. 테스트 중에 화면을 다시 그리면 보기 순서가 섞여버린다.
 function _syncAutoChip(){
-  document.querySelectorAll('.auto-chip').forEach(el=>{
-    el.style.color = _autoRead ? 'var(--accent)' : 'var(--ink-60)';
-    el.style.background = _autoRead ? 'var(--gold-bg)' : 'transparent';
-    el.textContent = _autoRead ? TT('🔊 자동 ON','🔊 Auto ON') : TT('🔇 자동','🔇 Auto');
+  document.querySelectorAll('.auto-toggle').forEach(el=>{
+    el.classList.toggle('is-on', !!_autoRead);
+    el.setAttribute('aria-pressed', _autoRead ? 'true' : 'false');
+    el.innerHTML = _ic(_autoRead ? 'volume' : 'volumeOff', 16) + TT('자동 읽기','Auto');
   });
 }
 function toggleAutoRead(){
@@ -11824,7 +11854,7 @@ function toggleAutoRead(){
     const q = window._quiz;
     if (_autoRead && q && q.words && q.idx < q.words.length) _playSmart(q.words[q.idx].en, _audioUrl(q.words[q.idx],'w'));
   }
-  toast(_autoRead?TT('🔊 자동 읽기 켜짐 — 단어를 소리로 읽어줘요','🔊 Auto-read on'):TT('🔇 자동 읽기 꺼짐','🔇 Auto-read off'));
+  toast(_autoRead?TT('자동 읽기 켜짐 — 단어를 소리로 읽어줘요','Auto-read on'):TT('자동 읽기 꺼짐','Auto-read off'));
 }
 function renderStudyCard() {
   const root=document.getElementById('root'), s=studyState, route=stack[stack.length-1];
@@ -11832,7 +11862,7 @@ function renderStudyCard() {
   // 예문 발음 시리즈 폴더 결정용(현재 학습 중인 책 기준). 즐겨찾기 등 섞인 경우엔 '' → 예문은 TTS.
   window._audioSeries = (s.scope==='favorite') ? '' : _audioSeriesFromTitle(findBook(s.bookId)?.title||'');
   const w=s.queue[s.idx], prog=s.idx/s.queue.length*100;
-  root.innerHTML=`<div class="study"><div class="study__top"><span class="study__info">${s.idx+1} / ${s.queue.length}</span><span class="study__info">${s.scope==='favorite'?'⭐ '+(TT('즐겨찾기','Favorites')):(findBook(s.bookId)?.title||'')}</span><span class="auto-chip" onclick="toggleAutoRead()" style="font-size:12px;cursor:pointer;padding:4px 10px;border-radius:99px;border:1px solid var(--ink-12);font-family:var(--font-body);white-space:nowrap;color:${_autoRead?'var(--accent)':'var(--ink-60)'};background:${_autoRead?'var(--gold-bg)':'transparent'};">${_autoRead?TT('🔊 자동 ON','🔊 Auto ON'):TT('🔇 자동','🔇 Auto')}</span><span class="study__close" onclick="back();studyState=null;_autoStop()">✕</span></div><div class="study__bar"><div class="study__fill" style="width:${Math.round(prog)}%"></div></div><div class="study__round">${TX(`${s.round}라운드 · ${s.xList.length}번 틀림`,'Round {v0} · {v1} ✕ so far',{v0:(s.round),v1:(s.xList.length)})}</div><div class="card-wrap" onclick="cardClick(event)"><div class="card ${s.flipped?'card--flip':''} ${(w.analysis&&w.analysis._official)?'card--official':''}"><div class="face face-front">${(w.analysis&&w.analysis._official)?_cardFrontBody(w):`<div class="face-front__center"><div class="card__word" style="font-size:clamp(26px,7.5vw,44px);white-space:normal;overflow-wrap:break-word;word-break:break-word;" dir="auto">${esc(w.en)}</div><div class="card__ipa">${w.ipa||''}</div><button onclick="event.stopPropagation();speak('${jsq(w.en)}')" style="background:var(--gold-bg);border:1px solid var(--ink-12);border-radius:99px;padding:6px 16px;font-size:12px;cursor:pointer;font-family:var(--font-body);color:var(--accent);margin-top:8px;">${t('pronounce')}</button></div><div class="card__tap">${t('cardFront')}</div>`}</div><div class="face face-back">${(w.analysis&&w.analysis._official)?_cardBackBody(w):`<div class="back__word" style="font-size:clamp(18px,5vw,27px);white-space:normal;overflow-wrap:break-word;word-break:break-word;" dir="auto">${esc(w.en)}</div>${_cardBackBody(w)}`}</div></div></div><div class="ox-row"><button class="ox-btn ox-x" onclick="advance(false)">✕</button><button class="ox-btn ox-o" onclick="advance(true)">○</button></div><div class="ox-hint"><div class="ox-hint__nav">${TT('👈 이전　·　🔄 가운데 탭 뜻보기　·　외움 👉','👈 Prev　·　🔄 Tap center to flip　·　Got it 👉')}</div><div class="ox-hint__sub">${TT('아래 <b class="hx">✕</b> 모름　<b class="ho">○</b> 외움','<b class="hx">✕</b> Again　<b class="ho">○</b> Got it')}<span class="kbd-only">　·　<kbd>←</kbd> ${TT('이전','Prev')} <kbd>↑</kbd> ${TT('모름','Again')} <kbd>→</kbd> ${TT('외움','Got it')} <kbd>Space</kbd> ${TT('뒤집기','Flip')}</span></div></div></div>`;
+  root.innerHTML=`<div class="study"><div class="study__top"><span class="study__info">${s.idx+1} / ${s.queue.length}</span><span class="study__info">${s.scope==='favorite'?TT('즐겨찾기','Favorites'):(findBook(s.bookId)?.title||'')}</span><button type="button" class="auto-chip auto-toggle${_autoRead?' is-on':''}" onclick="toggleAutoRead()" aria-pressed="${_autoRead?'true':'false'}">${_ic(_autoRead?'volume':'volumeOff',16)}${TT('자동 읽기','Auto')}</button><button type="button" class="study__close" onclick="back();studyState=null;_autoStop()" aria-label="${TT('닫기','Close')}">${_ic('x',18)}</button></div><div class="study__bar"><div class="study__fill" style="width:${Math.round(prog)}%"></div></div><div class="study__round">${TX(`${s.round}라운드 · ${s.xList.length}번 틀림`,'Round {v0} · {v1} ✕ so far',{v0:(s.round),v1:(s.xList.length)})}</div><div class="card-wrap" onclick="cardClick(event)"><div class="card ${s.flipped?'card--flip':''} ${(w.analysis&&w.analysis._official)?'card--official':''}"><div class="face face-front">${(w.analysis&&w.analysis._official)?_cardFrontBody(w):`<div class="face-front__center"><div class="card__word" style="font-size:clamp(26px,7.5vw,44px);white-space:normal;overflow-wrap:break-word;word-break:break-word;" dir="auto">${esc(w.en)}</div><div class="card__ipa">${w.ipa||''}</div><button type="button" class="auto-chip" onclick="event.stopPropagation();speak('${jsq(w.en)}')">${_ic('volume',16)}${t('pronounce')}</button></div><div class="card__tap">${t('cardFront')}</div>`}</div><div class="face face-back">${(w.analysis&&w.analysis._official)?_cardBackBody(w):`<div class="back__word" style="font-size:clamp(18px,5vw,27px);white-space:normal;overflow-wrap:break-word;word-break:break-word;" dir="auto">${esc(w.en)}</div>${_cardBackBody(w)}`}</div></div></div><div class="ox-row"><button type="button" class="ox-btn ox-x" onclick="advance(false)">${_ic('x',18)}${TT('모름','Again')}</button><button type="button" class="ox-btn ox-o" onclick="advance(true)">${_ic('check',18)}${TT('외움','Got it')}</button></div><div class="ox-hint">${TT('카드를 탭하면 뜻이 보여요','Tap the card to see the meaning')}<span class="kbd-only"><kbd>Space</kbd> ${TT('뒤집기','Flip')} <kbd>←</kbd> ${TT('이전','Prev')} <kbd>↑</kbd> ${TT('모름','Again')} <kbd>→</kbd> ${TT('외움','Got it')}</span></div></div>`;
   _autoAfterRender(w, s.flipped);
   _preloadCardAudio(w, s);
 }
@@ -13836,7 +13866,9 @@ function renderQuiz() {
     clearQuizState(); // 결과 화면 도달 → 진행 저장 삭제(중복 채점·재개 방지)
     const rate = Math.round(q.correct / q.words.length * 100);
     saveStats(q.bookId, q.words.length, q.correct, q.scope === 'page' ? q.pageNum : null);
-    const rateColor = rate>=80?'#1c7c3c':rate>=50?'#b35900':'#c0392b';
+    // 50% 와 49% 가 주황/빨강으로 갈라져 '실패'로 읽힐 이유가 없다.
+    // 잘한 경우만 초록으로 표시하고 나머지는 잉크색 — 점수는 숫자가 말한다.
+    const rateColor = rate>=80?'var(--ok)':'var(--ink-100)';
     const rateMsg = rate>=80?t('rateMsg80'):rate>=50?t('rateMsg50'):t('rateMsgBad');
     const wrongWords = q.words.filter((_,i)=>!q._correct?.includes(i));
     window._wrongWords = wrongWords;
@@ -13849,7 +13881,7 @@ function renderQuiz() {
     const gated = gateReview || gateFirst;
     if (gated && wrongWords.length === 0) {
       const ko = userNativeLang==='ko';
-      root.innerHTML = `<div class="scr"><div class="done" style="padding-top:70px;text-align:center;"><div style="font-size:34px;margin-bottom:10px;">✅</div><div style="font-size:14px;color:var(--ink-60);">${TT('퀴즈 통과! 점수를 반영하는 중...','Passed! Scoring...')}</div></div></div>`;
+      root.innerHTML = `<div class="scr"><div class="done" style="padding-top:70px;text-align:center;"><div style="color:var(--ok);margin-bottom:12px;">${_ic('check',32)}</div><div style="font-size:14px;color:var(--ink-60);">${TT('퀴즈 통과! 점수를 반영하는 중...','Passed! Scoring...')}</div></div></div>`;
       if (gateReview){
         const pend = window._pendingReview; window._pendingReview = null;
         updateReviewStep(pend).then(async ()=>{ try{ await checkReviews(); }catch(e){}
@@ -13866,7 +13898,7 @@ function renderQuiz() {
     // (암기카드를 거치지 않아도, 처음 학습하는 Day를 다 맞히면 첫 암기 점수를 준다)
     if (!gated && q.scope==='page' && q.pageNum!=null && q.bookId && q.bookId!=='__fav__' && wrongWords.length===0) {
       const ko = userNativeLang==='ko';
-      root.innerHTML = `<div class="scr"><div class="done" style="padding-top:70px;text-align:center;"><div style="font-size:34px;margin-bottom:10px;">✅</div><div style="font-size:14px;color:var(--ink-60);">${TT('통과! 점수를 반영하는 중...','Passed! Scoring...')}</div></div></div>`;
+      root.innerHTML = `<div class="scr"><div class="done" style="padding-top:70px;text-align:center;"><div style="color:var(--ok);margin-bottom:12px;">${_ic('check',32)}</div><div style="font-size:14px;color:var(--ink-60);">${TT('통과! 점수를 반영하는 중...','Passed! Scoring...')}</div></div></div>`;
       (async ()=>{
         try{ await _registerFirstStudy(q.bookId, q.pageNum); }catch(e){}     // 복습 일정 등록(없으면 생성)
         try{ await _awardFirstStudyPoints(q.bookId, q.pageNum, true); }catch(e){} // 첫 통과면 지급('이미 받은 페이지' 집합으로 판정)
@@ -13880,18 +13912,18 @@ function renderQuiz() {
       try { _registerFirstStudy(q.bookId, q.pageNum); } catch(e){}
     }
     const gateNote = (gated && wrongWords.length>0)
-      ? `<div style="width:100%;background:#fff3e0;border:1px solid #f0c98a;border-radius:12px;padding:12px 14px;margin:14px 0 0;font-size:12.5px;color:#8a5a00;line-height:1.6;text-align:left;">⚠️ ${TX(`아직 <b>점수를 받지 못했어요.</b> 아래 <b>틀린 {v0}개 다시 풀기</b>로 <b>모두 맞히면</b> 점수를 받아요.`,`No points yet. Retry the {v0} wrong word(s) and get them all right to earn points.`,{v0:(wrongWords.length)})}</div>`
+      ? `<div style="width:100%;background:var(--bg-input);border:1px solid var(--ink-12);border-radius:12px;padding:12px 16px;margin:16px 0 0;font-size:13px;color:var(--ink-60);line-height:1.6;text-align:left;">⚠️ ${TX(`아직 <b>점수를 받지 못했어요.</b> 아래 <b>틀린 {v0}개 다시 풀기</b>로 <b>모두 맞히면</b> 점수를 받아요.`,`No points yet. Retry the {v0} wrong word(s) and get them all right to earn points.`,{v0:(wrongWords.length)})}</div>`
       : '';
     // 넛지: 암기카드 없이 '테스트만' 했는데, 아직 안 배운(점수 없는) Day를 만점 못 했을 때
     // → 강제하지 않고 '암기카드로 먼저 외우기'를 권함.
     const _firstStudyUnscored = (!gated && q.scope==='page' && q.pageNum!=null && q.bookId && q.bookId!=='__fav__' && wrongWords.length>0 && !_scoredPages.has(q.bookId+'|'+q.pageNum));
     const nudgeNote = _firstStudyUnscored
-      ? `<div style="width:100%;background:var(--gold-bg);border:1px solid #f0c98a;border-radius:12px;padding:13px 15px;margin:14px 0 0;font-size:13px;color:#8a5a00;line-height:1.6;text-align:left;">🃏 ${TX(`아직 다 못 외웠어요. <b>암기카드로 먼저 외우고</b> 다시 테스트하면 통과해서 <b>점수</b>도 받기 쉬워요!`,`Not fully memorized yet. Study with flashcards first, then test again to pass and earn points.`)}</div>`
+      ? `<div style="width:100%;background:var(--bg-input);border:1px solid var(--ink-12);border-radius:12px;padding:12px 16px;margin:16px 0 0;font-size:13px;color:var(--ink-60);line-height:1.6;text-align:left;">🃏 ${TX(`아직 다 못 외웠어요. <b>암기카드로 먼저 외우고</b> 다시 테스트하면 통과해서 <b>점수</b>도 받기 쉬워요!`,`Not fully memorized yet. Study with flashcards first, then test again to pass and earn points.`)}</div>`
       : '';
     // 게이트 상태에서 '전체 다시'도 게이트를 유지해야 함(통과 시 점수 지급).
     const retryAllOnclick = gated ? `startReviewQuiz('${jsq(q.bookId)}','${jsq(String(q.pageNum))}')` : `startQuiz('${q.bookId}','${q.scope}','${q.pageNum}')`;
     root.innerHTML = `<div class="scr" style="padding-bottom:24px;">
-      <div class="topnav"><span></span><span class="topnav__title">${t('quizResult')}</span><span class="topnav__right" onclick="goTab('books')">✕</span></div>
+      <div class="topnav"><span></span><span class="topnav__title">${t('quizResult')}</span><button type="button" class="topnav__right study__close" onclick="goTab('books')" aria-label="${TT('닫기','Close')}">${_ic('x',18)}</button></div>
       <div class="done" style="padding-top:0;">
         <div style="font-size:13px;color:var(--ink-40);">${t('quizDone')}</div>
         <div class="done__n" style="color:${rateColor};">${rate}%</div>
@@ -13899,8 +13931,8 @@ function renderQuiz() {
         <div style="font-size:14px;color:${rateColor};margin-top:4px;font-weight:600;">${rateMsg}</div>
         ${gateNote}${nudgeNote}
         <div class="done__grid" style="margin-top:16px;">
-          <div class="done__tile" style="text-align:center;"><div class="done__tile-label">${t('correct')}</div><div class="done__tile-value" style="color:#1c7c3c;">${q.correct}</div></div>
-          <div class="done__tile" style="text-align:center;"><div class="done__tile-label">${t('wrong')}</div><div class="done__tile-value" style="color:#c0392b;">${wrongWords.length}</div></div>
+          <div class="done__tile" style="text-align:center;"><div class="done__tile-label">${t('correct')}</div><div class="done__tile-value" style="color:var(--ok);">${q.correct}</div></div>
+          <div class="done__tile" style="text-align:center;"><div class="done__tile-label">${t('wrong')}</div><div class="done__tile-value" style="color:${wrongWords.length?'var(--warn)':'var(--ink-45)'};">${wrongWords.length}</div></div>
         </div>
         ${wrongWords.length>0?`<div style="width:100%;margin-top:16px;text-align:left;"><div style="font-size:12px;font-weight:700;color:var(--ink-60);margin-bottom:8px;">${t('wrongWordList')} (${wrongWords.length}${TT('개','')})</div><div style="background:var(--bg-card);border-radius:12px;padding:12px;max-height:160px;overflow-y:auto;">${wrongWords.map(w=>`<div style="display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--ink-07);"><span style="font-size:13px;font-weight:600;">${esc(w.en)}</span><span style="font-size:12px;color:var(--ink-60);">${esc(w.base)}</span></div>`).join('')}</div></div>`:''}
         <div style="width:100%;margin-top:16px;display:flex;flex-direction:column;gap:10px;">
@@ -13929,16 +13961,16 @@ function renderQuiz() {
   }
   const choices = shuffle([w, ...others]);
   root.innerHTML = `<div class="scr" style="padding-bottom:20px;">
-    <div class="study__top" style="margin-top:8px;"><span class="study__info">${q.idx+1} / ${q.words.length}</span><span class="auto-chip" onclick="toggleAutoRead()" style="font-size:12px;cursor:pointer;padding:4px 10px;border-radius:99px;border:1px solid var(--ink-12);font-family:var(--font-body);white-space:nowrap;color:${_autoRead?'var(--accent)':'var(--ink-60)'};background:${_autoRead?'var(--gold-bg)':'transparent'};">${_autoRead?TT('🔊 자동 ON','🔊 Auto ON'):TT('🔇 자동','🔇 Auto')}</span><span class="study__close" onclick="clearQuizState();_autoStop();goTab('books')">✕</span></div>
+    <div class="study__top" style="margin-top:8px;"><span class="study__info">${q.idx+1} / ${q.words.length}</span><button type="button" class="auto-chip auto-toggle${_autoRead?' is-on':''}" onclick="toggleAutoRead()" aria-pressed="${_autoRead?'true':'false'}">${_ic(_autoRead?'volume':'volumeOff',16)}${TT('자동 읽기','Auto')}</button><button type="button" class="study__close" onclick="clearQuizState();_autoStop();goTab('books')" aria-label="${TT('닫기','Close')}">${_ic('x',18)}</button></div>
     <div class="study__bar"><div class="study__fill" style="width:${prog}%"></div></div>
     <div style="flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 0;">
-      <div style="text-align:center;margin-bottom:30px;">
-        <div style="font-size:11px;color:var(--ink-40);margin-bottom:8px;">${t('quizQuestion')}</div>
-        <div style="font-family:var(--font-display);font-size:36px;letter-spacing:-0.04em;color:var(--ink-100);" dir="auto">${esc(w.en)}</div>
-        <button onclick="speak('${jsq(w.en)}')" style="background:none;border:none;cursor:pointer;font-size:18px;margin-top:8px;">🔊</button>
+      <div style="text-align:center;margin-bottom:28px;">
+        <div style="font-size:12px;color:var(--ink-45);margin-bottom:8px;">${t('quizQuestion')}</div>
+        <div style="font-family:var(--font-display);font-size:36px;font-weight:600;letter-spacing:-0.02em;color:var(--ink-100);" dir="auto">${esc(w.en)}</div>
+        <button type="button" class="auto-chip" onclick="speak('${jsq(w.en)}')" style="margin-top:12px;" aria-label="${t('pronounce')}">${_ic('volume',16)}${t('pronounce')}</button>
       </div>
-      <div style="display:flex;flex-direction:column;gap:10px;">
-        ${choices.map((c,i) => `<button onclick="answerQuiz('${jsq(c.en)}','${jsq(w.en)}')" class="quiz-choice" style="padding:14px;border-radius:12px;border:1.5px solid var(--ink-12);background:var(--bg-card);color:var(--ink-100);font-family:var(--font-body);font-size:14px;cursor:pointer;text-align:left;">${String.fromCharCode(65+i)}. ${esc(c.base)}</button>`).join('')}
+      <div style="display:flex;flex-direction:column;gap:8px;">
+        ${choices.map(c => `<button type="button" onclick="answerQuiz('${jsq(c.en)}','${jsq(w.en)}')" class="quiz-choice">${esc(c.base)}</button>`).join('')}
       </div>
     </div>
   </div>`;
