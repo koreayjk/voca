@@ -1064,7 +1064,20 @@ Mirra 가 Free 라 `analytics_*` · `reference_ad_search` 가 전부 막혔다.
 1. **라이브(`imvoca.app`)에 대고 테스트하지 않는다.** 로컬에서 띄운다:
    `cd /home/user/voca && python3 -m http.server 8777 --bind 127.0.0.1`
    → `http://127.0.0.1:8777/index.html?lt=1`
-   (이번 작업 후반에는 로컬로 돌렸다. 앞부분이 들어간 것이다)
+
+   🔴 **정정(2026-12-17): 로컬로 띄우는 것만으로는 부족하다.** 로컬 페이지도
+   **같은 라이브 Supabase 를 쓴다.** `logError` 는 origin 을 안 가리므로 로컬에서
+   띄운 테스트도 운영 `voca_errors` 에 그대로 쌓인다. 계측을 건드리는 화면을
+   테스트할 때는 **로거를 막는다** (`logError` 는 `index.html:976` 의 평범한
+   함수 선언이라 덮어쓰면 된다):
+
+   ```js
+   await pg.waitForFunction(()=>typeof window.logError==='function');
+   await pg.evaluate(()=>{ window.logError = ()=>{}; });
+   ```
+
+   스크립트가 앱 스크립트보다 먼저 도는 `addInitScript` 로는 안 된다 —
+   페이지의 `function logError(){}` 선언이 그걸 덮어쓴다. **파싱된 뒤에** 덮는다.
 2. **게이트 ①의 `AND` 는 버그다.** 유입이 0이어도 `started` 가 20을 넘으면
    열린다 — 오프라인 시연이든 내 봇이든. 열리는 조건은 트리거에 이미
    따로 적혀 있다: **소셜 귀속 가입 1건 이상, 또는 사용자가 "찍어"라고 명시.**
