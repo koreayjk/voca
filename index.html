@@ -499,8 +499,8 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .btn:active { filter: brightness(0.88); transform: scale(0.98); transition: transform 0.05s, filter 0.05s; }
 .ox-btn:active { filter: brightness(0.85); transform: scale(0.96); transition: transform 0.05s, filter 0.05s; }
 .btn { width: 100%; padding: 15px 14px; border-radius: 13px; font-family: var(--font-body); font-weight: 600; font-size: 15px; cursor: pointer; border: none; text-align: center; letter-spacing: -0.01em; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .12s ease, box-shadow .18s ease, filter .12s ease; }
-.btn-solid { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0) 60%), var(--accent-fill); color: var(--on-accent); box-shadow: 0 2px 6px rgba(15,34,56,0.18), 0 10px 22px rgba(15,34,56,0.18); }
-@media (hover: hover) and (pointer: fine) { .btn-solid:hover { box-shadow: 0 3px 8px rgba(15,34,56,0.22), 0 14px 30px rgba(15,34,56,0.22); transform: translateY(-1px); } }
+.btn-solid { background: var(--accent-fill); color: var(--on-accent); box-shadow: 0 2px 8px rgba(44,33,24,0.10); }
+@media (hover: hover) and (pointer: fine) { .btn-solid:hover { background: var(--accent-fill-hover); } }
 .btn-outline { background: var(--bg-card); color: var(--ink-100); border: 1.5px solid var(--ink-12); box-shadow: var(--shadow-sm); }
 /* ── 레벨 테스트 오버레이 ──────────────────────────────────────────
    진행 표시는 '책등 열두 개'다. 이분 탐색은 후보 범위를 좁히기만 하므로
@@ -526,10 +526,7 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .lt-quiet { display: block; width: auto; padding: 12px 16px; margin: 16px auto 0; border: none; background: none; border-radius: 8px; color: var(--ink-45); font-size: 13px; font-family: var(--font-body); cursor: pointer; transition: color .15s ease; }
 .lt-quiet:hover { color: var(--ink-100); }
 .lt-more { padding: 8px 0 0; font-size: 12px; color: var(--ink-45); }
-/* 작은 모달 안에서 .btn-solid 의 흰 그라데이션 + 그림자 2겹은 과하다 */
-.lt-box .btn { border-radius: 12px; }
-.lt-box .btn-solid { background: var(--accent-fill); box-shadow: none; }
-.lt-box .btn-solid:hover { background: var(--accent-fill-hover); box-shadow: none; transform: none; }
+.lt-box .btn { border-radius: 12px; box-shadow: none; }
 .lt-miss { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--ink-07); font-size: 13px; line-height: 1.5; }
 .lt-miss b { font-family: var(--font-display); font-weight: 600; color: var(--ink-100); white-space: nowrap; }
 .lt-miss span { color: var(--ink-45); text-align: right; }
@@ -590,8 +587,8 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .topbar-btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 8px; background: var(--bg-card); color: var(--ink-60); font-family: var(--font-body); font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
 .topbar-btn:hover { color: var(--ink-100); border-color: var(--ink-40); }
 .topbar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.topbar-btn--accent { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
-.topbar-btn--accent:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); color: var(--on-accent); }
+.topbar-btn--accent { background: none; border-color: var(--accent); color: var(--accent); font-weight: 600; }
+.topbar-btn--accent:hover { background: var(--ink-05); border-color: var(--accent); color: var(--accent); }
 .topbar-btn--ink { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-card); }
 .topbar-btn--ink:hover { color: var(--bg-card); border-color: var(--ink-100); opacity: .88; }
 .topbar-btn--gold { background: var(--gold-bg); border-color: var(--ink-12); color: var(--accent); }
