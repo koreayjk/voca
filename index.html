@@ -400,16 +400,44 @@ body { word-break: keep-all; overflow-wrap: break-word; }
    아이폰 노치·홈바 영역도 피하도록 safe-area 를 패딩에 더한다. */
 .auth-screen { position: fixed; inset: 0; display: flex; align-items: flex-start; justify-content: center; background: var(--bg-page); overflow-y: auto; -webkit-overflow-scrolling: touch;
                padding: calc(20px + env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-right, 0px)) calc(20px + env(safe-area-inset-bottom, 0px)) calc(20px + env(safe-area-inset-left, 0px)); }
-.auth-card { width: 100%; max-width: 440px; margin: auto; background: var(--bg-card); border-radius: 22px; overflow: hidden; display: flex; box-shadow: 0 4px 12px rgba(40,25,10,0.06), 0 24px 60px rgba(40,25,10,0.16); }
+.auth-card { width: 100%; max-width: 440px; margin: auto; background: var(--bg-card); border-radius: 16px; overflow: hidden; display: flex; box-shadow: 0 12px 40px rgba(44,33,24,0.12); }
 .auth-aside { display: none; }
-.auth-main { flex: 1; padding: 36px 32px; }
+.auth-main { flex: 1; padding: 32px; }
+/* ── 로그인 · 회원가입 ──────────────────────────────────────────────
+   왼쪽 패널만 자기 팔레트(남색 그라데이션 + 금색 #f0a830)를 쓰고 있었다.
+   금색은 앱 어디에서도 강조색이 아니다 — 한 화면에 브랜드가 둘이었다.
+   패널은 남기되(비대칭 분할은 이 화면에 맞다) 색은 램프에서 꺼낸다. */
+.auth-mobile-logo { display: flex; flex-direction: column; align-items: center; gap: 12px; margin-bottom: 24px; }
+.auth-lang { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; box-sizing: border-box; background: none; border: 1px solid var(--ink-12); border-radius: 8px; font-family: var(--font-body); font-size: 13px; color: var(--ink-60); cursor: pointer; transition: color .15s ease, border-color .15s ease; }
+.auth-lang:hover { color: var(--ink-100); border-color: var(--ink-40); }
+.auth-patent { display: inline-flex; align-items: center; gap: 8px; font-size: 11px; color: rgba(243,236,224,0.55); }
+.auth-patent--light { color: var(--ink-45); }
+/* 입력 규칙을 placeholder 에만 두면 입력을 시작하는 순간 사라진다 */
+.auth-lbl { display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--ink-60); margin-bottom: 8px; }
+.auth-lbl i { font-style: normal; font-size: 11px; color: var(--ink-45); }
+.auth-help { font-size: 11px; color: var(--ink-45); margin: -8px 0 12px; }
+.auth-seg { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 10px; background: var(--bg-input); color: var(--ink-60); font-family: var(--font-body); font-size: 13px; cursor: pointer; transition: color .15s ease, border-color .15s ease; }
+.auth-seg:hover { color: var(--ink-100); border-color: var(--ink-40); }
+.auth-seg.is-on { border-color: var(--accent); color: var(--accent); }
+.auth-lang:focus-visible, .auth-seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 @media (min-width: 768px) {
   .auth-card { max-width: 900px; min-height: 560px; }
-  .auth-aside { display: flex; flex-direction: column; justify-content: center; width: 42%; padding: 48px 40px; background: linear-gradient(158deg, #26405f 0%, #0f1d2e 100%); color: #f3ece0; position: relative; }
-  .auth-main { width: 58%; padding: 56px 56px; display: flex; flex-direction: column; justify-content: center; }
+  .auth-aside { display: flex; flex-direction: column; justify-content: center; width: 42%; padding: 40px; background: var(--accent-dark); color: #f3ece0; position: relative; }
+  .auth-main { width: 58%; padding: 48px; display: flex; flex-direction: column; justify-content: center; }
   .auth-mobile-logo { display: none; }
-  .auth-feat { display: flex; align-items: center; gap: 12px; margin-top: 18px; font-size: 14px; color: rgba(243,236,224,0.92); }
-  .auth-feat .ic { font-size: 20px; width: 26px; text-align: center; flex-shrink: 0; }
+  .auth-claim { font-size: 14px; color: rgba(243,236,224,0.72); margin-top: 8px; line-height: 1.6; word-break: keep-all; }
+  .auth-claim b { color: #f3ece0; font-weight: 600; }
+  .auth-payoff { margin-top: 24px; background: rgba(243,236,224,0.06); border: 1px solid rgba(243,236,224,0.10); border-radius: 12px; padding: 16px; }
+  .auth-payoff__sent { font-size: 14px; line-height: 1.6; color: rgba(243,236,224,0.88); margin-bottom: 12px; }
+  .auth-payoff__sent b { color: #f3ece0; font-weight: 600; border-bottom: 2px solid rgba(243,236,224,0.45); }
+  .auth-payoff__row { display: flex; gap: 12px; align-items: baseline; font-size: 13px; line-height: 1.6; }
+  .auth-payoff__row span { flex: 0 0 76px; font-size: 11px; color: rgba(243,236,224,0.45); }
+  .auth-payoff__row s { color: rgba(243,236,224,0.45); }
+  .auth-payoff__row em { font-style: normal; color: #f3ece0; }
+  .auth-feats { margin-top: 24px; }
+  .auth-feat { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; color: rgba(243,236,224,0.72); word-break: keep-all; }
+  .auth-feat .ic { display: flex; width: 20px; flex-shrink: 0; color: rgba(243,236,224,0.5); }
+  .auth-patent { margin-top: 24px; }
   /* PC: 사이드바 하단 액션 영역 (관리/Premium/알림/앱소개/My) */
   .dock-bottom { display: flex !important; flex-direction: column; gap: 4px; margin-top: auto; padding-top: 16px; border-top: 1px solid var(--ink-07); }
   .dock-mini { display: flex; align-items: center; gap: 12px; position: relative; background: none; border: none; border-radius: 10px; padding: 12px 14px; font-family: var(--font-body); font-size: 14px; font-weight: 500; color: var(--ink-60); cursor: pointer; text-align: left; transition: background .15s ease, color .15s ease; }
@@ -1742,6 +1770,11 @@ const _ICONS = {
   volumeOff:'<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6M16 9l6 6"/>',
   check:    '<path d="M20 6 9 17l-5-5"/>',
   x:        '<path d="M18 6 6 18M6 6l12 12"/>',
+  camera:   '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
+  crosshair:'<circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/>',
+  repeat:   '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
+  chart:    '<path d="M3 3v16a2 2 0 0 0 2 2h16"/><path d="M7 16v-5M12 16V8M17 16v-3"/>',
+  globe:    '<circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/>',
 };
 function _ic(name, size){
   const d = _ICONS[name]; if (!d) return '';
@@ -9176,12 +9209,22 @@ function renderLogin(tab) {
   // 랜딩페이지 CTA(?signup=1)로 들어온 방문자는 회원가입 탭을 기본으로 (로그인 화면 마찰 줄이기)
   if (!tab) tab = /[?&]signup=1/.test(location.search) ? 'signup' : 'login';
   const feats = [
-    ['📷',TT('사진 한 장으로 단어 추출','Extract words from one photo')],
-    ['🎯',TT('문맥에 맞는 정확한 뜻','Context-based meanings')],
-    ['🔁',TT('망각곡선 복습으로 오래 기억','Forgetting-curve review')],
-    ['📊',TT('CEFR 난이도 자동 분류','Automatic CEFR levels')],
+    ['camera',   TT('사진 한 장으로 단어 추출','Extract words from one photo')],
+    ['crosshair',TT('문맥에 맞는 정확한 뜻','Context-based meanings')],
+    ['repeat',   TT('망각곡선 복습으로 오래 기억','Forgetting-curve review')],
+    ['chart',    TT('CEFR 난이도 자동 분류','Automatic CEFR levels')],
   ];
-  const welcome = tab==='login' ? TT('빡공합시다 📚','Welcome back 📚') : TT('30초면 시작해요 📚','Start in 30 seconds 📚');
+  // 머리말: 로그인 탭의 '빡공합시다 📚'(영문 'Welcome back 📚')는 인사말이다.
+  // 어느 제품에나 붙고, 무슨 화면인지는 탭이 이미 말한다. 탭이 못 하는 말만 남긴다.
+  const welcome = tab==='login' ? TT('이어서 외우기','Continue studying')
+                                : TT('30초면 시작해요','Start in 30 seconds');
+  // 🔴 이 줄이 분기 밖에 있어서 '회원가입' 탭에서도 '로그인하세요'라고 말하고 있었다.
+  const subline = tab==='login' ? TT('외운 단어와 복습 일정이 그대로 있어요','Your words and review schedule are waiting')
+                                : TT('이름 · 이메일 · 비밀번호만 받아요','Just a name, an email and a password');
+  // 가입 전에 주장 대신 실물을 하나 보여준다. 영상 끝의 의미 카드와 같은 예다.
+  const payoff = (userNativeLang==='ko')
+    ? { s1:'…the house was ', w:'still', s2:', and no one spoke…', t1:'사전', d1:'아직도 · 여전히', t2:'이 지문에서는', d2:'고요한, 움직임 없는' }
+    : { s1:'…they lived in a ', w:'mean', s2:' little house…', t1:'Dictionary', d1:'unkind, or: to signify', t2:'In this book', d2:'shabby, poor, run-down' };
   const gkBtns = `
     <button type="button" onclick="signInWithProvider('google')" style="width:100%;display:flex;align-items:center;justify-content:center;gap:10px;background:#fff;border:1px solid var(--ink-12);border-radius:10px;padding:12px;font-family:var(--font-body);font-size:14px;font-weight:500;color:#1f1f1f;cursor:pointer;margin-bottom:10px;">
       <svg width="18" height="18" viewBox="0 0 48 48"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3c-1.6 4.7-6.1 8-11.3 8-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.5 29.5 4.5 24 4.5 13.2 4.5 4.5 13.2 4.5 24S13.2 43.5 24 43.5 43.5 34.8 43.5 24c0-1.2-.1-2.3-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.9 1.2 8 3.1l5.7-5.7C34.5 6.5 29.5 4.5 24 4.5 16.3 4.5 9.7 8.9 6.3 14.7z"/><path fill="#4CAF50" d="M24 43.5c5.4 0 10.3-2.1 14-5.4l-6.5-5.5c-2 1.5-4.6 2.4-7.5 2.4-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.6 39 16.2 43.5 24 43.5z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.3-2.2 4.2-4.1 5.6l6.5 5.5c-.5.4 7-5.1 7-15.1 0-1.2-.1-2.3-.4-3.5z"/></svg>
@@ -9200,42 +9243,41 @@ function renderLogin(tab) {
     <div class="auth-screen">
       <div class="auth-card">
         <div class="auth-aside">
-          <img src="https://imvoca.app/2.png" style="width:88px;height:88px;object-fit:contain;border-radius:18px;background:#fff;padding:8px;margin-bottom:18px;">
-          <div style="font-family:var(--font-display);font-size:30px;font-weight:700;letter-spacing:-0.01em;">IM VOCA</div>
-          <div style="font-size:14px;color:rgba(243,236,224,0.7);margin-top:8px;line-height:1.6;">${TT('교재를 찍으면 끝.<br>단어장은 <b style=\"color:#f0a830;\">AI</b>가 만들어 드려요.','Just snap your book.<br><b style=\"color:#f0a830;\">AI</b> builds your vocab list.')}</div>
-          <div style="margin-top:14px;">
-            ${feats.map(f=>`<div class="auth-feat"><span class="ic">${f[0]}</span><span>${f[1]}</span></div>`).join('')}
+          <img src="https://imvoca.app/2.png" style="width:72px;height:72px;object-fit:contain;border-radius:16px;background:#fff;padding:8px;margin-bottom:16px;">
+          <div style="font-family:var(--font-display);font-size:28px;font-weight:600;letter-spacing:-0.01em;">IM VOCA</div>
+          <div class="auth-claim">${TT('교재를 찍으면 끝.<br>단어장은 <b>AI</b>가 만들어 드려요.','Just snap your book.<br><b>AI</b> builds your vocab list.')}</div>
+          <div class="auth-payoff">
+            <div class="auth-payoff__sent">${payoff.s1}<b>${payoff.w}</b>${payoff.s2}</div>
+            <div class="auth-payoff__row"><span>${payoff.t1}</span><s>${payoff.d1}</s></div>
+            <div class="auth-payoff__row is-now"><span>${payoff.t2}</span><em>${payoff.d2}</em></div>
           </div>
-          <div style="margin-top:20px;display:inline-flex;align-items:center;gap:7px;background:rgba(240,168,48,0.14);border:1px solid rgba(240,168,48,0.4);border-radius:99px;padding:6px 13px;">
-            <span style="font-size:13px;">🏅</span>
-            <span style="font-size:11.5px;font-weight:700;color:#f0a830;letter-spacing:0.02em;">${TT('특허출원 기술 · 제10-2026-0127089호','Patent Pending · KR 10-2026-0127089')}</span>
+          <div class="auth-feats">
+            ${feats.map(f=>`<div class="auth-feat"><span class="ic">${_ic(f[0],18)}</span><span>${f[1]}</span></div>`).join('')}
           </div>
+          <div class="auth-patent">${_ic('award',14)}<span>${TT('특허출원 기술 · 제10-2026-0127089호','Patent Pending · KR 10-2026-0127089')}</span></div>
         </div>
         <div class="auth-main">
-          <div class="auth-mobile-logo" style="text-align:center;margin-bottom:18px;">
-            <img src="https://imvoca.app/2.png" style="width:84px;height:84px;object-fit:contain;border-radius:18px;">
-            <div style="font-family:var(--font-display);font-size:24px;font-weight:700;color:var(--ink-100);margin-top:6px;">IM VOCA</div>
-            <div style="margin-top:8px;display:inline-flex;align-items:center;gap:6px;background:var(--gold-bg);border:1px solid var(--ink-12);border-radius:99px;padding:5px 12px;">
-              <span style="font-size:12px;">🏅</span><span style="font-size:11px;font-weight:700;color:var(--accent);">${TT('특허출원 기술','Patent Pending')}</span>
-            </div>
+          <div class="auth-mobile-logo">
+            <img src="https://imvoca.app/2.png" alt="IM VOCA" style="width:72px;height:72px;object-fit:contain;border-radius:16px;">
+            <div class="auth-patent auth-patent--light">${_ic('award',14)}<span>${TT('특허출원 기술','Patent Pending')}</span></div>
           </div>
           <div style="text-align:right;margin-bottom:18px;">
-            <button onclick="showLangSettings()" style="background:var(--bg-input);border:1.5px solid var(--ink-12);border-radius:99px;padding:7px 14px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-100);display:inline-flex;align-items:center;gap:6px;">
-              🌐 <span>${getNativeLang().flag} ${getNativeLang().name}</span><span style="color:var(--ink-40);">→</span><span>${getTargetLang().flag} ${getTargetLang().name}</span>
+            <button type="button" onclick="showLangSettings()" class="auth-lang">
+              ${_ic('globe',16)}<span>${getNativeLang().name}</span><span style="color:var(--ink-45);">→</span><span>${getTargetLang().name}</span>
             </button>
           </div>
           <div style="display:flex;border-bottom:1px solid var(--ink-07);margin-bottom:22px">
             <button onclick="renderLogin('login')" class="login-tab-btn" style="flex:1;padding:10px;border:none;background:none;font-family:var(--font-body);font-size:14px;cursor:pointer;border-bottom:${tab==='login'?'2px solid var(--accent)':'2px solid transparent'};color:${tab==='login'?'var(--accent)':'var(--ink-60)'};font-weight:${tab==='login'?600:400}">${TT('로그인','Log In')}</button>
             <button onclick="renderLogin('signup')" class="login-tab-btn" style="flex:1;padding:10px;border:none;background:none;font-family:var(--font-body);font-size:14px;cursor:pointer;border-bottom:${tab==='signup'?'2px solid var(--accent)':'2px solid transparent'};color:${tab==='signup'?'var(--accent)':'var(--ink-60)'};font-weight:${tab==='signup'?600:400}">${TT('회원가입','Sign Up')}</button>
           </div>
-          <div style="font-family:var(--font-serif-ko);font-size:24px;font-weight:600;color:var(--ink-100);margin-bottom:6px;">${welcome}</div>
-          <div class="muted" style="font-size:13px;margin-bottom:20px;">${TT('이메일과 비밀번호로 로그인하세요','Sign in with your email and password')}</div>
+          <div style="font-family:var(--font-serif-ko);font-size:24px;font-weight:600;color:var(--ink-100);margin-bottom:8px;letter-spacing:-0.01em;">${welcome}</div>
+          <div class="muted" style="font-size:13px;margin-bottom:20px;">${subline}</div>
           ${tab==='login'?`
             ${gkBtns}
             ${dividerEmail}
-            <input id="li-em" type="email" placeholder="${TT('이메일','Email')}" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:10px"
+            <div class="auth-lbl">${TT('이메일','Email')}</div><input id="li-em" type="email" placeholder="name@example.com" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:10px"
               onkeydown="if(event.key==='Enter'){document.getElementById('li-pw').focus();}">
-            <input id="li-pw" type="password" placeholder="${TT('비밀번호','Password')}" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:14px"
+            <div class="auth-lbl">${TT('비밀번호','Password')}</div><input id="li-pw" type="password" placeholder="" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:14px"
               onkeydown="if(event.key==='Enter'){sbSignIn(document.getElementById('li-em').value,document.getElementById('li-pw').value);}">
             <button class="btn btn-solid" onclick="sbSignIn(document.getElementById('li-em').value,document.getElementById('li-pw').value)">${TT('이메일로 로그인','Log in with email')}</button>
             <button onclick="showResetPassword()" style="width:100%;background:none;border:none;font-family:var(--font-body);font-size:12px;color:var(--ink-40);cursor:pointer;padding:10px;margin-top:4px;">
@@ -9243,32 +9285,32 @@ function renderLogin(tab) {
             </button>
           `:`
             ${(()=>{ const t0=window._suType||'personal'; const cat=(t0==='student'||t0==='owner')?'org':'personal'; return `
-            <div style="font-size:12px;font-weight:600;color:var(--ink-70);margin-bottom:8px;">${TT('가입 유형','Account type')}</div>
+            <div class="auth-lbl">${TT('가입 유형','Account type')}</div>
             <div style="display:flex;gap:8px;margin-bottom:14px;">
-              <button type="button" onclick="window._suType='personal';renderLogin('signup')" style="flex:1;padding:11px;border:1.5px solid ${cat==='personal'?'var(--accent)':'var(--ink-12)'};background:${cat==='personal'?'var(--gold-bg)':'var(--bg-input)'};border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-100);font-weight:${cat==='personal'?600:400};">${TT('👤 개인','👤 Personal')}</button>
-              <button type="button" onclick="window._suType='student';renderLogin('signup')" style="flex:1;padding:11px;border:1.5px solid ${cat==='org'?'var(--accent)':'var(--ink-12)'};background:${cat==='org'?'var(--gold-bg)':'var(--bg-input)'};border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-100);font-weight:${cat==='org'?600:400};">${TT('🏫 단체','🏫 Organization')}</button>
+              <button type="button" onclick="window._suType='personal';renderLogin('signup')" class="auth-seg${cat==='personal'?' is-on':''}">${_ic('user',16)}${TT('개인','Personal')}</button>
+              <button type="button" onclick="window._suType='student';renderLogin('signup')" class="auth-seg${cat==='org'?' is-on':''}">${_ic('users',16)}${TT('단체','Organization')}</button>
             </div>
             ${cat==='org'?`
-              <div style="font-size:12px;font-weight:600;color:var(--ink-70);margin-bottom:8px;">${TT('역할','Role')}</div>
+              <div class="auth-lbl">${TT('역할','Role')}</div>
               <div style="display:flex;gap:8px;margin-bottom:14px;">
                 <button type="button" onclick="window._suType='student';renderLogin('signup')" style="flex:1;padding:10px;border:1.5px solid ${t0==='student'?'var(--accent)':'var(--ink-12)'};background:${t0==='student'?'var(--gold-bg)':'var(--bg-input)'};border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-100);font-weight:${t0==='student'?600:400};">${TT('👥 멤버','👥 Member')}</button>
                 <button type="button" onclick="window._suType='owner';renderLogin('signup')" style="flex:1;padding:10px;border:1.5px solid ${t0==='owner'?'var(--accent)':'var(--ink-12)'};background:${t0==='owner'?'var(--gold-bg)':'var(--bg-input)'};border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-100);font-weight:${t0==='owner'?600:400};">${TT('🛡️ 단체장','🛡️ Owner')}</button>
               </div>
             `:''}
-            <input id="su-nm" type="text" placeholder="${TT('이름 (필수)','Name (required)')}" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:10px">
+            <div class="auth-lbl">${TT('이름','Name')}</div><input id="su-nm" type="text" placeholder="" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:10px">
             ${t0==='student'?`
-              <input id="su-code" type="text" value="${window._prefillCode||''}" placeholder="${TT('단체 코드 (필수)','Org code (required)')}" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:8px;text-transform:uppercase;">
+              <div class="auth-lbl">${TT('단체 코드','Org code')}</div><input id="su-code" type="text" value="${window._prefillCode||''}" placeholder="" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:8px;text-transform:uppercase;">
               <div style="font-size:11px;color:var(--ink-45);margin-bottom:8px;">${TT('단체에서 받은 코드를 입력하세요. 관리자 승인 후 이용할 수 있어요.','Enter the code from your organization. Active after admin approval.')}</div>
             `:''}
             ${t0==='owner'?`
               <div style="background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:11px 14px;font-size:12px;color:var(--ink-60);line-height:1.5;margin-bottom:12px;">${TT('단체장으로 가입하면 바로 단체(학원·학교·모임 등)를 만들고 전용 코드로 멤버를 받을 수 있어요.','Create your organization and invite members with a code.')}</div>
             `:''}
             ${t0!=='owner'?`
-              <input id="su-academy" type="text" value="${(window._suAcademy||'').replace(/"/g,'&quot;')}" placeholder="${TT('다니는 학원 (선택)','Your academy (optional)')}" oninput="window._suAcademy=this.value" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:6px">
+              <div class="auth-lbl">${TT('다니는 학원','Your academy')}<i>${TT('선택','optional')}</i></div><input id="su-academy" type="text" value="${(window._suAcademy||'').replace(/"/g,'&quot;')}" placeholder="" oninput="window._suAcademy=this.value" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:6px">
               <div style="font-size:11px;color:var(--ink-45);margin-bottom:10px;">${TT('적어두시면 학원에서 IM VOCA를 도입할 때 바로 연결돼요. 안 적으셔도 돼요.','If your academy adopts IM VOCA later, you will be connected right away. Optional.')}</div>
             `:''}
-            <div style="font-size:12px;font-weight:600;color:var(--ink-70);margin-bottom:8px;">${TT('가입 경로 (어떻게 알게 되셨나요?)','How did you hear about us?')}</div>
-            ${(()=>{ const src=window._signupSource||''; const opts=[['ad','📱 '+(TT('인스타·페북 광고','Instagram/FB ad'))],['search','🔍 '+(TT('검색 (구글·네이버)','Search'))],['referral','👥 '+(TT('지인·동료 소개','Referral'))],['community','🏫 '+(TT('모임·커뮤니티','Community'))],['other','✏️ '+(TT('기타','Other'))]];
+            <div class="auth-lbl">${TT('가입 경로','How did you hear about us?')}</div>
+            ${(()=>{ const src=window._signupSource||''; const opts=[['ad',TT('인스타·페북 광고','Instagram/FB ad')],['search',TT('검색 (구글·네이버)','Search')],['referral',TT('지인·동료 소개','Referral')],['community',TT('모임·커뮤니티','Community')],['other',TT('기타','Other')]];
               const ph = TT('선택해주세요','Please select');
               return `<select onchange="pickSource(this.value)" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:${src?'var(--ink-100)':'var(--ink-40)'};outline:none;margin-bottom:10px;cursor:pointer;-webkit-appearance:none;appearance:none;background-image:url('data:image/svg+xml;utf8,<svg xmlns=\\'http://www.w3.org/2000/svg\\' width=\\'12\\' height=\\'12\\' viewBox=\\'0 0 12 12\\'><path fill=\\'%23999\\' d=\\'M6 8L2 4h8z\\'/></svg>');background-repeat:no-repeat;background-position:right 14px center;">`
                 + `<option value="" ${!src?'selected':''} disabled>${ph}</option>`
@@ -9278,9 +9320,9 @@ function renderLogin(tab) {
             ${(window._signupSource==='other')?`<input id="su-other" type="text" placeholder="${TT('직접 입력','Please specify')}" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:11px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:8px;">`:''}
             ${gkBtns}
             ${dividerEmail}
-            <input id="su-em" type="email" placeholder="${TT('이메일','Email')}" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:10px">
-            <input id="su-pw" type="password" placeholder="${TT('비밀번호 (6자 이상)','Password (6+ characters)')}" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:12px"
-              onkeydown="if(event.key==='Enter'){sbSignUp(document.getElementById('su-em').value,document.getElementById('su-pw').value,document.getElementById('su-nm').value,window._suType||'personal',document.getElementById('su-code')?.value||'',collectSignupSource());}">
+            <div class="auth-lbl">${TT('이메일','Email')}</div><input id="su-em" type="email" placeholder="name@example.com" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:10px">
+            <div class="auth-lbl">${TT('비밀번호','Password')}</div><input id="su-pw" type="password" placeholder="" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:12px"
+              onkeydown="if(event.key==='Enter'){sbSignUp(document.getElementById('su-em').value,document.getElementById('su-pw').value,document.getElementById('su-nm').value,window._suType||'personal',document.getElementById('su-code')?.value||'',collectSignupSource());}"><div class="auth-help">${TT('6자 이상','6 characters or more')}</div>
             <button class="btn btn-solid" onclick="sbSignUp(document.getElementById('su-em').value,document.getElementById('su-pw').value,document.getElementById('su-nm').value,window._suType||'personal',document.getElementById('su-code')?.value||'',collectSignupSource(),collectSignupAcademy())">${TT('이메일로 가입하기','Sign up with email')}</button>
             `; })()}
           `}
