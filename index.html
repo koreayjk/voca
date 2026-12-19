@@ -85,7 +85,7 @@
   --gold: #1c3553; --gold-bg: rgba(28,53,83,0.09);
   --bg-page: #f3ece0; --bg-card: #faf6ef; --bg-input: #efe7d8;
   --accent: #1c3553; --accent-dark: #0f2238;
-  --ok: #2f6b45; --warn: #9c4a3c;
+  --accent-fill: #1c3553; --accent-fill-hover: #0f2238; --on-accent: #ffffff;
   /* 상태색 (통일 1벌) — 신규 코드는 raw hex 대신 이 토큰 사용 */
   --ok: #1c7c3c; --ok-bg: #e6f4ea; --warn: #b35900; --warn-bg: #fff3e0; --danger: #c0392b; --danger-bg: #fdecea;
   /* 프리미엄 그림자 스케일 (레이어드 소프트 섀도우) */
@@ -100,8 +100,8 @@ body.dark {
   --ok: #4caf72; --ok-bg: rgba(76,175,114,0.14); --warn: #e0913c; --warn-bg: rgba(224,145,60,0.14); --danger: #e06555; --danger-bg: rgba(224,101,85,0.14);
   --gold-bg: rgba(90,122,168,0.16);
   --bg-page: #1a1714; --bg-card: #242019; --bg-input: #2e2923;
-  --accent: #5a7aa8; --accent-dark: #1c3553;
-  --ok: #7fb08f; --warn: #d08b7e;
+  --accent: #7a9bc8; --accent-dark: #1c3553;
+  --accent-fill: #f0ece4; --accent-fill-hover: #fffaf2; --on-accent: #1a1714;
 }
 /* 기본 */
 body.dark { background: var(--bg-page); color: #f0ece4; } /* 하드코딩 #111 → 토큰: 다크모드 표면을 따뜻한 갈색 계열로 통일 */
@@ -264,10 +264,7 @@ body.dark #stats-inner > div > div {
 /* topnav 버튼은 --ink-* 램프를 쓰므로 다크 모드 덮어쓰기가 필요 없다.
    다만 다크 테마의 --accent(#5a7aa8) 위에 흰 글자는 대비가 4.4:1 로 기준(4.5)
    아래다. 어두운 화면의 주동작은 밝은 면에 어두운 글자가 맞다. */
-body.dark .topbar-btn--accent,
-body.dark .lt-box .btn-solid { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-page); }
-body.dark .topbar-btn--accent:hover,
-body.dark .lt-box .btn-solid:hover { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-page); opacity: .9; }
+
 
 /* 스터디 앞면 카드 */
 
@@ -449,7 +446,7 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .btn:active { filter: brightness(0.88); transform: scale(0.98); transition: transform 0.05s, filter 0.05s; }
 .ox-btn:active { filter: brightness(0.85); transform: scale(0.96); transition: transform 0.05s, filter 0.05s; }
 .btn { width: 100%; padding: 15px 14px; border-radius: 13px; font-family: var(--font-body); font-weight: 600; font-size: 15px; cursor: pointer; border: none; text-align: center; letter-spacing: -0.01em; transition: transform .12s ease, box-shadow .18s ease, filter .12s ease; }
-.btn-solid { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0) 60%), var(--accent); color: #fff; box-shadow: 0 2px 6px rgba(15,34,56,0.18), 0 10px 22px rgba(15,34,56,0.18); }
+.btn-solid { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0) 60%), var(--accent-fill); color: var(--on-accent); box-shadow: 0 2px 6px rgba(15,34,56,0.18), 0 10px 22px rgba(15,34,56,0.18); }
 @media (hover: hover) and (pointer: fine) { .btn-solid:hover { box-shadow: 0 3px 8px rgba(15,34,56,0.22), 0 14px 30px rgba(15,34,56,0.22); transform: translateY(-1px); } }
 .btn-outline { background: var(--bg-card); color: var(--ink-100); border: 1.5px solid var(--ink-12); box-shadow: var(--shadow-sm); }
 /* ── 레벨 테스트 오버레이 ──────────────────────────────────────────
@@ -478,8 +475,8 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .lt-more { padding: 8px 0 0; font-size: 12px; color: var(--ink-45); }
 /* 작은 모달 안에서 .btn-solid 의 흰 그라데이션 + 그림자 2겹은 과하다 */
 .lt-box .btn { border-radius: 12px; }
-.lt-box .btn-solid { background: var(--accent); box-shadow: none; }
-.lt-box .btn-solid:hover { background: var(--accent-dark); box-shadow: none; transform: none; }
+.lt-box .btn-solid { background: var(--accent-fill); box-shadow: none; }
+.lt-box .btn-solid:hover { background: var(--accent-fill-hover); box-shadow: none; transform: none; }
 .lt-miss { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 8px 0; border-top: 1px solid var(--ink-07); font-size: 13px; line-height: 1.5; }
 .lt-miss b { font-family: var(--font-display); font-weight: 600; color: var(--ink-100); white-space: nowrap; }
 .lt-miss span { color: var(--ink-45); text-align: right; }
@@ -540,8 +537,8 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .topbar-btn { display: inline-flex; align-items: center; gap: 8px; height: 32px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 8px; background: var(--bg-card); color: var(--ink-60); font-family: var(--font-body); font-size: 12px; font-weight: 500; line-height: 1; white-space: nowrap; cursor: pointer; transition: color .15s ease, border-color .15s ease, background .15s ease; }
 .topbar-btn:hover { color: var(--ink-100); border-color: var(--ink-40); }
 .topbar-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.topbar-btn--accent { background: var(--accent); border-color: var(--accent); color: #fff; }
-.topbar-btn--accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); color: #fff; }
+.topbar-btn--accent { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.topbar-btn--accent:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); color: var(--on-accent); }
 .topbar-btn--ink { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-card); }
 .topbar-btn--ink:hover { color: var(--bg-card); border-color: var(--ink-100); opacity: .88; }
 .topbar-btn--gold { background: var(--gold-bg); border-color: var(--ink-12); color: var(--accent); }
@@ -746,9 +743,8 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 .ox-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .ox-x { border-color: var(--ink-12); background: var(--bg-card); color: var(--ink-100); }
 .ox-x:hover { border-color: var(--ink-40); }
-.ox-o { background: var(--accent); border-color: var(--accent); color: #fff; }
-.ox-o:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
-body.dark .ox-o { background: var(--ink-100); border-color: var(--ink-100); color: var(--bg-page); }
+.ox-o { background: var(--accent-fill); border-color: var(--accent-fill); color: var(--on-accent); }
+.ox-o:hover { background: var(--accent-fill-hover); border-color: var(--accent-fill-hover); }
 .ox-btn:disabled { opacity: 0.3; cursor: default; }
 .done { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; text-align: center; padding: 0 8px; }
 .done__n { font-family: var(--font-display); font-size: 44px; letter-spacing: -0.05em; color: var(--accent); line-height: 1; }
@@ -813,7 +809,7 @@ body.dark .ox-o { background: var(--ink-100); border-color: var(--ink-100); colo
     <h3 data-i18n="새 책 추가">새 책 추가</h3>
     <div style="display:flex;gap:8px;margin-bottom:10px">
       <input type="text" id="nb-title" placeholder="책 제목" data-i18n-ph="책 제목" style="flex:1;margin-bottom:0">
-      <button onclick="searchBook()" data-i18n="검색" style="padding:0 14px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;white-space:nowrap;">검색</button>
+      <button onclick="searchBook()" data-i18n="검색" style="padding:0 14px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;white-space:nowrap;">검색</button>
     </div>
     <div id="book-search-list" style="max-height:220px;overflow-y:auto;margin-bottom:10px;"></div>
     <input type="hidden" id="nb-author">
@@ -4143,7 +4139,7 @@ function showEvent(){   // 사용자 후기 페이지 (함수명은 기존 진�
           <div style="font-size:11.5px;font-weight:800;color:var(--ink-60);margin-bottom:5px;">✍️ ${TT('후기 남기기','Write a review')}</div>
           <textarea id="rv-body" rows="3" placeholder="${TT('앱을 써보니 어떠셨나요? 솔직한 후기를 남겨주세요 😊','How was IM VOCA for you?')}" style="width:100%;box-sizing:border-box;border:1px solid var(--ink-12);border-radius:10px;padding:11px 12px;font-size:14px;font-family:var(--font-body);resize:vertical;background:var(--bg-page);color:var(--ink-100);"></textarea>
           <input id="rv-link" type="url" inputmode="url" placeholder="${TT('후기 영상 링크가 있다면 붙여넣기 (선택)','Video link — optional')}" style="width:100%;box-sizing:border-box;border:1px solid var(--ink-12);border-radius:10px;padding:11px 12px;font-size:14px;font-family:var(--font-body);background:var(--bg-page);color:var(--ink-100);margin-top:8px;">
-          <button id="rv-submit" onclick="submitReview()" style="width:100%;margin-top:10px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">${TT('등록하기','Submit')}</button>
+          <button id="rv-submit" onclick="submitReview()" style="width:100%;margin-top:10px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">${TT('등록하기','Submit')}</button>
         </div>` : `
         <div style="background:var(--bg-card);border:1px solid var(--ink-07);border-radius:14px;padding:18px;text-align:center;font-size:13px;color:var(--ink-60);">${TT('로그인 후 후기를 남길 수 있어요','Please log in to write a review')}</div>`}
      </div>
@@ -4342,7 +4338,7 @@ async function showTestAdmin(){
       <div style="font-size:13px;opacity:.9;margin-top:8px;line-height:1.6;">배정 단어장에서 문제를 뽑아 <b>온라인 응시(자동채점)</b> 또는 <b>PDF 시험지</b>로 출제하세요.</div>
     </div>
     <div style="padding:16px;">
-      <button onclick="showTestCreate()" style="width:100%;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:16px;">＋ 새 시험 만들기</button>
+      <button onclick="showTestCreate()" style="width:100%;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;margin-bottom:16px;">＋ 새 시험 만들기</button>
       <div id="test-list"><div style="text-align:center;color:var(--ink-40);font-size:13px;padding:20px 0;">불러오는 중…</div></div>
     </div></div>`;
   await loadTests(); _renderTestList();
@@ -4426,7 +4422,7 @@ function showTestCreate(){
     <input id="tc-due" type="date" style="width:100%;box-sizing:border-box;border:1px solid var(--ink-12);border-radius:10px;padding:10px 12px;font-size:14px;margin-bottom:14px;background:var(--bg-page);color:var(--ink-100);">
     <div style="display:flex;gap:10px;margin-top:6px;">
       <button onclick="document.getElementById('tcreate-overlay').remove()" style="flex:1;border:1px solid var(--ink-12);background:var(--bg-card);color:var(--ink-100);border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;">취소</button>
-      <button id="tc-save" onclick="saveTest()" style="flex:2;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">만들기</button>
+      <button id="tc-save" onclick="saveTest()" style="flex:2;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:800;cursor:pointer;">만들기</button>
     </div>
   </div>`;
   el.addEventListener('click',e=>{ if(e.target===el) el.remove(); });
@@ -4545,9 +4541,9 @@ async function showReissueModal(id){
         <button onclick="_riAll(true)" style="flex:1;border:1px solid var(--ink-12);background:var(--bg-card);color:var(--ink-100);border-radius:9px;padding:8px;font-size:12.5px;font-weight:700;cursor:pointer;">전체 선택</button>
         <button onclick="_riAll(false)" style="flex:1;border:1px solid var(--ink-12);background:var(--bg-card);color:var(--ink-60);border-radius:9px;padding:8px;font-size:12.5px;cursor:pointer;">전체 해제</button>
       </div>
-      <button id="ri-create" onclick="_riCreate('${id}')" style="width:100%;margin-top:12px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;">재시험 만들기</button>`
+      <button id="ri-create" onclick="_riCreate('${id}')" style="width:100%;margin-top:12px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;">재시험 만들기</button>`
     : `<div style="font-size:13px;color:var(--ink-60);line-height:1.7;margin-bottom:14px;">아직 이 시험을 응시한 학생이 없어 점수로 고를 수 없어요.<br>그래도 <b>전체 학생</b>에게 재시험을 낼 수 있어요.</div>
-      <button onclick="document.getElementById('reissue-overlay').remove();reissueTest('${id}',null)" style="width:100%;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;">전체 학생에게 재시험 만들기</button>`;
+      <button onclick="document.getElementById('reissue-overlay').remove();reissueTest('${id}',null)" style="width:100%;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;">전체 학생에게 재시험 만들기</button>`;
   el.innerHTML=`<div style="background:var(--bg-card);border-radius:20px 20px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom));width:100%;max-width:480px;max-height:88vh;overflow:auto;">
       <div style="display:flex;align-items:center;gap:8px;margin-bottom:12px;"><div style="font-size:18px;font-weight:800;color:var(--ink-100);">🔁 재시험 대상 선택${_helpBtn('test.reissue')}</div><button onclick="document.getElementById('reissue-overlay').remove()" style="margin-left:auto;background:none;border:none;font-size:22px;cursor:pointer;color:var(--ink-40);">×</button></div>
       ${inner}</div>`;
@@ -4746,7 +4742,7 @@ async function showMyTests(){
   box.innerHTML = list.length ? list.map(t=>`<div style="background:var(--bg-card);border:1px solid var(--ink-07);border-radius:14px;padding:15px;margin-bottom:12px;">
       <div style="font-weight:700;font-size:15px;color:var(--ink-100);">${esc(t.title||'단어 시험')}</div>
       <div style="font-size:12px;color:var(--ink-60);margin-top:4px;">${esc(t.book_title||'')} · ${t.num}문항 · ${t.qtype==='spell'?'주관식':t.qtype==='mix'?'혼합':'객관식'}${t.due_date?` · ⏰ ${t.due_date}까지`:''}</div>
-      <button onclick='startTakeTest(${JSON.stringify(String(t.id))})' style="width:100%;margin-top:11px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:800;cursor:pointer;">응시하기 →</button>
+      <button onclick='startTakeTest(${JSON.stringify(String(t.id))})' style="width:100%;margin-top:11px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;padding:11px;font-size:14px;font-weight:800;cursor:pointer;">응시하기 →</button>
     </div>`).join('') : `<div style="text-align:center;color:var(--ink-40);font-size:13px;padding:26px 0;">배정된 시험이 없어요 👍</div>`;
 }
 
@@ -4815,7 +4811,7 @@ function _renderTake(){
     </div>
     <div style="padding:14px 16px;">
       ${qs.map((q,i)=>_takeQ(q,i)).join('')}
-      <button onclick="submitTest()" style="width:100%;margin-top:8px;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;">제출하고 채점하기</button>
+      <button onclick="submitTest()" style="width:100%;margin-top:8px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;">제출하고 채점하기</button>
     </div></div>`;
 }
 function _takeQ(q,i){
@@ -4861,7 +4857,7 @@ function _renderTakeResult(g){
     <div style="padding:16px;">
       <div style="font-size:13px;font-weight:800;color:var(--ink-100);margin-bottom:8px;">문항별 결과</div>
       ${review}
-      <button onclick="document.getElementById('take-overlay').remove();_take=null;" style="width:100%;margin-top:16px;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;">완료</button>
+      <button onclick="document.getElementById('take-overlay').remove();_take=null;" style="width:100%;margin-top:16px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;padding:14px;font-size:15px;font-weight:800;cursor:pointer;">완료</button>
     </div></div>`;
   window.scrollTo(0,0);
 }
@@ -5144,7 +5140,7 @@ function showUpgradePopup(scope) {
           ${TT('프리미엄 계정으로 로그인하시면 계속 이용할 수 있어요.<br>이미 만든 단어장과 복습 일정은 그대로 남아 있어요.','Sign in with a Premium account to continue.<br>Your wordbooks and review schedule stay as they are.')}
         </div>
         <button onclick="this.closest('[style*=fixed]').remove()"
-          style="width:100%;padding:13px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;">
+          style="width:100%;padding:13px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;">
           ${TT('확인','OK')}
         </button>
       </div>`;
@@ -5172,7 +5168,7 @@ function showUpgradePopup(scope) {
       <div style="font-size:13px;color:var(--ink-60);margin-bottom:3px;"><b style="font-size:21px;color:var(--ink-100);">$3.99</b>/${TT('월','mo')} · ${TT('연간','yearly')} $39.99 (16%↓)</div>
       <div style="font-size:12px;color:var(--ok);font-weight:700;margin-bottom:16px;">${TT('커피 한 잔 값으로 한 달 — 하루 약 130원','That’s about $0.13 a day')}</div>
       <button onclick="goExternal('https://imvoca.app/pricing.html')"
-        style="width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;">
+        style="width:100%;padding:14px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;">
         ${TT('지금 이어서 학습하기 →','Continue learning →')}
       </button>
       <button onclick="this.closest('[style*=fixed]').remove()"
@@ -5234,7 +5230,7 @@ function showNewPasswordForm() {
       <input id="new-pw2" type="password" placeholder="${TT('비밀번호 확인','Confirm password')}"
         style="width:100%;background:var(--bg-input);border:1px solid var(--ink-12);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:16px;">
       <button onclick="updatePassword()"
-        style="width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;">
+        style="width:100%;padding:14px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;">
         ${TT('비밀번호 변경하기','Change Password')}
       </button>
     </div>`;
@@ -6302,7 +6298,7 @@ function renderOrgStudentsHTML(list, reviewByUser){
     html += pending.map(m=>`
       <div style="display:flex;align-items:center;gap:8px;background:var(--bg-card);border:1px solid var(--ink-07);border-radius:12px;padding:12px 14px;margin-bottom:8px;">
         <div style="flex:1;min-width:0;"><div style="font-weight:600;color:var(--ink-100);font-size:14px;">${esc(m.name)||(TT('이름없음','No name'))}</div><div class="muted" style="font-size:11px;">${esc(m.email||'')}</div></div>
-        <button onclick="setStudentStatus('${m.id}','approved')" style="background:var(--accent);color:#fff;border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font-body);">${TT('승인','OK')}</button>
+        <button onclick="setStudentStatus('${m.id}','approved')" style="background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:8px;padding:7px 12px;font-size:12px;font-weight:700;cursor:pointer;font-family:var(--font-body);">${TT('승인','OK')}</button>
         <button onclick="setStudentStatus('${m.id}','rejected')" style="background:var(--bg-input);color:var(--ink-60);border:1px solid var(--ink-12);border-radius:8px;padding:7px 10px;font-size:12px;cursor:pointer;font-family:var(--font-body);">${TT('거절','No')}</button>
       </div>`).join('');
   }
@@ -6493,7 +6489,7 @@ async function openStudentDetail(id){
         <button onclick="document.getElementById('student-detail-modal').remove()" style="background:none;border:none;font-size:18px;color:var(--ink-45);cursor:pointer;flex-shrink:0;">✕</button>
       </div>
       <div class="muted" style="font-size:12px;margin-bottom:12px;">${TX(`배정 과제 {v0}개 · 개인 단어장 {v1}권({v2}단어)`,`Assignments {v0} · Personal books {v1} ({v2} words)`,{v0:(assignedCount),v1:(list.length),v2:(totalWords)})} · <span style="color:#1c3553;">●</span>${TT('완료','done')} <span style="color:#c0392b;">●</span>${TT('진행','doing')}</div>
-      ${orgIsAdmin()?`<button onclick="assignBooksToStudent('${jsq(id)}','${jsq(name||'')}')" style="width:100%;background:var(--accent);color:#fff;border:none;border-radius:11px;padding:12px;font-size:14px;font-weight:700;font-family:var(--font-body);cursor:pointer;margin-bottom:10px;">📚 ${TT('이 학생에게 단어장 배정','Assign wordbooks')}</button>`:''}
+      ${orgIsAdmin()?`<button onclick="assignBooksToStudent('${jsq(id)}','${jsq(name||'')}')" style="width:100%;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:11px;padding:12px;font-size:14px;font-weight:700;font-family:var(--font-body);cursor:pointer;margin-bottom:10px;">📚 ${TT('이 학생에게 단어장 배정','Assign wordbooks')}</button>`:''}
       ${orgIsAdmin()?`<button onclick="shareParentCard('${jsq(id)}','${jsq(name||'')}')" style="width:100%;background:#FEE500;color:#191600;border:none;border-radius:11px;padding:12px;font-size:14px;font-weight:700;font-family:var(--font-body);cursor:pointer;margin-bottom:14px;">📤 ${TT('학부모에게 학습 리포트 보내기','Send report to parent')}</button>`:''}
       ${assignedHtml}
       ${activityHtml}
@@ -6725,7 +6721,7 @@ function showHelp(key){
       ${h.tip?`<div style="background:var(--bg-input,var(--bg-card));border:1px dashed var(--ink-12);border-radius:10px;padding:10px 13px;font-size:12.5px;color:var(--ink-60);line-height:1.6;margin-top:12px;">💡 ${esc(h.tip)}</div>`:''}
       ${h.example?`<div style="background:var(--gold-bg);border:1px solid var(--ink-12);border-radius:12px;padding:13px 15px;font-size:12.5px;color:var(--ink-100);line-height:1.7;margin-top:12px;white-space:pre-wrap;">${esc(h.example)}</div>`:''}
       ${h.img?`<div style="margin-top:14px;"><img src="${esc(h.img)}" loading="lazy" style="width:100%;border:1px solid var(--ink-07);border-radius:12px;display:block;">${h.imgcap?`<div style="font-size:11px;color:var(--ink-45);text-align:center;margin-top:6px;">${esc(h.imgcap)}</div>`:''}</div>`:''}
-      <button onclick="document.getElementById('help-overlay').remove()" style="width:100%;margin-top:16px;background:var(--accent);color:#fff;border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;">알겠어요</button>
+      <button onclick="document.getElementById('help-overlay').remove()" style="width:100%;margin-top:16px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;padding:12px;font-size:14px;font-weight:700;cursor:pointer;">알겠어요</button>
     </div>`;
   el.addEventListener('click',e=>{ if(e.target===el) el.remove(); });
 }
@@ -6788,7 +6784,7 @@ function renderOrgAdminPage(root) {
   if (tab === 'billing' && !canShowBilling()) tab = 'dashboard';
   const logoBox = (sz)=> userOrg.logo_url
     ? `<img src="${userOrg.logo_url}" style="width:${sz}px;height:${sz}px;object-fit:contain;border-radius:${Math.round(sz*0.23)}px;background:#fff;border:1px solid var(--ink-07);flex-shrink:0;">`
-    : `<div style="width:${sz}px;height:${sz}px;border-radius:${Math.round(sz*0.23)}px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:#fff;font-family:var(--font-display);font-weight:600;font-size:${Math.round(sz*0.43)}px;flex-shrink:0;">${esc((userOrg.name||'?').trim().charAt(0))}</div>`;
+    : `<div style="width:${sz}px;height:${sz}px;border-radius:${Math.round(sz*0.23)}px;background:linear-gradient(135deg,var(--accent),var(--accent-dark));display:flex;align-items:center;justify-content:center;color:var(--on-accent);font-family:var(--font-display);font-weight:600;font-size:${Math.round(sz*0.43)}px;flex-shrink:0;">${esc((userOrg.name||'?').trim().charAt(0))}</div>`;
   const roleBadge = isPrim
     ? `<span style="background:var(--gold-bg);color:var(--accent);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;">👑 ${TT('주 관리자','Primary')}</span>`
     : `<span style="background:var(--gold-bg);color:var(--accent);font-size:11px;font-weight:700;padding:3px 10px;border-radius:99px;">🤝 ${TT('공동 관리자','Co-admin')}</span>`;
@@ -6832,7 +6828,7 @@ function renderOrgAdminPage(root) {
           <div style="font-family:var(--font-display);font-size:36px;font-weight:700;letter-spacing:0.08em;color:var(--accent);line-height:1;">${userOrg.code}</div>
         </div>
         <div style="display:flex;gap:8px;flex-shrink:0;">
-          <button onclick="copyOrgCode()" style="background:var(--accent);border:none;border-radius:9px;padding:10px 17px;font-size:13px;cursor:pointer;color:#fff;font-weight:700;font-family:var(--font-body);">${TT('복사','Copy')}</button>
+          <button onclick="copyOrgCode()" style="background:var(--accent-fill);border:none;border-radius:9px;padding:10px 17px;font-size:13px;cursor:pointer;color:var(--on-accent);font-weight:700;font-family:var(--font-body);">${TT('복사','Copy')}</button>
           <button onclick="regenerateOrgCode()" style="background:var(--bg-input);border:1px solid var(--ink-12);border-radius:9px;padding:10px 14px;font-size:13px;cursor:pointer;color:var(--ink-60);font-family:var(--font-body);">${TT('재발급','New')}</button>
         </div>
       </div>
@@ -6878,7 +6874,7 @@ function renderOrgAdminPage(root) {
   const secTests = `
     <div class="org-main__title">📝 ${TT('시험 출제','Tests')}${_helpBtn('tests')}</div>
     ${card(`<div style="font-size:12.5px;color:var(--ink-60);line-height:1.65;">${TT('배정 단어장에서 문제를 뽑아 <b>온라인 시험(자동채점)</b> 또는 <b>PDF 시험지</b>로 출제하세요.<br>만든 시험은 <b>승인된 전체 학생에게 자동 배정</b>되고, 학생은 앱 홈의 <b>📝 배정된 시험</b> 배너(또는 상단 📝 시험)에서 응시합니다.','Create online (auto-graded) or printable tests. New tests are auto-assigned to all approved students; students take them from the “📝 Tests” banner on their home.')}</div>`)}
-    <button onclick="showTestCreate()" style="width:100%;background:var(--accent);color:#fff;border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:14px;">＋ ${TT('새 시험 만들기','New test')}</button>
+    <button onclick="showTestCreate()" style="width:100%;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;padding:13px;font-size:14px;font-weight:800;cursor:pointer;margin-bottom:14px;">＋ ${TT('새 시험 만들기','New test')}</button>
     <div id="test-list"><div class="muted" style="text-align:center;padding:24px;font-size:13px;">${TT('불러오는 중…','Loading…')}</div></div>`;
 
   const SEC = { dashboard: secDashboard, members: secMembers, report: secReport, tests: secTests, invite: secInvite, billing: secBilling, settings: secSettings };
@@ -7059,13 +7055,13 @@ function showMyInfo() {
       <div style="font-size:12px;font-weight:600;color:var(--ink-45);margin-bottom:6px;">${TT('이름','Name')}</div>
       <div style="display:flex;gap:8px;margin-bottom:20px;">
         <input id="info-name" type="text" value="${(userName||'').replace(/"/g,'&quot;')}" style="flex:1;padding:11px 13px;border:1px solid rgba(0,0,0,0.15);border-radius:10px;font-size:14px;box-sizing:border-box;">
-        <button onclick="saveMyName()" style="padding:11px 16px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">${TT('저장','Save')}</button>
+        <button onclick="saveMyName()" style="padding:11px 16px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;font-size:13px;font-weight:700;cursor:pointer;white-space:nowrap;">${TT('저장','Save')}</button>
       </div>
 
       <div style="font-size:12px;font-weight:600;color:var(--ink-45);margin-bottom:6px;">${TT('비밀번호 변경','Change Password')}</div>
       <input id="info-pw1" type="password" placeholder="${TT('새 비밀번호 (6자 이상)','New password (6+)')}" style="width:100%;padding:11px 13px;border:1px solid rgba(0,0,0,0.15);border-radius:10px;font-size:14px;margin-bottom:8px;box-sizing:border-box;">
       <input id="info-pw2" type="password" placeholder="${TT('새 비밀번호 확인','Confirm password')}" style="width:100%;padding:11px 13px;border:1px solid rgba(0,0,0,0.15);border-radius:10px;font-size:14px;margin-bottom:10px;box-sizing:border-box;">
-      <button onclick="saveMyPassword()" style="width:100%;padding:11px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:16px;">${TT('비밀번호 변경','Change Password')}</button>
+      <button onclick="saveMyPassword()" style="width:100%;padding:11px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;font-size:14px;font-weight:700;cursor:pointer;margin-bottom:16px;">${TT('비밀번호 변경','Change Password')}</button>
 
       <div style="border-top:1px solid var(--ink-12,rgba(0,0,0,0.08));margin:2px 0 10px;"></div>
       <button onclick="document.getElementById('info-modal').remove();showDeleteAccount()" style="width:100%;padding:9px;background:none;border:none;color:#c0392b;font-size:12.5px;cursor:pointer;font-family:var(--font-body);opacity:0.9;">${TT('회원 탈퇴','Delete account')}</button>
@@ -7384,7 +7380,7 @@ function showDemoLinkModal(link, code) {
           document.getElementById('demo-copy-btn').textContent='✅ 복사됐어요!';
         });
         "
-        style="width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:8px;">
+        style="width:100%;padding:14px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:8px;">
         링크 복사하기
       </button>
 
@@ -9131,7 +9127,7 @@ function showResetPassword() {
         placeholder="${TT('이메일 입력','Enter your email')}"
         style="width:100%;background:var(--bg-input);border:1px solid var(--ink-12);border-radius:10px;padding:12px 14px;font-family:var(--font-body);font-size:14px;color:var(--ink-100);outline:none;margin-bottom:14px;">
       <button id="reset-btn" onclick="sendResetEmail()" 
-        style="width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;">
+        style="width:100%;padding:14px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-body);font-size:15px;font-weight:700;cursor:pointer;margin-bottom:10px;">
         ${TT('재설정 이메일 보내기','Send Reset Email')}
       </button>
       <button onclick="this.closest('[style*=fixed]').remove()"
@@ -10054,7 +10050,7 @@ function renderUploadPreview() {
       '<button id="cancel-preview-btn" style="position:absolute;top:8px;right:8px;width:32px;height:32px;border-radius:50%;background:rgba(0,0,0,0.7);border:none;color:#fff;font-size:18px;cursor:pointer;z-index:10;line-height:32px;text-align:center;">✕</button>' +
     '</div>' +
     scanCountSelectorHTML() +
-    `<button id="scan-preview-btn" style="width:100%;margin-top:10px;padding:14px;background:var(--accent);border:none;border-radius:12px;color:#fff;font-size:14px;font-family:var(--font-body);cursor:pointer;">${TT('🔍 단어 추출하기','🔍 Extract Words')}</button>`;
+    `<button id="scan-preview-btn" style="width:100%;margin-top:10px;padding:14px;background:var(--accent-fill);border:none;border-radius:12px;color:var(--on-accent);font-size:14px;font-family:var(--font-body);cursor:pointer;">${TT('🔍 단어 추출하기','🔍 Extract Words')}</button>`;
   area.parentNode.insertBefore(preview, area.nextSibling);
   document.getElementById('cancel-preview-btn').addEventListener('click', function(e) {
     e.stopPropagation(); imgData = null;
@@ -10084,12 +10080,12 @@ function renderMultiPreview(dataUrls) {
       ${dataUrls.map((d,i) => `
         <div style="position:relative;">
           <img src="${d}" style="width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:8px;display:block;">
-          <div style="position:absolute;top:4px;left:4px;background:var(--accent);color:#fff;border-radius:99px;font-size:10px;font-weight:700;padding:2px 7px;">${i+1}</div>
+          <div style="position:absolute;top:4px;left:4px;background:var(--accent-fill);color:var(--on-accent);border-radius:99px;font-size:10px;font-weight:700;padding:2px 7px;">${i+1}</div>
         </div>`).join('')}
     </div>
     <div style="font-size:11px;color:var(--ink-60);margin-bottom:10px;text-align:center;">${TT('전체를 한 번에 추출한 뒤, 모르는 단어만 한 화면에서 골라요','All photos extracted at once — then pick unknown words on one screen')}</div>
     ${scanCountSelectorHTML()}
-    <button id="scan-multi-btn" style="width:100%;padding:14px;background:var(--accent);border:none;border-radius:12px;color:#fff;font-size:14px;font-family:var(--font-body);cursor:pointer;font-weight:600;">🔍 ${dataUrls.length}${TT('장 한 번에 추출하기',' photos at once')}</button>`;
+    <button id="scan-multi-btn" style="width:100%;padding:14px;background:var(--accent-fill);border:none;border-radius:12px;color:var(--on-accent);font-size:14px;font-family:var(--font-body);cursor:pointer;font-weight:600;">🔍 ${dataUrls.length}${TT('장 한 번에 추출하기',' photos at once')}</button>`;
   area.parentNode.insertBefore(preview, area.nextSibling);
   document.getElementById('cancel-multi-btn').addEventListener('click', function() {
     window._multiImgData = null;
@@ -10239,7 +10235,7 @@ function renderCombinedWordSelection() {
               <div style="font-size:12px;color:var(--ink-60);margin-top:3px;">${esc(w.base)}</div>
               <div style="font-size:11px;color:var(--ink-40);margin-top:2px;">${esc(w.ctx)}</div>${_literalLine(w)}
             </div>
-            <div id="wsel-check-${i}" style="width:24px;height:24px;border-radius:50%;background:${levelColor[w.level]||'var(--accent)'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0;">✓</div>
+            <div id="wsel-check-${i}" style="width:24px;height:24px;border-radius:50%;background:${levelColor[w.level]||'var(--accent)'};display:flex;align-items:center;justify-content:center;color:var(--on-accent);font-size:13px;flex-shrink:0;">✓</div>
           </div>`).join('')}
       </div>
       <div class="btn-fixed" style="gap:8px;">
@@ -10531,7 +10527,7 @@ function renderWordSelection(words) {
               <div style="font-size:12px;color:var(--ink-60);margin-top:3px;">${esc(w.base)}</div>
               <div style="font-size:11px;color:var(--ink-40);margin-top:2px;">${esc(w.ctx)}</div>${_literalLine(w)}
             </div>
-            <div id="wsel-check-${i}" style="width:24px;height:24px;border-radius:50%;background:${levelColor[w.level]||'var(--accent)'};display:flex;align-items:center;justify-content:center;color:#fff;font-size:13px;flex-shrink:0;">✓</div>
+            <div id="wsel-check-${i}" style="width:24px;height:24px;border-radius:50%;background:${levelColor[w.level]||'var(--accent)'};display:flex;align-items:center;justify-content:center;color:var(--on-accent);font-size:13px;flex-shrink:0;">✓</div>
           </div>`).join('')}
       </div>
       <div class="btn-fixed">
@@ -11108,14 +11104,14 @@ function render() {
               ${_ic('award',12)}<span style="font-size:10.5px;font-weight:600;color:var(--accent);">${TT('특허출원 기술 · 제10-2026-0127089호','Patent Pending · KR 10-2026-0127089')}</span>
             </div>
           </div>
-          <button class="lib-add-btn" onclick="${isGuest()?`needsLogin('${jsq(TT('책을 책장에 담으려면 로그인이 필요해요.','Saving a book to your shelf needs an account.'))}')`:'openAddBookModal()'}" style="background:var(--accent);color:#fff;border:none;border-radius:12px;padding:10px 18px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">${_ic('plus',16)}${TT('책 추가','Add Book')}</button>
+          <button class="lib-add-btn" onclick="${isGuest()?`needsLogin('${jsq(TT('책을 책장에 담으려면 로그인이 필요해요.','Saving a book to your shelf needs an account.'))}')`:'openAddBookModal()'}" style="background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;padding:10px 18px;font-family:var(--font-body);font-size:14px;font-weight:700;cursor:pointer;white-space:nowrap;display:inline-flex;align-items:center;gap:6px;flex-shrink:0;">${_ic('plus',16)}${TT('책 추가','Add Book')}</button>
         </div>
         <div class="scr-scroll">
           ${isGuest() ? `
             <div style="display:flex;align-items:center;gap:10px;background:var(--gold-bg);border:1px solid var(--ink-12);border-radius:12px;padding:12px 14px;margin-bottom:14px;">
               <span style="flex-shrink:0;color:var(--ink-45);display:flex;">${_ic('eye',18)}</span>
               <div style="flex:1;min-width:0;font-size:12.5px;color:var(--ink-70);line-height:1.6;">${books.length ? TT('둘러보는 중이에요. <b>Day 1</b> 은 지금 바로 외워볼 수 있어요.<br>로그인하면 외운 단어와 복습 일정이 저장돼요.','Just looking around — <b>Day 1</b> is yours to study right now.<br>Log in to save your words and review schedule.') : TT('둘러보는 중이에요. 아래 <b>책 추가</b>로 단어장을 만들어 바로 외워볼 수 있어요.<br>로그인하면 외운 단어와 복습 일정이 저장돼요.','Just looking around — tap <b>Add Book</b> below to build a wordbook and start.<br>Log in to save your words and review schedule.')}</div>
-              <button onclick="exitGuest('signup')" style="flex-shrink:0;background:var(--accent);color:#fff;border:none;border-radius:9px;padding:9px 13px;font-family:var(--font-body);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">${TT('로그인','Log in')}</button>
+              <button onclick="exitGuest('signup')" style="flex-shrink:0;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:9px;padding:9px 13px;font-family:var(--font-body);font-size:12.5px;font-weight:700;cursor:pointer;white-space:nowrap;">${TT('로그인','Log in')}</button>
             </div>
             ${_officialBooksForMe() ? `<button onclick="startLevelTest('guest')" style="width:100%;margin-bottom:14px;padding:12px;border-radius:11px;border:1.5px solid var(--accent);background:var(--gold-bg);color:var(--accent);font-size:13.5px;font-weight:700;font-family:var(--font-body);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:7px;">${_ic('compass',16)}${TT('몇 레벨부터 할지 찾아드릴게요 (1분)','Find my level (1 min)')}</button>` : ''}` : ''}
           <div id="my-tests-banner"></div>
@@ -11362,10 +11358,10 @@ function render() {
           <div id="upload-main" style="margin-top:14px;">
             <div style="display:flex;gap:8px;margin-bottom:10px;">
               ${/android/i.test(navigator.userAgent) ? `
-                <button onclick="openCamera()" style="flex:1;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">${TT('📷 카메라 촬영','📷 Camera')}</button>
+                <button onclick="openCamera()" style="flex:1;padding:12px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">${TT('📷 카메라 촬영','📷 Camera')}</button>
                 <button onclick="document.getElementById('file-input').click()" style="flex:1;padding:12px;background:var(--bg-input);border:1.5px dashed var(--ink-12);border-radius:12px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-60);display:flex;align-items:center;justify-content:center;gap:6px;">${TT('🖼️ 사진 선택','🖼️ Photos')}</button>
               ` : /iphone|ipad|ipod/i.test(navigator.userAgent) ? `
-                <button onclick="openCamera()" style="flex:1;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">${TT('📷 카메라 촬영','📷 Camera')}</button>
+                <button onclick="openCamera()" style="flex:1;padding:12px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;display:flex;align-items:center;justify-content:center;gap:6px;">${TT('📷 카메라 촬영','📷 Camera')}</button>
                 <button onclick="document.getElementById('file-input').click()" style="flex:1;padding:12px;background:var(--bg-input);border:1.5px dashed var(--ink-12);border-radius:12px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-60);display:flex;align-items:center;justify-content:center;gap:6px;">${TT('🖼️ 사진 선택','🖼️ Photos')}</button>
               ` : `
                 <button onclick="document.getElementById('file-input').click()" style="flex:1;padding:12px;background:var(--bg-input);border:1.5px dashed var(--ink-12);border-radius:12px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-60);display:flex;align-items:center;justify-content:center;gap:6px;">${t('fileSelect')}</button>
@@ -11380,13 +11376,13 @@ function render() {
                 <!-- 플래시 효과 -->
                 <div id="camera-flash" style="position:absolute;inset:0;background:#fff;border-radius:10px;opacity:0;pointer-events:none;transition:opacity 0.15s;"></div>
                 <!-- 촬영 수 뱃지 -->
-                <div id="camera-counter" style="display:none;position:absolute;top:8px;right:8px;background:var(--accent);color:#fff;border-radius:99px;font-size:11px;font-weight:700;padding:3px 10px;"></div>
+                <div id="camera-counter" style="display:none;position:absolute;top:8px;right:8px;background:var(--accent-fill);color:var(--on-accent);border-radius:99px;font-size:11px;font-weight:700;padding:3px 10px;"></div>
               </div>
               <!-- 촬영된 썸네일 -->
               <div id="camera-thumbs" style="display:none;flex-direction:row;gap:8px;margin-top:8px;flex-wrap:wrap;"></div>
               <!-- 버튼 -->
               <div style="display:flex;gap:8px;margin-top:8px;">
-                <button id="camera-capture-btn" onclick="capturePhoto()" style="flex:1;padding:12px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;">${TT('📸 촬영하기','📸 Capture')}</button>
+                <button id="camera-capture-btn" onclick="capturePhoto()" style="flex:1;padding:12px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;">${TT('📸 촬영하기','📸 Capture')}</button>
                 <button onclick="cancelCamera()" style="padding:12px 16px;background:var(--bg-input);border:none;border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;color:var(--ink-60);">${t('cancelBtn')}</button>
               </div>
               <button id="camera-use-btn" onclick="useCameraShots()" style="display:none;width:100%;margin-top:8px;padding:12px;background:#1c7c3c;color:#fff;border:none;border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;"></button>
@@ -11990,7 +11986,7 @@ function showLangSettings() {
       <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px;">
         ${TARGET_LANG_OPTIONS.map(l=>`<button onclick="selectTargetLang('${l.code}')" id="tl-${l.code}" style="padding:8px 14px;border-radius:99px;border:1.5px solid ${userTargetLang===l.code?'var(--accent)':'var(--ink-12)'};background:${userTargetLang===l.code?'var(--gold-bg)':'var(--bg-card)'};font-family:var(--font-body);font-size:13px;cursor:pointer;color:${userTargetLang===l.code?'var(--accent)':'var(--ink-100)'};">${l.flag} ${l.name}</button>`).join('')}
       </div>
-      <button onclick="applyLangSettings()" style="width:100%;padding:14px;background:var(--accent);color:#fff;border:none;border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:8px;">${t('save')}</button>
+      <button onclick="applyLangSettings()" style="width:100%;padding:14px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:12px;font-family:var(--font-body);font-size:14px;font-weight:600;cursor:pointer;margin-bottom:8px;">${t('save')}</button>
       <button onclick="document.getElementById('lang-settings-overlay').remove()" style="width:100%;padding:12px;background:none;color:var(--ink-60);border:none;font-family:var(--font-body);font-size:13px;cursor:pointer;">${t('cancel')}</button>
     </div>`;
   document.body.appendChild(overlay);
@@ -12337,7 +12333,7 @@ function assignmentBannerHTML(){
   return `<div style="margin-bottom:16px;">
     <div style="display:flex;align-items:center;gap:7px;margin-bottom:9px;">
       <span style="font-size:14px;font-weight:800;color:var(--accent);">📌 ${TT('과제','Assignments')}</span>
-      <span style="background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;">${list.length}</span>
+      <span style="background:var(--accent-fill);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:99px;padding:1px 8px;">${list.length}</span>
     </div>
     ${items}
   </div>`;
@@ -12531,7 +12527,7 @@ function _showParentImageCardModal(d){
       <div style="display:flex;gap:8px;margin-top:14px;">
         <button class="btn btn-outline" style="flex:1;" onclick="_pcAsText()">📝 ${TT('텍스트로','Text')}</button>
         <button class="btn btn-outline" style="flex:1;" onclick="_pcSaveImage()">⬇️ ${TT('저장','Save')}</button>
-        <button class="btn" style="flex:1.4;background:var(--accent);color:#fff;border:none;font-weight:700;" onclick="_pcShareImage()">📤 ${TT('이미지 공유','Share')}</button>
+        <button class="btn" style="flex:1.4;background:var(--accent-fill);color:var(--on-accent);border:none;font-weight:700;" onclick="_pcShareImage()">📤 ${TT('이미지 공유','Share')}</button>
       </div>
     </div>`;
   ov.addEventListener('click', e=>{ if(e.target===ov) ov.remove(); });
@@ -12968,7 +12964,7 @@ function _showParentShareModal(title, bodyText, heading){
       <textarea id="pcard-body" rows="13" style="width:100%;background:var(--bg-input);border:1px solid var(--ink-07);border-radius:10px;padding:11px 13px;font-family:var(--font-body);font-size:13px;line-height:1.6;color:var(--ink-100);box-sizing:border-box;resize:vertical;">${esc(bodyText)}</textarea>
       <div style="display:flex;gap:10px;margin-top:16px;">
         <button class="btn btn-outline" style="flex:1;" onclick="var o=document.getElementById('pcard-overlay');if(o)o.remove()">${TT('취소','Cancel')}</button>
-        <button class="btn" style="flex:1;background:var(--accent);color:#fff;border:none;font-weight:700;" onclick="sendParentCard()">${TT('보내기','Send')}</button>
+        <button class="btn" style="flex:1;background:var(--accent-fill);color:var(--on-accent);border:none;font-weight:700;" onclick="sendParentCard()">${TT('보내기','Send')}</button>
       </div>
     </div>`;
   ov.addEventListener('click', e=>{ if(e.target===ov) ov.remove(); });
@@ -13520,7 +13516,7 @@ function renderHallBody() {
         <div style="font-size:14px;font-weight:${m.mine?'700':'500'};color:var(--ink-100);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
           ${esc(m.name)}
           ${m.org?`<span style="font-size:9.5px;font-weight:600;color:var(--ink-45);background:var(--ink-05);border:1px solid var(--ink-07);border-radius:99px;padding:1px 7px;white-space:nowrap;">🏫 ${esc(m.org)}</span>`:''}
-          ${m.mine?`<span style="font-size:10px;background:var(--accent);color:#fff;border-radius:99px;padding:1px 6px;">${tab==='team'?(TT('우리','Mine')):(TT('나','Me'))}</span>`:''}
+          ${m.mine?`<span style="font-size:10px;background:var(--accent-fill);color:var(--on-accent);border-radius:99px;padding:1px 6px;">${tab==='team'?(TT('우리','Mine')):(TT('나','Me'))}</span>`:''}
         </div>
         <div style="font-size:11px;color:var(--ink-40);margin-top:2px;">⚡ ${m._score}${TT('점','pts')}${m.sub?' · '+m.sub:''}</div>
       </div>
@@ -14260,7 +14256,7 @@ async function renderReviewPage(root, dock) {
       <div style="font-family:var(--font-serif-ko);font-weight:600;letter-spacing:-0.02em;font-size:26px;color:var(--ink-100);">${t('reviewStatus')}</div>
     </div>
     <div style="display:flex;align-items:center;gap:6px;margin-bottom:16px;">
-      <span style="font-size:11px;background:var(--accent);color:#fff;border-radius:99px;padding:2px 8px;font-weight:600;">${TT('에빙하우스 망각곡선','Ebbinghaus Curve')}</span>
+      <span style="font-size:11px;background:var(--accent-fill);color:var(--on-accent);border-radius:99px;padding:2px 8px;font-weight:600;">${TT('에빙하우스 망각곡선','Ebbinghaus Curve')}</span>
       <span class="muted" style="font-size:11px;">${t('ebbSchedule')}</span>
     </div>
     <div class="scr-scroll" id="review-list">
@@ -14408,7 +14404,7 @@ async function renderReviewPage(root, dock) {
     if (todayDue.length) {
       html += `<div style="display:flex;align-items:center;gap:8px;margin-bottom:10px;">
         <div style="font-size:13px;font-weight:700;color:var(--accent);">${t('todayReviewTitle')}</div>
-        <div style="background:var(--accent);color:#fff;font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;">${todayDue.length}${TT('개','')}</div>
+        <div style="background:var(--accent-fill);color:var(--on-accent);font-size:11px;font-weight:700;border-radius:99px;padding:2px 9px;">${todayDue.length}${TT('개','')}</div>
         <div style="font-size:11px;color:var(--ink-60);">${t('tapToStart')}</div>
       </div>`;
       html += todayDue.map(r => reviewCard(r, 'due')).join('');
@@ -14506,7 +14502,7 @@ function renderManualAdd(root, route) {
               oninput="manualSuggestInput()" onblur="setTimeout(()=>_setManualGhost(''),150)" onkeydown="manualKeydown(event)">
             <div id="manual-ghost" aria-hidden="true" style="position:absolute;left:0;top:0;right:0;bottom:0;padding:11px 15px;font-family:var(--font-body);font-size:13px;line-height:1.4;white-space:pre;overflow:hidden;pointer-events:none;"></div>
           </div>
-          <button onclick="addManualWord()" style="padding:10px 16px;background:var(--accent);color:#fff;border:none;border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;white-space:nowrap;">${TT('추가','Add')}</button>
+          <button onclick="addManualWord()" style="padding:10px 16px;background:var(--accent-fill);color:var(--on-accent);border:none;border-radius:10px;font-family:var(--font-body);font-size:13px;cursor:pointer;font-weight:600;white-space:nowrap;">${TT('추가','Add')}</button>
         </div>
         <div id="manual-sugg" style="display:none;"></div>
         <div style="font-size:10px;color:var(--ink-40);margin-top:6px;">${t('dictHint')}</div>
