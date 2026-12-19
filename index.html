@@ -416,10 +416,35 @@ body { word-break: keep-all; overflow-wrap: break-word; }
 .auth-lbl { display: flex; align-items: baseline; gap: 8px; font-size: 12px; color: var(--ink-60); margin-bottom: 8px; }
 .auth-lbl i { font-style: normal; font-size: 11px; color: var(--ink-45); }
 .auth-help { font-size: 11px; color: var(--ink-45); margin: -8px 0 12px; }
-.auth-seg { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 10px; background: var(--bg-input); color: var(--ink-60); font-family: var(--font-body); font-size: 13px; cursor: pointer; transition: color .15s ease, border-color .15s ease; }
-.auth-seg:hover { color: var(--ink-100); border-color: var(--ink-40); }
-.auth-seg.is-on { border-color: var(--accent); color: var(--accent); }
-.auth-lang:focus-visible, .auth-seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg { flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px; box-sizing: border-box; border: 1px solid var(--ink-12); border-radius: 10px; background: var(--bg-input); color: var(--ink-60); font-family: var(--font-body); font-size: 13px; cursor: pointer; transition: color .15s ease, border-color .15s ease; }
+.seg:hover { color: var(--ink-100); border-color: var(--ink-40); }
+.seg.is-on { border-color: var(--accent); color: var(--accent); }
+.auth-lang:focus-visible, .seg:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.seg--sm { height: 32px; padding: 0 12px; font-size: 12px; border-radius: 8px; }
+.auth-lang:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* ── 명예의 전당 ───────────────────────────────────────────────
+   1위가 🥇 와 👑 을 둘 다 달고 있었고, 왼쪽 열은 1~3위 이모지(22px)와
+   4위부터의 숫자(14px)가 섞여 있었다. 숫자 하나로 통일하고 상위 셋만
+   강조색이 진다. */
+.hall-row { display: flex; align-items: center; gap: 12px; padding: 12px 16px; border-bottom: 1px solid var(--ink-07); }
+.hall-row:last-child { border-bottom: none; }
+.hall-row.is-me { background: var(--ink-05); }
+.hall-rank { flex: 0 0 28px; text-align: center; font-size: 14px; font-weight: 500; color: var(--ink-45); font-variant-numeric: tabular-nums; }
+.hall-rank.is-top { color: var(--accent); font-weight: 600; }
+.hall-main { flex: 1; min-width: 0; }
+.hall-name { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 14px; color: var(--ink-100); }
+.hall-org { font-size: 11px; color: var(--ink-45); }
+.hall-me { font-size: 11px; background: var(--accent-fill); color: var(--on-accent); border-radius: 4px; padding: 1px 6px; }
+/* 420점과 141점의 차이를 숫자 비교 없이 읽게 한다 */
+.hall-bar { height: 4px; margin-top: 8px; background: var(--ink-07); border-radius: 4px; overflow: hidden; }
+.hall-bar > i { display: block; height: 100%; background: var(--ink-12); }
+.hall-bar.is-top > i, .hall-row.is-me .hall-bar > i { background: var(--accent); }
+.hall-sub { font-size: 11px; color: var(--ink-45); margin-top: 4px; }
+.hall-score { flex: 0 0 auto; text-align: right; font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink-100); font-variant-numeric: tabular-nums; letter-spacing: -0.01em; }
+.hall-score span { font-family: var(--font-body); font-size: 11px; font-weight: 400; color: var(--ink-45); margin-left: 4px; }
+.hall-mine { display: flex; align-items: center; gap: 12px; padding: 12px 16px; margin-bottom: 16px; background: var(--bg-input); border: 1px solid var(--ink-12); border-radius: 12px; }
+.hall-mine__label { font-size: 12px; color: var(--ink-45); }
+.hall-mine__score { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--ink-100); font-variant-numeric: tabular-nums; }
 @media (min-width: 768px) {
   .auth-card { max-width: 900px; min-height: 560px; }
   .auth-aside { display: flex; flex-direction: column; justify-content: center; width: 42%; padding: 40px; background: var(--accent-dark); color: #f3ece0; position: relative; }
@@ -9306,8 +9331,8 @@ function renderLogin(tab) {
             ${(()=>{ const t0=window._suType||'personal'; const cat=(t0==='student'||t0==='owner')?'org':'personal'; return `
             <div class="auth-lbl">${TT('가입 유형','Account type')}</div>
             <div style="display:flex;gap:8px;margin-bottom:14px;">
-              <button type="button" onclick="window._suType='personal';renderLogin('signup')" class="auth-seg${cat==='personal'?' is-on':''}">${_ic('user',16)}${TT('개인','Personal')}</button>
-              <button type="button" onclick="window._suType='student';renderLogin('signup')" class="auth-seg${cat==='org'?' is-on':''}">${_ic('users',16)}${TT('단체','Organization')}</button>
+              <button type="button" onclick="window._suType='personal';renderLogin('signup')" class="seg${cat==='personal'?' is-on':''}">${_ic('user',16)}${TT('개인','Personal')}</button>
+              <button type="button" onclick="window._suType='student';renderLogin('signup')" class="seg${cat==='org'?' is-on':''}">${_ic('users',16)}${TT('단체','Organization')}</button>
             </div>
             ${cat==='org'?`
               <div class="auth-lbl">${TT('역할','Role')}</div>
@@ -13336,7 +13361,7 @@ async function renderStats(root, dock) {
   root.innerHTML = `<div class="scr scr-wide" style="padding-bottom:90px;padding-top:50px;">
     <div style="display:flex;align-items:center;gap:11px;margin-bottom:10px">
       <img src="https://imvoca.app/2.png" style="width:40px;height:40px;object-fit:contain;border-radius:11px;">
-      <div style="font-family:var(--font-serif-ko);font-weight:600;letter-spacing:-0.02em;font-size:26px;color:var(--ink-100);">🏆 ${TT('명예의 전당','Hall of Fame')}</div>
+      <div style="font-family:var(--font-serif-ko);font-weight:600;letter-spacing:-0.02em;font-size:26px;color:var(--ink-100);">${TT('명예의 전당','Hall of Fame')}</div>
     </div>
     <div id="hall-tabs" style="display:flex;gap:6px;margin-bottom:8px;"></div>
     <div id="hall-periods" style="display:flex;gap:6px;margin-bottom:10px;"></div>
@@ -13399,7 +13424,7 @@ function renderHallTabs() {
   if (!tabs.some(t=>t[0]===window._hallTab)) window._hallTab = tabs[0][0];
   tabsEl.innerHTML = tabs.length>1 ? tabs.map(([key,label]) => {
     const active = window._hallTab === key;
-    return `<button onclick="window._hallTab='${key}';window._hallPage=1;renderHallTabs();renderHallBody();" style="flex:1;padding:9px 8px;border:1.5px solid ${active?'var(--accent)':'var(--ink-12)'};background:${active?'var(--gold-bg)':'var(--bg-input)'};border-radius:10px;font-family:var(--font-body);font-size:13px;font-weight:${active?700:500};color:var(--ink-100);cursor:pointer;">${label}</button>`;
+    return `<button type="button" class="seg${active?' is-on':''}" onclick="window._hallTab='${key}';window._hallPage=1;renderHallTabs();renderHallBody();" aria-pressed="${active?'true':'false'}">${label}</button>`;
   }).join('') : '';
   // 기간 선택: 월별 / 연도별 / 전체 누적 (월별 뷰가 있을 때만)
   const pEl = document.getElementById('hall-periods');
@@ -13410,7 +13435,7 @@ function renderHallTabs() {
       const ps = [['month', TT('월별','Monthly')], ['year', TT('연도별','Yearly')], ['all', TT('전체 누적','All-time')]];
       pEl.innerHTML = ps.map(([k,l]) => {
         const a = window._hallPeriod === k;
-        return `<button onclick="window._hallPeriod='${k}';window._hallPage=1;renderHallTabs();renderHallBody();" style="flex:1;padding:7px 6px;border:1px solid ${a?'var(--accent)':'var(--ink-12)'};background:${a?'var(--accent)':'transparent'};color:${a?'#fff':'var(--ink-60)'};border-radius:99px;font-family:var(--font-body);font-size:12px;font-weight:${a?700:500};cursor:pointer;">${l}</button>`;
+        return `<button type="button" class="seg seg--sm${a?' is-on':''}" onclick="window._hallPeriod='${k}';window._hallPage=1;renderHallTabs();renderHallBody();" aria-pressed="${a?'true':'false'}">${l}</button>`;
       }).join('');
     }
   }
@@ -13497,7 +13522,6 @@ function renderHallBody() {
   const ko = userNativeLang==='ko';
   const el = document.getElementById('hall-inner');
   if (!el) return;
-  const medals = ['🥇','🥈','🥉'];
   const PER = 10, MAXR = 100;
   const tab = window._hallTab;
 
@@ -13516,7 +13540,7 @@ function renderHallBody() {
         }
       });
       list = Object.keys(orgMap).filter(id=>orgMap[id].score>0)
-        .map(id=>({ name:'🏫 '+( window._hallOrgNames[id]||(TT('단체','Org'))), _score:orgMap[id].score, sub:`👥 ${orgMap[id].count}${TT('명','')}`, mine: id===userOrgId }))
+        .map(id=>({ name:(window._hallOrgNames[id]||(TT('단체','Org'))), _score:orgMap[id].score, sub:TX(`{v0}명`,`{v0} members`,{v0:orgMap[id].count}), mine: id===userOrgId }))
         .sort((a,b)=>b._score-a._score).slice(0,MAXR);
     } else if (tab === 'members') {
       list = all.filter(m=>m.org_id===userOrgId && m.org_status==='approved' && _hallCounts(m.org_role))
@@ -13545,7 +13569,7 @@ function renderHallBody() {
       let d = '';
       if (period==='month') d = u.lastBy[selM]||'';
       else Object.keys(u.lastBy).forEach(mm=>{ if(mm.slice(0,4)===selY && u.lastBy[mm]>d) d=u.lastBy[mm]; });
-      return d ? ('📅 '+fmtScoreDate(d+'T00:00:00')) : '';
+      return d ? fmtScoreDate(d+'T00:00:00') : '';
     };
     if (tab === 'team') {
       const orgMap = {};
@@ -13557,7 +13581,7 @@ function renderHallBody() {
         }
       });
       list = Object.keys(orgMap).filter(id=>orgMap[id].score>0)
-        .map(id=>({ name:'🏫 '+( window._hallOrgNames[id]||(TT('단체','Org'))), _score:orgMap[id].score, sub:`👥 ${orgMap[id].count}${TT('명','')}`, mine: id===userOrgId }))
+        .map(id=>({ name:(window._hallOrgNames[id]||(TT('단체','Org'))), _score:orgMap[id].score, sub:TX(`{v0}명`,`{v0} members`,{v0:orgMap[id].count}), mine: id===userOrgId }))
         .sort((a,b)=>b._score-a._score).slice(0,MAXR);
     } else if (tab === 'members') {
       list = users.filter(u=>u.org_id===userOrgId && u.org_status==='approved' && _hallCounts(u.org_role))
@@ -13577,9 +13601,9 @@ function renderHallBody() {
       : p==='month' ? (TX(`{v1}월 기록이 아직 없어요`,`No records in {v0} yet`,{v0:(_selM),v1:(+_selM.slice(5,7))}))
       : (TX(`{v0}년 기록이 아직 없어요`,`No records in {v0} yet`,{v0:(_selY)}));
     el.innerHTML = `<div style="text-align:center;padding:60px 20px;">
-      <div style="font-size:48px;margin-bottom:16px;">🏆</div>
+      <div style="color:var(--ink-40);margin-bottom:16px;display:flex;justify-content:center;">${_ic('trophy',32)}</div>
       <div style="font-size:15px;color:var(--ink-60);">${emptyTitle}</div>
-      <div style="font-size:13px;color:var(--ink-40);margin-top:8px;">${TT('단어를 외우거나 복습하면 순위에 올라가요!','Study or review to appear!')}</div>
+      <div style="font-size:13px;color:var(--ink-45);margin-top:8px;">${TT('단어를 외우거나 복습하면 순위에 올라가요','Study or review to appear')}</div>
     </div>`;
     return;
   }
@@ -13592,29 +13616,32 @@ function renderHallBody() {
   const startI = (page-1)*PER;
   const pageItems = list.slice(startI, startI+PER);
 
+  // 이 목록을 정렬하는 값(점수)이 11px --ink-40 으로 행에서 가장 안 보였다.
+  // 순위표가 해야 할 일은 한눈에 판세를 읽는 것이다 — 점수를 행의 figure 로
+  // 올리고 1위 대비 막대를 같이 그린다. 화면에 이미 있는 값이다.
+  const topScore = list.length ? (list[0]._score || 0) : 0;
+  const barPct = v => topScore > 0 ? Math.max(3, Math.round((v / topScore) * 100)) : 0;
+
   const myCard = (myIdx>=0) ? `
-    <div style="background:var(--gold-bg);border:1px solid var(--accent);border-radius:12px;padding:12px 16px;margin-bottom:14px;display:flex;align-items:center;gap:10px;">
-      <div style="font-size:20px;">${myIdx<3?medals[myIdx]:(myIdx+1)+(TT('위',''))}</div>
+    <div class="hall-mine">
+      <div class="hall-rank is-top">${myIdx+1}</div>
       <div>
-        <div style="font-size:13px;font-weight:700;color:var(--accent);">${tab==='team'?(TT('우리 단체','My Team')):(TT('내 순위','My Rank'))}</div>
-        <div style="font-size:12px;color:var(--ink-60);">⚡ ${list[myIdx]._score}${TT('점','pts')}</div>
+        <div class="hall-mine__label">${tab==='team'?(TT('우리 단체','My Team')):(TT('내 순위','My Rank'))}</div>
+        <div class="hall-mine__score">${TX(`{v0}점`,`{v0} pts`,{v0:list[myIdx]._score})}</div>
       </div>
     </div>` : '';
 
   const rows = pageItems.map((m,idx) => {
     const rank = startI + idx;
     return `
-    <div style="display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--ink-07);${m.mine?'background:var(--gold-bg);':''}">
-      <div style="font-size:${rank<3?'22px':'14px'};width:32px;text-align:center;font-weight:700;color:${rank<3?'inherit':'var(--ink-40)'};">${rank<3?medals[rank]:rank+1}</div>
-      <div style="flex:1;min-width:0;">
-        <div style="font-size:14px;font-weight:${m.mine?'700':'500'};color:var(--ink-100);display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-          ${esc(m.name)}
-          ${m.org?`<span style="font-size:9.5px;font-weight:600;color:var(--ink-45);background:var(--ink-05);border:1px solid var(--ink-07);border-radius:99px;padding:1px 7px;white-space:nowrap;">🏫 ${esc(m.org)}</span>`:''}
-          ${m.mine?`<span style="font-size:10px;background:var(--accent-fill);color:var(--on-accent);border-radius:99px;padding:1px 6px;">${tab==='team'?(TT('우리','Mine')):(TT('나','Me'))}</span>`:''}
-        </div>
-        <div style="font-size:11px;color:var(--ink-40);margin-top:2px;">⚡ ${m._score}${TT('점','pts')}${m.sub?' · '+m.sub:''}</div>
+    <div class="hall-row${m.mine?' is-me':''}">
+      <div class="hall-rank${rank<3?' is-top':''}">${rank+1}</div>
+      <div class="hall-main">
+        <div class="hall-name">${esc(m.name)}${m.org?`<span class="hall-org">${esc(m.org)}</span>`:''}${m.mine?`<span class="hall-me">${tab==='team'?(TT('우리','Mine')):(TT('나','Me'))}</span>`:''}</div>
+        <div class="hall-bar${rank<3?' is-top':''}"><i style="width:${barPct(m._score)}%"></i></div>
+        ${m.sub?`<div class="hall-sub">${esc(m.sub)}</div>`:''}
       </div>
-      <div style="text-align:right;flex-shrink:0;">${rank===0?'<div style="font-size:20px;">👑</div>':''}</div>
+      <div class="hall-score">${m._score}<span>${TT('점','pts')}</span></div>
     </div>`;
   }).join('');
 
