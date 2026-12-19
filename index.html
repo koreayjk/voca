@@ -473,7 +473,7 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 }
 .btn:active { filter: brightness(0.88); transform: scale(0.98); transition: transform 0.05s, filter 0.05s; }
 .ox-btn:active { filter: brightness(0.85); transform: scale(0.96); transition: transform 0.05s, filter 0.05s; }
-.btn { width: 100%; padding: 15px 14px; border-radius: 13px; font-family: var(--font-body); font-weight: 600; font-size: 15px; cursor: pointer; border: none; text-align: center; letter-spacing: -0.01em; transition: transform .12s ease, box-shadow .18s ease, filter .12s ease; }
+.btn { width: 100%; padding: 15px 14px; border-radius: 13px; font-family: var(--font-body); font-weight: 600; font-size: 15px; cursor: pointer; border: none; text-align: center; letter-spacing: -0.01em; display: inline-flex; align-items: center; justify-content: center; gap: 8px; transition: transform .12s ease, box-shadow .18s ease, filter .12s ease; }
 .btn-solid { background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0) 60%), var(--accent-fill); color: var(--on-accent); box-shadow: 0 2px 6px rgba(15,34,56,0.18), 0 10px 22px rgba(15,34,56,0.18); }
 @media (hover: hover) and (pointer: fine) { .btn-solid:hover { box-shadow: 0 3px 8px rgba(15,34,56,0.22), 0 14px 30px rgba(15,34,56,0.22); transform: translateY(-1px); } }
 .btn-outline { background: var(--bg-card); color: var(--ink-100); border: 1.5px solid var(--ink-12); box-shadow: var(--shadow-sm); }
@@ -695,12 +695,28 @@ button:active, .dock__btn:active, .book-tile:active, .scope-card:active, .list-r
 @keyframes imvocaPulse { 0%,100% { transform: scale(1); opacity: 0.85; } 50% { transform: scale(1.08); opacity: 1; } }
 .chip-wrap { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .chip { font-size: 11px; padding: 5px 10px; border-radius: 99px; border: 1px solid var(--ink-12); color: var(--ink-100); background: var(--bg-card); }
-.word-item { padding: 10px 0; border-bottom: 1px solid var(--ink-07); }
+.word-item { padding: 12px 0; border-bottom: 1px solid var(--ink-07); }
 .word-item:last-child { border-bottom: none; }
-.word-item__en { font-weight: 600; font-size: 16px; color: var(--ink-100); }
-.word-item__base { font-size: 11px; color: var(--ink-60); margin-top: 2px; }
-.word-item__ctx { font-size: 11px; color: var(--ink-100); margin-top: 2px; }
-.word-item__ctx em { font-style: normal; background: var(--gold-bg); padding: 0 2px; }
+.word-item__en { font-family: var(--font-display); font-weight: 600; font-size: 18px; color: var(--ink-100); letter-spacing: -0.01em; }
+.word-item__base { font-size: 13px; line-height: 1.6; color: var(--ink-60); margin-top: 4px; word-break: keep-all; }
+.wi-head { display: flex; align-items: center; gap: 8px; }
+/* 아이콘이 단어 바로 옆에 있어서 단어 길이마다 위치가 달랐다 — 한 열로 모은다 */
+.wi-acts { display: flex; align-items: center; gap: 4px; margin-left: auto; flex-shrink: 0; }
+.wi-act { width: 32px; height: 32px; display: flex; align-items: center; justify-content: center; border: none; background: none; border-radius: 8px; color: var(--ink-45); cursor: pointer; transition: background .15s ease, color .15s ease; }
+.wi-act:hover { background: var(--ink-05); color: var(--ink-100); }
+.wi-act:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+.wi-act.is-on { color: var(--accent); }
+/* 한 Day 의 주 레벨과 다를 때만 — 그때가 정보가 되는 순간이다 */
+.wi-lv, .wi-use { font-size: 11px; color: var(--ink-45); white-space: nowrap; }
+/* 이 목록의 요점은 '사전 뜻 + 이 문장에서의 뜻'인데 그 구분이 묻혀 있었다.
+   둘이 다른 단어에서만 그 쌍을 드러낸다. 같은 단어의 행은 조용하다. */
+.wi-ctx { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; align-items: baseline; margin-top: 8px; padding: 12px; background: var(--bg-input); border: 1px solid var(--ink-07); border-radius: 10px; font-size: 13px; line-height: 1.5; word-break: keep-all; }
+.wi-ctx span { font-size: 11px; color: var(--ink-45); white-space: nowrap; }
+.wi-ctx s { color: var(--ink-45); }
+.wi-ctx em { font-style: normal; color: var(--accent); font-weight: 600; }
+.wi-sent { font-size: 13px; line-height: 1.6; color: var(--ink-45); margin-top: 4px; }
+.wi-more { margin-top: 4px; padding: 0; border: none; background: none; font-family: var(--font-body); font-size: 12px; color: var(--ink-45); cursor: pointer; text-decoration: underline; text-underline-offset: 3px; transition: color .15s ease; }
+.wi-more:hover { color: var(--ink-100); }
 .scope-card { border: 1.5px solid var(--ink-12); border-radius: 13px; padding: 15px; cursor: pointer; }
 .scope-card--on { border-color: var(--ink-100); border-width: 2px; padding: 14px; }
 .scope-card__head { display: flex; justify-content: space-between; align-items: center; }
@@ -1770,6 +1786,9 @@ const _ICONS = {
   volumeOff:'<path d="M11 4.7a.7.7 0 0 0-1.2-.5L6.4 7.6a1.4 1.4 0 0 1-1 .4H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.4a1.4 1.4 0 0 1 1 .4l3.4 3.4a.7.7 0 0 0 1.2-.5z"/><path d="m22 9-6 6M16 9l6 6"/>',
   check:    '<path d="M20 6 9 17l-5-5"/>',
   x:        '<path d="M18 6 6 18M6 6l12 12"/>',
+  eyeOff:   '<path d="M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68"/><path d="M6.61 6.61A13.5 13.5 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61"/><path d="M14.12 14.12a3 3 0 1 1-4.24-4.24"/><path d="m2 2 20 20"/>',
+  trash:    '<path d="M3 6h18M8 6V4a1 1 0 0 1 1-1h6a1 1 0 0 1 1 1v2"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M10 11v6M14 11v6"/>',
+  starFill: '<path d="M12 2.6l2.9 5.88 6.49.95-4.7 4.58 1.11 6.46L12 17.42l-5.8 3.05 1.1-6.46-4.69-4.58 6.49-.95z" fill="currentColor"/>',
   camera:   '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
   crosshair:'<circle cx="12" cy="12" r="10"/><path d="M22 12h-4M6 12H2M12 6V2M12 22v-4"/>',
   repeat:   '<path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/>',
@@ -10700,7 +10719,7 @@ function _usageBadge(w){
   };
   const label = L[u] || TT('특수 용법','special use');
   const tip = a.literal ? esc(TT('사전 뜻','Literally') + ': ' + a.literal) : '';
-  return `<span title="${tip}" style="font-size:10px;font-weight:700;color:#fff;background:#b03a2e;border-radius:99px;padding:2px 7px;white-space:nowrap;">💬 ${label}</span>`;
+  return `<span class="wi-use" title="${tip}">${label}</span>`;
 }
 // 목록·카드에 '원래 뜻은 이거였는데 여기선 다르게 쓰였다' 한 줄
 function _literalLine(w){
@@ -10726,7 +10745,7 @@ function renderWordAnalysis(a, bookId, pageNum, wordIdx) {
 
   // 닫힘: 간단한 토글 버튼만
   if (!open) {
-    return `<div style="margin-top:8px;"><button onclick="event.stopPropagation();toggleAnalysis('${bookId}','${pageNum}',${wordIdx})" style="background:var(--gold-bg);color:var(--accent);border:none;border-radius:99px;padding:5px 12px;font-size:11px;font-weight:700;cursor:pointer;">📖 ${TT('심화 분석 보기','See deep analysis')}</button></div>`;
+    return `<button type="button" class="wi-more" onclick="event.stopPropagation();toggleAnalysis('${bookId}','${pageNum}',${wordIdx})">${TT('심화 분석 보기','See deep analysis')}</button>`;
   }
 
   // 열림: 모든 내용 표시
@@ -11479,14 +11498,47 @@ function render() {
     root.innerHTML = `
       <div class="scr" style="padding-bottom:110px">
         <div class="topnav"><span class="topnav__back" onclick="back()">←</span><span class="topnav__title">${esc(book.title)} · ${book._official ? String(page.num) : ('Page '+page.num)}</span><span></span></div>
-        <div class="h-display h-xl" style="margin-top:14px">${page.words.length} words</div>
-        <div class="muted" style="font-size:11px;margin-top:4px">${page.words.some(w=>w.ctx)?TT('기본 뜻 + 문맥 뜻','Meaning + Context'):TT('기본 뜻','Meaning')}${(_hiddenStash[book.id]||[]).length?` · <span onclick="showHiddenWords('${jsq(book.id)}')" style="cursor:pointer;color:var(--accent);font-weight:700;">🙈 ${TX(`숨긴 단어 {v0}`,`Hidden {v0}`,{v0:(_hiddenStash[book.id]||[]).length})}</span>`:''}</div>
+        <div class="h-display h-xl" style="margin-top:16px">${TX(`{v0}단어`,`{v0} words`,{v0:page.words.length})}</div>
+        <div class="muted" style="font-size:12px;margin-top:4px">${(()=>{const c={};page.words.forEach(w=>{const l=w.level||'';if(l&&!/^\d+$/.test(l))c[l]=(c[l]||0)+1;});const m=Object.keys(c).sort((x,y)=>c[y]-c[x])[0];return m?`CEFR ${m} · `:'';})()}${page.words.some(w=>w.ctx)?TT('기본 뜻 + 문맥 뜻','Meaning + Context'):TT('기본 뜻','Meaning')}${(_hiddenStash[book.id]||[]).length?` · <span onclick="showHiddenWords('${jsq(book.id)}')" style="cursor:pointer;color:var(--accent);font-weight:700;">🙈 ${TX(`숨긴 단어 {v0}`,`Hidden {v0}`,{v0:(_hiddenStash[book.id]||[]).length})}</span>`:''}</div>
         <div class="scr-scroll" style="margin-top:12px">
-          ${page.words.map((w,wi)=>{const lc={'C2':'#7b2d8b','C1':'#c0392b','B2':'#e67e22','B1':'#2980b9','A2':'#27ae60','A1':'#95a5a6'};const lv=w.level||'';return `<div class="word-item"><div style="display:flex;align-items:center;gap:8px;"><div class="word-item__en" dir="auto">${esc(w.en)}</div>${(lv&&!/^\d+$/.test(lv))?`<span style="font-size:10px;font-weight:700;color:#fff;background:${lc[lv]||'#999'};border-radius:99px;padding:2px 7px;">CEFR ${lv}</span>`:''}${_usageBadge(w)}<button onclick="_playSmart('${jsq(w.en)}','${_audioUrl(w,'w')}')" style="background:none;border:none;cursor:pointer;font-size:16px;padding:0;">🔊</button><button onclick="toggleFavorite('${jsq(book.id)}','${jsq(page.num)}',${wi})" style="background:none;border:none;cursor:pointer;font-size:15px;padding:0;margin-left:auto;color:${isFav(book.id,page.num,w)?'#f39c12':'var(--ink-40)'};" title="${TT('즐겨찾기','Favorite')}">${isFav(book.id,page.num,w)?'⭐':'☆'}</button>${book._readonly ? (w.id?`<button onclick="hideWordForMe('${jsq(book.id)}','${jsq(page.num)}','${w.id}')" style="background:none;border:none;cursor:pointer;font-size:14px;padding:0;color:var(--ink-40);" title="${TT('아는 단어 — 나에게만 숨기기','I know this — hide for me')}">🙈</button>`:``) : `<button onclick="deletePageWord('${jsq(book.id)}','${jsq(page.num)}',${wi})" style="background:none;border:none;cursor:pointer;font-size:14px;padding:0;color:var(--ink-40);" title="${TT('단어 삭제','Delete word')}">🗑️</button>`}</div><div class="word-item__base">${esc(w.base)}</div>${w.ctx?`<div class="word-item__ctx">↳ <em>${esc(w.ctx)}</em></div>`:''}${_literalLine(w)}${w.sentence?`<div class="word-item__ctx" style="color:var(--ink-60);margin-top:3px;" dir="auto">📝 ${esc(w.sentence)}</div>`:''}${w.analysis?renderWordAnalysis(w.analysis, book.id, page.num, wi):''}</div>`;}).join('')}
+          ${(()=>{
+            // 같은 Day 안의 단어는 거의 다 같은 레벨이다(실측: 20개가 전부 A2).
+            // 그걸 20번 반복해 칠하면 화면에서 가장 밝은 것이 단어가 아니라
+            // 난이도 배지가 되고, 정작 아무 정보도 주지 않는다.
+            // → 주 레벨은 머리말에 한 번. 행에는 거기서 벗어날 때만 단다.
+            const lvCount = {};
+            page.words.forEach(w=>{ const l=w.level||''; if(l&&!/^\d+$/.test(l)) lvCount[l]=(lvCount[l]||0)+1; });
+            const mainLv = Object.keys(lvCount).sort((a,b)=>lvCount[b]-lvCount[a])[0] || '';
+            return page.words.map((w,wi)=>{
+              const lv = w.level||'';
+              const showLv = lv && !/^\d+$/.test(lv) && lv !== mainLv;
+              const fav = isFav(book.id,page.num,w);
+              const act = book._readonly
+                ? (w.id?`<button type="button" class="wi-act" onclick="hideWordForMe('${jsq(book.id)}','${jsq(page.num)}','${w.id}')" title="${TT('아는 단어 — 나에게만 숨기기','I know this — hide for me')}" aria-label="${TT('숨기기','Hide')}">${_ic('eyeOff',16)}</button>`:``)
+                : `<button type="button" class="wi-act" onclick="deletePageWord('${jsq(book.id)}','${jsq(page.num)}',${wi})" title="${TT('단어 삭제','Delete word')}" aria-label="${TT('삭제','Delete')}">${_ic('trash',16)}</button>`;
+              return `<div class="word-item">
+                <div class="wi-head">
+                  <div class="word-item__en" dir="auto">${esc(w.en)}</div>
+                  ${showLv?`<span class="wi-lv">CEFR ${lv}</span>`:''}
+                  ${_usageBadge(w)}
+                  <div class="wi-acts">
+                    <button type="button" class="wi-act" onclick="_playSmart('${jsq(w.en)}','${_audioUrl(w,'w')}')" aria-label="${t('pronounce')}">${_ic('volume',16)}</button>
+                    <button type="button" class="wi-act${fav?' is-on':''}" onclick="toggleFavorite('${jsq(book.id)}','${jsq(page.num)}',${wi})" title="${TT('즐겨찾기','Favorite')}" aria-pressed="${fav?'true':'false'}">${_ic(fav?'starFill':'star',16)}</button>
+                    ${act}
+                  </div>
+                </div>
+                ${w.ctx?'':`<div class="word-item__base">${esc(w.base)}</div>`}
+                ${w.ctx?`<div class="wi-ctx"><span>${TT('사전','Dictionary')}</span><s>${esc(w.base)}</s><span>${TT('이 문장에선','Here')}</span><em>${esc(w.ctx)}</em></div>`:''}
+                ${_literalLine(w)}
+                ${w.sentence?`<div class="wi-sent" dir="auto">${esc(w.sentence)}</div>`:''}
+                ${w.analysis?renderWordAnalysis(w.analysis, book.id, page.num, wi):''}
+              </div>`;
+            }).join('');
+          })()}
         </div>
         <div class="btn-fixed btn-fixed--row">
-          <button class="btn btn-solid" onclick="initStudy('${book.id}','page','${page.num}');push({name:'study-cards',bookId:'${book.id}',pageNum:'${page.num}',scope:'page'})">${TT('📚 암기 카드','📚 Study')}</button>
-          <button class="btn btn-outline" onclick="startQuiz('${book.id}','page','${page.num}')">${TT('🎯 테스트','🎯 Test')}${(_testScore[book.id+'|'+page.num]!=null)?` · ${_testScore[book.id+'|'+page.num]}%`:''}</button>
+          <button class="btn btn-solid" onclick="initStudy('${book.id}','page','${page.num}');push({name:'study-cards',bookId:'${book.id}',pageNum:'${page.num}',scope:'page'})">${_ic('library',16)}${TT('암기 카드','Study')}</button>
+          <button class="btn btn-outline" onclick="startQuiz('${book.id}','page','${page.num}')">${_ic('file',16)}${TT('테스트','Test')}${(_testScore[book.id+'|'+page.num]!=null)?` · ${_testScore[book.id+'|'+page.num]}%`:''}</button>
           ${(book._readonly || book._officialContent) ? '' : `<button class="btn btn-outline" onclick="push({name:'manual-add',bookId:'${book.id}',pageNum:'${page.num}'})">${TT('✏️ 직접 입력','✏️ Add')}</button>`}
         </div>
       </div>`;
