@@ -1472,3 +1472,31 @@ SHOT 5: THIS TIME THE BOOKMARK SITS DEEP NEAR THE BACK ... THE BOOKMARK HAS
 
 **표정도 같다.** `EUNJUNG IS WARM, RELAXED AND GENTLY AMUSED THROUGHOUT —
 she smiles softly and never looks worried, stern or serious.` 로 해결됐다.
+
+### ko-mark-01-fair 예약 (2026-12-21 21:00 KST)
+
+| id | 채널 | AI 표시 | 첫 댓글 |
+|---|---|---|---|
+| 477140773 | 인스타 릴스 | `isAiGenerated: true` | "안다고 생각하는 단어들" 목록 |
+| 477141057 | 유튜브 Shorts | `isAiGeneratedContent: true` | — |
+
+주간 리듬상 월요일이 한국어 신규라 요일이 맞는다. Free 월 20건 중 누적 6건.
+12-20 발행 2편과 하루를 띄웠다 — 이번엔 노출이 안 겹친다.
+
+### 참고: 무료 스캔 한도 (2026-12-21 확인)
+
+사용자 질문으로 코드를 확인했다. **하루 5장이 맞고, 월 60장 상한이 같이 있다.**
+
+```
+FREE_DAILY_LIMIT = 5,     FREE_MONTHLY_LIMIT = 60
+STUDENT_DAILY_LIMIT = 10, STUDENT_MONTHLY_LIMIT = 150
+PREMIUM_DAILY_LIMIT = 30, PREMIUM_MONTHLY_LIMIT = 300
+```
+
+`index.html:1104` 과 `supabase/functions/gemini-proxy/index.ts:24` **두 곳의 값이 일치한다.**
+서버가 권위적이고 클라이언트는 표시용이다. 둘이 어긋나면 한도가 깨지므로
+고칠 때는 반드시 같이 고친다 (코드 주석에도 그렇게 적혀 있다).
+
+> 하루 5장 × 30일 = 150장이지만 **월 60장에서 먼저 막힌다.** 캡션이나 영상에서
+> "하루 5장 무료"만 말하면 많이 쓰는 사용자가 월 중반에 막히고 속았다고 느낀다.
+> 마케팅 문구에 한도를 쓸 일이 있으면 **월 60장을 같이 적는다.**
