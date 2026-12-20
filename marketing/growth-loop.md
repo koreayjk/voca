@@ -1430,3 +1430,45 @@ AAC 인코딩이 인터샘플 피크를 더 밀어올리기 때문이다.
 > 간격 계획, 사용자 요청으로 당김). 같은 계정에서 3시간 간격이면 **서로 노출을
 > 나눠 가진다.** 드라마형(`ko-desk`) 대 데이터형(`ko-data`) 비교는 이번 건으로는
 > 깨끗하지 않다. 18:00 과 21:00 이라는 시간대 차이도 섞여 있다.
+
+### ko-mark-01-fair 재촬영 — 피드백 3건 전부 해결 (2026-12-20)
+
+사용자 지적으로 다시 찍었다. **75크레딧** 추가 (잔액 약 423 → 348).
+
+| 지적 | 1차 | 2차 |
+|---|---|---|
+| 엄마 얼굴이 너무 심각하다 | 무표정·걱정 | **내내 웃고 편안함** (분석 확인) |
+| 깨달음 멘트가 있으면 좋겠다 | 없음 | **0:18 "아! fair 가 공정한이 아니라 여기선 금발이란 뜻이었네!"** 웃으면서 |
+| 의미 카드가 짧다 | 2.4초 | **4.0초** |
+| (추가) 미러링 책갈피 | 안 움직임 | **앞쪽 3분의 1 → 책 중반 깊숙이.** 눈에 띄게 다름 |
+
+**책갈피가 제대로 움직여서 끝의 `어제는 180쪽` 자막을 뺐다.**
+그림이 말하면 글자가 필요 없다 — 원래 의도대로 돌아왔다.
+
+완성: 39.0초 (본편 30.16 + 의미 4.0 + 복습 2.0 + 엔드카드 2.8)
+라우드니스 **−14.9 LUFS · −1.7… 실측 −1.5 dBTP** — 목표에 정확히 맞음.
+
+#### 🔴 단어 뜻을 바로잡았다
+
+사용자가 "갈색"이라고 했는데 **`fair hair` 는 금발·밝은 색**이다. 갈색은 오히려
+반대쪽이다. 그대로 나갔으면 "갈색 머리를 fair 라고 한다"는 **틀린 영어 정보**가
+공개 계정에 올라갔을 것이다. 문장 구조는 사용자 말 그대로 두고 단어만 고쳤다.
+
+→ `영상-구조.md` 에 **"대본의 단어 뜻은 기억이 아니라 사전으로 매번 확인한다"** 를
+항목으로 넣었다. 단어 뜻을 파는 제품이라 여기가 제품 신뢰의 바닥이다.
+
+#### 재촬영으로 확인된 프롬프트 교훈
+
+1차에서 "같은 앵글, 책갈피는 더 뒤" 한 줄로는 책갈피가 안 움직였다.
+2차에서는 **두 샷을 각각 독립적으로 묘사하고 차이를 대문자로 두 번 강조**했더니 됐다.
+
+```
+SHOT 1: THE BOOKMARK IS NEAR THE FRONT OF THE BOOK, WITH ONLY ABOUT ONE THIRD
+        OF THE PAGES BEFORE IT AND A THICK BLOCK OF PAGES STILL AFTER IT.
+SHOT 5: THIS TIME THE BOOKMARK SITS DEEP NEAR THE BACK ... THE BOOKMARK HAS
+        CLEARLY AND OBVIOUSLY MOVED MUCH FURTHER THROUGH THE BOOK THAN IN
+        SHOT 1 — THIS DIFFERENCE MUST BE UNMISTAKABLE.
+```
+
+**표정도 같다.** `EUNJUNG IS WARM, RELAXED AND GENTLY AMUSED THROUGHOUT —
+she smiles softly and never looks worried, stern or serious.` 로 해결됐다.
