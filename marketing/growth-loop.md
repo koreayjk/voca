@@ -1399,3 +1399,34 @@ https://ziatqkjlafucqtwshhla.supabase.co/storage/v1/object/public/marketing/<파
 AAC 인코딩이 인터샘플 피크를 더 밀어올리기 때문이다.
 해결: `aresample=192000 → alimiter=0.72 → aresample=44100 → volume=-1.75dB`.
 **리미터만으로는 부족하고 마지막에 고정 게인 감쇄가 필요하다.**
+
+### 12-20 발행 4건 전부 성공 — 21:35 KST 확인
+
+| 시각 (한국) | 영상 | 채널 | 주소 |
+|---|---|---|---|
+| 18:00 | `ko-desk-01-still` | 인스타 릴스 | `instagram.com/reel/DhKiiBtgcsU/` |
+| 18:00 | `ko-desk-01-still` | 유튜브 Shorts | `youtube.com/shorts/vHDtvb_HyVM` |
+| 21:00 | `ko-data-01-read` | 인스타 릴스 | `instagram.com/reel/DhK27J2OhcW/` |
+| 21:00 | `ko-data-01-read` | 유튜브 Shorts | `youtube.com/shorts/aZFYKnj0oZQ` |
+
+유튜브 두 개 모두 HTTP 200. **네 건 다 사람 손 없이 올라갔다.**
+12-03 이후 17일 만의 발행이고, Metricool 자동 발행의 첫 완전 성공이다.
+
+### 조회수 — 아직 수집 전 (확인함, 추측 아님)
+
+`getAnalyticsDataByMetrics` 로 실제로 조회했다:
+`IGRE01`/`IGRE02`(릴스) **rowCount 0** · `YTVI01`(유튜브 영상) **rowCount 0** ·
+`IGEV37`(인스타 총 콘텐츠 수) 12-20 **0.0**.
+
+→ Metricool 이 아직 수집하지 않았다. 하루 한 번 수집하므로 12-21 에 다시 본다.
+**숫자가 0이라는 뜻이 아니라, 수집 자체가 안 됐다는 뜻이다.**
+
+### 가입 — 최근 12시간 0건
+
+소셜 귀속(`auto: instagram|youtube`)도 0. **판정 보류.**
+첫 편 발행 3시간 30분, 둘째 편 35분 경과 시점이다. 판단하기에 너무 이르다.
+
+> ⚠️ **판정할 때 감안할 것.** 두 편이 같은 날 3시간 간격으로 나갔다(원래는 이틀
+> 간격 계획, 사용자 요청으로 당김). 같은 계정에서 3시간 간격이면 **서로 노출을
+> 나눠 가진다.** 드라마형(`ko-desk`) 대 데이터형(`ko-data`) 비교는 이번 건으로는
+> 깨끗하지 않다. 18:00 과 21:00 이라는 시간대 차이도 섞여 있다.
