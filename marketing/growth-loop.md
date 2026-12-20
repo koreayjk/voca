@@ -1341,3 +1341,25 @@ https://ziatqkjlafucqtwshhla.supabase.co/storage/v1/object/public/marketing/<파
 > 18:00 과 21:00 이라는 시간대 차이도 같이 섞여 있다.
 
 확인 알람 두 개를 걸었다 — 18:35 (첫 편) · 21:35 (둘째 편 + 조회수).
+
+### 🟢 자동 발행 성공 — 17일 만에 (2026-12-20 18:35 KST 확인)
+
+**Metricool 자동 발행이 실제로 작동했다.** 사람 손이 하나도 안 들어갔다.
+
+| 채널 | 결과 | 주소 |
+|---|---|---|
+| 인스타 릴스 | **PUBLISHED** | `instagram.com/reel/DhKiiBtgcsU/` |
+| 유튜브 Shorts | **PUBLISHED** | `youtube.com/shorts/vHDtvb_HyVM` (HTTP 200 확인) |
+
+둘 다 `ko-desk-01-still`, 18:00 KST 발행. AI 생성 표시가 예약 단계에서 같이 들어갔다.
+21:00 KST 건(`ko-data-01-read`) 2개는 PENDING — 정상.
+
+> 🟢 **Free 플랜으로 확인하려던 두 가지 중 하나가 끝났다.**
+> ① 자동 발행이 되는가 → **된다.** 인스타 릴스가 알림 없이 올라갔다.
+> ② 조회수가 돌아오는가 → 아직. Metricool 은 하루 한 번 수집한다.
+
+### 가입 — 아직 0
+
+발행 35분 뒤 기준 오늘 가입 **0건**. 분모가 없으므로 **판정 보류**.
+소셜 귀속(`auto: instagram|youtube`)이 생기는지는 내일 다시 본다.
+35분은 판단하기에 너무 짧다 — 없다고 해서 안 된다는 뜻이 아니다.
