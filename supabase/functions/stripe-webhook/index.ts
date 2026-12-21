@@ -1,9 +1,14 @@
 // ============================================================
 // IM VOCA — stripe-webhook (결제 완료를 받아 적는 유일한 곳)
 //
-// 2026-12-21 신설. 이전까지 웹훅이 없어서 create-checkout 이 결제창은 띄워도
-// 결과를 아무도 받아 적지 않았다. orgs.billing_active 는 손으로 켠 값이었고,
-// 구독 취소·카드 실패가 반영되지 않았다.
+// ⚠️ 2026-12-21: 이 파일은 운영에 2026-05-25 부터 있던 웹훅을 덮어쓴 것이다.
+//    레포에 없길래 "없다"고 판단한 내 실수다. 옛 소스는 복구하지 못했다.
+//    아래 두 경로는 옛 동작을 되살린 것이다 — 특히 Payment Link 는 metadata 가
+//    없어서 이메일/고객ID 로 찾아야 한다. 이게 빠지면 결제가 반영되지 않는다.
+//
+// 개인 결제의 두 경로:
+//   (A) pricing.html → Stripe Payment Link (buy.stripe.com/...)  ← 실제로 쓰는 길
+//   (B) create-checkout { kind:'personal' }                       ← 나중에 붙일 길
 //
 // members.plan 은 _members_guard 가 지킨다 — service_role 만 바꿀 수 있고,
 // 가드 메시지가 "결제 웹훅 전용"이라고 적고 있다. 여기가 그 웹훅이다.
@@ -43,6 +48,15 @@ const ok = (body: unknown = { received: true }) =>
 
 const unixToIso = (s: number | null | undefined) =>
   s ? new Date(s * 1000).toISOString() : null
+
+/** Stripe 고객 ID 로 회원을 찾는다. Payment Link 구독에는 member_id 가 없다. */
+async function memberByCustomer(customer: string | { id: string } | null): Promise<string | null> {
+  const cid = typeof customer === 'string' ? customer : customer?.id
+  if (!cid) return null
+  const { data } = await supabase
+    .from('members').select('id').eq('stripe_customer_id', cid).limit(1)
+  return data?.[0]?.id ?? null
+}
 
 /** 등급 변경은 전부 여기를 지난다 — 감사 로그를 남기고 members 를 고친다 */
 async function setMemberPlan(
@@ -113,9 +127,24 @@ serve(async (req) => {
           return ok({ handled: 'org_checkout', org_id: orgId })
         }
 
-        // 개인 — create-checkout 이 metadata.type='personal' 과 member_id 를 넣어야 한다
-        const memberId = meta.member_id || s.client_reference_id
-        if (!memberId) throw new Error('personal checkout without member_id')
+        // 개인 — 두 경로가 있다. 둘 다 받아야 한다.
+        //  (A) pricing.html 의 Stripe Payment Link (buy.stripe.com/...)
+        //      → metadata 도 client_reference_id 도 없다. 이메일로 찾는 수밖에 없다.
+        //  (B) create-checkout { kind:'personal' } → member_id 를 넣어 보낸다.
+        let memberId = meta.member_id || s.client_reference_id || null
+
+        if (!memberId) {
+          const email = (s.customer_details?.email || s.customer_email || '').trim().toLowerCase()
+          if (!email) throw new Error('personal checkout: no member_id and no email')
+          const { data: found } = await supabase
+            .from('members').select('id').ilike('email', email).limit(2)
+          if (!found || found.length === 0) {
+            // 가입 전에 결제했거나 다른 이메일로 냈다. 돈은 들어왔으므로 조용히 넘기지 않는다.
+            throw new Error(`personal checkout: no member for email ${email}`)
+          }
+          if (found.length > 1) throw new Error(`personal checkout: email not unique ${email}`)
+          memberId = found[0].id
+        }
 
         let until: string | null = null
         let interval: string | null = null
@@ -144,8 +173,9 @@ serve(async (req) => {
           return ok({ handled: 'org_sub_updated', status: sub.status })
         }
 
-        const memberId = meta.member_id
-        if (!memberId) return ok({ skipped: 'no member_id in subscription metadata' })
+        // Payment Link 로 산 구독에는 member_id 가 없다. 고객 ID 로 찾는다.
+        const memberId = meta.member_id || await memberByCustomer(sub.customer)
+        if (!memberId) return ok({ skipped: 'no member for this subscription' })
         // 기간 끝을 미룬다. 실제로 내리는 것은 expire-premium 이 한다.
         await supabase.from('members').update({ premium_until: until }).eq('id', memberId)
         return ok({ handled: 'personal_sub_updated', until })
@@ -160,8 +190,8 @@ serve(async (req) => {
           await supabase.from('orgs').update({ billing_active: false }).eq('id', meta.org_id)
           return ok({ handled: 'org_sub_deleted' })
         }
-        const memberId = meta.member_id
-        if (!memberId) return ok({ skipped: 'no member_id' })
+        const memberId = meta.member_id || await memberByCustomer(sub.customer)
+        if (!memberId) return ok({ skipped: 'no member for this subscription' })
         // 이미 낸 기간까지는 쓰게 둔다. premium_until 이 지나면 expire-premium 이 내린다.
         await supabase.from('members').update({ premium_until: until }).eq('id', memberId)
         return ok({ handled: 'personal_sub_deleted', until })
