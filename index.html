@@ -13176,14 +13176,16 @@ async function deletePage(bookId, pageNum) {
 }
 
 async function openBillingPortal() {
-  const email = currentUser?.email;
-  if (!email) { toast(TT('로그인이 필요해요','Please log in')); return; }
+  if (!currentUser?.email || !_authToken) { toast(TT('로그인이 필요해요','Please log in')); return; }
   toast(TT('구독 관리 페이지 여는 중...','Opening...'));
   try {
     const res = await fetch(SB_URL + '/functions/v1/create-portal-session', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY },
-      body: JSON.stringify({ email })
+      // 이메일을 보내지 않는다 — 서버가 토큰에서 꺼낸다.
+      // 전에는 body 의 email 을 믿어서, 남의 이메일만 알면 그 사람의
+      // 결제 포털(청구서·카드·해지)이 열렸다. 2026-12-21 수정.
+      headers: { 'Content-Type': 'application/json', 'apikey': SB_KEY, 'Authorization': 'Bearer ' + _authToken },
+      body: JSON.stringify({})
     });
     const data = await res.json();
     if (data.url) {
