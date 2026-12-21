@@ -7,9 +7,11 @@
 //   만드는 것은 가드를 우회하는 것이다. 그래서 서비스 키를 가진 여기서 한다.
 //
 // 배포: supabase functions deploy expire-premium
-// env: SUPABASE_URL, SB_SERVICE_ROLE_KEY, EXPIRE_SECRET
+// env: SUPABASE_URL, SB_SERVICE_ROLE_KEY, CRON_SECRET 또는 EXPIRE_SECRET
 //
-// 호출: POST, 헤더 x-expire-secret: <EXPIRE_SECRET>
+// 호출: POST + 아래 둘 중 하나
+//   x-cron-secret:   <CRON_SECRET>    ← pg_cron 용. 이 레포의 다른 크론들과 같은 방식
+//   x-expire-secret: <EXPIRE_SECRET>  ← 손으로 돌릴 때(curl)
 //   하루 한 번이면 충분하다. 여러 번 돌아도 안전하다(이미 free 면 대상이 아니다).
 // ============================================================
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
@@ -32,11 +34,13 @@ serve(async (req) => {
   // 설정이 안 된 것과 값이 틀린 것을 구분해서 돌려준다.
   // 둘 다 403 이면 밖에서 "시크릿을 넣었는지" 를 확인할 방법이 없다.
   // 503 은 비밀을 흘리지 않는다 — 값이 아니라 '설정 여부'만 말한다.
-  const secret = Deno.env.get('EXPIRE_SECRET') ?? ''
-  if (!secret) return json({ error: 'not_configured' }, 503)
-  if (req.headers.get('x-expire-secret') !== secret) {
-    return json({ error: 'forbidden' }, 403)
-  }
+  const cronSecret   = Deno.env.get('CRON_SECRET') ?? ''
+  const expireSecret = Deno.env.get('EXPIRE_SECRET') ?? ''
+  if (!cronSecret && !expireSecret) return json({ error: 'not_configured' }, 503)
+
+  const viaCron   = !!cronSecret   && (req.headers.get('x-cron-secret') ?? '')   === cronSecret
+  const viaExpire = !!expireSecret && (req.headers.get('x-expire-secret') ?? '') === expireSecret
+  if (!viaCron && !viaExpire) return json({ error: 'forbidden' }, 403)
 
   // 1) 내릴 대상을 먼저 읽는다 — 로그에 무엇을 적을지 알아야 한다
   const nowIso = new Date().toISOString()
