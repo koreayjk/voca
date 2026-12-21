@@ -13,6 +13,11 @@
 //   x-cron-secret:   <CRON_SECRET>    ← pg_cron 용. 이 레포의 다른 크론들과 같은 방식
 //   x-expire-secret: <EXPIRE_SECRET>  ← 손으로 돌릴 때(curl)
 //   하루 한 번이면 충분하다. 여러 번 돌아도 안전하다(이미 free 면 대상이 아니다).
+//
+// 크론: pg_cron `expire-premium-daily` (0 0 * * * = 09:00 KST) 가 net.http_post 로 부른다.
+//   ⚠️ pg_cron 의 "Succeeded" 는 HTTP 결과가 아니라 요청을 큐에 넣는 데 성공했다는 뜻이다.
+//   실제 응답은 net._http_response 의 status_code 를 봐야 한다. 이걸 몰라서
+//   앞선 `expire-free-premiums` 가 매일 밤 실패하는 걸 아무도 몰랐다.
 // ============================================================
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
