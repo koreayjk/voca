@@ -8,6 +8,13 @@
 -- 적용: Supabase SQL Editor 에서 이 파일 전체 실행.
 --       ※ pg_cron 확장은 Dashboard → Database → Extensions 에서 'pg_cron' Enable 필요.
 -- 전제: assignments-schema.sql (voca_assignments, _voca_is_org_owner) 가 이미 있어야 함.
+--
+-- ⚠️ 2026-12-21: build_daily_reports() 는 이 파일과 **마이그레이션 양쪽**에 있다
+--    (20261221171235 build_daily_reports_with_book_id_cast). 둘이 같은 본문이어야 한다.
+--    프리뷰 브랜치는 빈 DB 에 마이그레이션만 재생하므로, 이 파일만 고치면
+--    프리뷰에는 반영되지 않는다. **함수를 고치면 마이그레이션도 같이 올린다.**
+--    처음에 "기존 정의를 카탈로그에서 읽어 치환"하는 마이그레이션을 넣었다가
+--    빈 DB 에서 'build_daily_reports not found' 로 실패했다 (PR #48).
 -- ============================================================
 
 -- 1) 복습 이벤트 시각: '오늘 복습했다' 판별용 (앱이 복습 완료 PATCH 때 기록) --------
