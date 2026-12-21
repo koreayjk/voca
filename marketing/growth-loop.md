@@ -1500,3 +1500,44 @@ PREMIUM_DAILY_LIMIT = 30, PREMIUM_MONTHLY_LIMIT = 300
 > 하루 5장 × 30일 = 150장이지만 **월 60장에서 먼저 막힌다.** 캡션이나 영상에서
 > "하루 5장 무료"만 말하면 많이 쓰는 사용자가 월 중반에 막히고 속았다고 느낀다.
 > 마케팅 문구에 한도를 쓸 일이 있으면 **월 60장을 같이 적는다.**
+
+### 결제 구멍 막음 — 완료 (2026-12-21)
+
+| | 전 | 후 |
+|---|---|---|
+| 만료됐는데 프리미엄인 사람 | **4명** (최대 171일) | **0명** |
+| 전체 프리미엄 | 12명 | 8명 |
+| 감사 로그 | 없음 | `members_plan_log` 4건 |
+
+`expire-premium` 을 한 번 돌려 정리했다. 되돌릴 근거(`from_plan`, 만료일)를
+먼저 남기고 내렸으므로 잘못 내려간 사람이 있으면 복구할 수 있다.
+
+#### 웹훅은 이제 동작한다
+
+`STRIPE_WEBHOOK_SECRET` 은 **2026-05-25 부터 이미 설정돼 있었다.**
+엔드포인트 `creative-dream` 도 Active 였다. 배선만 끊겨 있던 게 아니라
+**내 웹훅이 엔드포인트가 보내는 이벤트와 안 맞았던 것**이 문제였다.
+
+```
+엔드포인트가 보내는 것          내 웹훅 (수정 후)
+checkout.session.completed     ✓ 첫 결제 → 프리미엄 부여
+invoice.payment_succeeded      ✓ 갱신 → premium_until 연장   ← 이게 빠져 있었다
+customer.subscription.deleted  ✓ 해지 → 기간 끝까지 유지
+```
+
+`invoice.payment_succeeded` 를 무시하고 있었으면 **결제자가 첫 달 뒤에
+expire-premium 에 의해 무료로 내려갔을 것이다.** 돈은 계속 빠지고 기능은
+막히는 최악의 조합이다. 엔드포인트 화면을 직접 본 덕분에 잡았다.
+
+#### 남은 것
+
+- **매일 자동 실행** — Supabase Integrations → Cron 에서 `expire-premium` 을
+  건다. 지금은 수동 1회만 돌렸다. 안 걸면 만료가 다시 쌓인다
+- **`premium_until` 이 null 인 프리미엄 2명** — `expire-premium` 이 영원히
+  못 건드린다. 둘 다 수동 부여로 보이고, 그중 한 명은 `stripe_customer_id`
+  가 있다(스캔 47회). 앞으로는 해지 시 웹훅이 `premium_until` 을 채우므로
+  같은 상태가 새로 생기지는 않는다
+- `customer.subscription.updated` · `invoice.payment_failed` 는 엔드포인트가
+  아직 안 보낸다. 핸들러는 준비돼 있으니 켜면 바로 동작한다
+
+> `CRON_SECRET` 교체는 **사용자가 하지 않기로 했다**(2026-12-21). 다시 꺼내지 않는다.
