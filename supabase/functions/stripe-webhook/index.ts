@@ -19,11 +19,13 @@
 //
 // env: STRIPE_SECRET_KEY, STRIPE_WEBHOOK_SECRET, SUPABASE_URL, SB_SERVICE_ROLE_KEY
 //
-// Stripe 대시보드에서 보낼 이벤트:
-//   checkout.session.completed
-//   customer.subscription.updated
-//   customer.subscription.deleted
-//   invoice.payment_failed
+// Stripe 엔드포인트(creative-dream, API 2026-04-22.dahlia)가 실제로 보내는 이벤트:
+//   checkout.session.completed    첫 결제
+//   invoice.payment_succeeded     🔴 갱신 — premium_until 을 여기서 민다
+//   customer.subscription.deleted 해지
+// 켜면 더 좋은 것(지금은 안 보냄):
+//   customer.subscription.updated 요금제 변경
+//   invoice.payment_failed        카드 실패 기록
 // ============================================================
 import { serve } from 'https://deno.land/std@0.168.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2'
@@ -48,6 +50,13 @@ const ok = (body: unknown = { received: true }) =>
 
 const unixToIso = (s: number | null | undefined) =>
   s ? new Date(s * 1000).toISOString() : null
+
+// 구독의 기간 끝. Stripe 신 API(2025+)에서 current_period_end 가 subscription 에서
+// items 로 내려갔다. 이 엔드포인트는 2026-04-22.dahlia 를 쓰므로 양쪽을 다 본다.
+// 한쪽만 읽으면 갱신일이 null 이 되고, expire-premium 이 결제자를 내려버린다.
+function subPeriodEnd(sub: any): string | null {
+  return unixToIso(sub?.current_period_end ?? sub?.items?.data?.[0]?.current_period_end)
+}
 
 /** Stripe 고객 ID 로 회원을 찾는다. Payment Link 구독에는 member_id 가 없다. */
 async function memberByCustomer(customer: string | { id: string } | null): Promise<string | null> {
@@ -162,7 +171,7 @@ serve(async (req) => {
       case 'customer.subscription.updated': {
         const sub = event.data.object as Stripe.Subscription
         const meta = (sub.metadata ?? {}) as Record<string, string>
-        const until = unixToIso(sub.current_period_end)
+        const until = subPeriodEnd(sub)
 
         if (meta.type === 'org' && meta.org_id) {
           // 살아 있는 상태만 결제중으로 본다. past_due 는 카드 재시도 중이라 아직 끊지 않는다.
@@ -184,7 +193,7 @@ serve(async (req) => {
       case 'customer.subscription.deleted': {
         const sub = event.data.object as Stripe.Subscription
         const meta = (sub.metadata ?? {}) as Record<string, string>
-        const until = unixToIso(sub.current_period_end)
+        const until = subPeriodEnd(sub)
 
         if (meta.type === 'org' && meta.org_id) {
           await supabase.from('orgs').update({ billing_active: false }).eq('id', meta.org_id)
@@ -197,8 +206,46 @@ serve(async (req) => {
         return ok({ handled: 'personal_sub_deleted', until })
       }
 
+      case 'invoice.payment_succeeded': {
+        // 🔴 갱신 신호다. 이 엔드포인트가 실제로 구독 중인 이벤트이고,
+        //    이것으로 premium_until 을 매달 미뤄야 한다. 안 미루면 결제자가
+        //    첫 기간이 끝나는 날 expire-premium 에 의해 무료로 내려간다.
+        const inv = event.data.object as any
+        const subId = typeof inv.subscription === 'string'
+          ? inv.subscription
+          : (inv.subscription?.id ?? inv.parent?.subscription_details?.subscription ?? null)
+
+        // 기간 끝은 청구서 줄에 들어 있다. 구독을 다시 불러올 필요가 없다.
+        let until: string | null = unixToIso(inv.lines?.data?.[0]?.period?.end)
+        let orgId: string | null = null
+        let memberId: string | null = null
+
+        if (subId) {
+          const sub = await stripe.subscriptions.retrieve(subId) as any
+          until = until || subPeriodEnd(sub)
+          const m = (sub.metadata ?? {}) as Record<string, string>
+          if (m.type === 'org' && m.org_id) orgId = m.org_id
+          else memberId = m.member_id || null
+        }
+
+        if (orgId) {
+          await supabase.from('orgs')
+            .update({ billing_active: true, stripe_subscription_id: subId }).eq('id', orgId)
+          return ok({ handled: 'org_renewed', until })
+        }
+
+        memberId = memberId || await memberByCustomer(inv.customer)
+        if (!memberId) return ok({ skipped: 'renewal: no member for this customer' })
+
+        // 결제가 됐으니 등급도 확실히 올려 둔다(해지 후 재결제 같은 경우).
+        await setMemberPlan(memberId, 'premium', 'stripe_renewal',
+          { invoice: inv.id, subscription: subId }, { premium_until: until })
+        return ok({ handled: 'personal_renewed', member_id: memberId, until })
+      }
+
       case 'invoice.payment_failed': {
         // 기록만 한다. 카드 재시도 기간이 있으므로 즉시 끊지 않는다.
+        // (이 엔드포인트는 현재 이 이벤트를 보내지 않는다. 켜면 로그가 남는다.)
         const inv = event.data.object as Stripe.Invoice
         console.warn('payment_failed', { invoice: inv.id, customer: inv.customer, amount: inv.amount_due })
         return ok({ handled: 'payment_failed_logged' })

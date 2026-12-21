@@ -94,7 +94,7 @@ begin
            bool_or(rr.user_id is not null) as started,
            bool_or(rr.completed)           as done
     from sa
-    left join rr on rr.user_id = sa.student_id and rr.book_id = sa.book_id
+    left join rr on rr.user_id = sa.student_id and rr.book_id = sa.book_id::text
                 and (sa.page_num is null or rr.page_num::text = sa.page_num)
     group by sa.student_id, sa.org_id, sa.assignment_id
   ),
@@ -124,7 +124,7 @@ begin
       count(*) filter (
         where not exists (
           select 1 from sa
-          where sa.student_id = s.student_id and sa.book_id = rr.book_id
+          where sa.student_id = s.student_id and sa.book_id::text = rr.book_id
             and (sa.page_num is null or rr.page_num::text = sa.page_num)
         )
       ) as personal_pages
