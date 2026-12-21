@@ -29,8 +29,12 @@ const json = (body: unknown, status = 200) =>
 serve(async (req) => {
   if (req.method !== 'POST') return json({ error: 'POST only' }, 405)
 
+  // 설정이 안 된 것과 값이 틀린 것을 구분해서 돌려준다.
+  // 둘 다 403 이면 밖에서 "시크릿을 넣었는지" 를 확인할 방법이 없다.
+  // 503 은 비밀을 흘리지 않는다 — 값이 아니라 '설정 여부'만 말한다.
   const secret = Deno.env.get('EXPIRE_SECRET') ?? ''
-  if (!secret || req.headers.get('x-expire-secret') !== secret) {
+  if (!secret) return json({ error: 'not_configured' }, 503)
+  if (req.headers.get('x-expire-secret') !== secret) {
     return json({ error: 'forbidden' }, 403)
   }
 
