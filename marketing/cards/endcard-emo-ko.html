@@ -4,13 +4,23 @@ html,body{width:720px;height:1280px;background:#0C1520}
 body{font-family:'Noto Sans KR',Inter,system-ui,sans-serif;
      display:flex;flex-direction:column;align-items:center;justify-content:center}
 img{width:136px;height:96px;object-fit:contain;margin-bottom:84px}
-.l1{font-size:46px;font-weight:700;color:#F3EEE3;margin-bottom:44px;letter-spacing:-.015em}
+.l1{font-size:46px;font-weight:700;color:#F3EEE3;margin-bottom:44px;letter-spacing:-.015em;
+    word-break:keep-all;text-align:center;max-width:620px;line-height:1.35}
 .ad{font-size:58px;font-weight:800;color:#E8C87A;margin-bottom:22px;letter-spacing:-.01em;
     font-family:Inter,system-ui,sans-serif}
 .sm{font-size:26px;font-weight:600;color:#7F93AE;letter-spacing:.04em}
 </style></head><body>
 <img src="logo.png">
-<div class="l1">엄마가 해줄 수 있는 게 생겼다.</div>
-<div class="ad">imvoca.app/ig</div>
+<div class="l1" id="l1"></div>
+<div class="ad" id="ad"></div>
 <div class="sm">무료 · 광고 없음</div>
+<script>
+// ?ch=ig|ige|yt|tt|fb  — 채널마다 주소를 다르게 렌더한다. 안 하면 집계가 섞인다.
+// ?l1=<문구>          — 영상마다 바꾼다. 비워두면 기존 기본값.
+var q = new URLSearchParams(location.search);
+var ch = q.get('ch') || 'ig';
+document.getElementById('ad').textContent = 'imvoca.app/' + ch;
+document.getElementById('l1').textContent =
+  q.get('l1') || '엄마가 해줄 수 있는 게 생겼다.';
+</script>
 </body></html>

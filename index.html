@@ -5237,7 +5237,7 @@ function showUpgradePopup(scope) {
       <div style="display:flex;gap:8px;background:var(--bg-page);border-radius:14px;padding:10px;margin-bottom:14px;">
         ${tile('📷', TT('AI 스캔','AI scan'), TX(`하루 {v0}장`,`{v0} / day`,{v0:(PREMIUM_DAILY_LIMIT)}))}
         ${tile('⏱', TT('무료 대비','vs free'), TT('6배','6×'))}
-        ${_officialBooksForMe() ? tile('📚', TT('공식 단어장','Official books'), TT('무료에도 전권','free for all')) : tile('🔁', TT('복습 일정','Review plan'), TT('1·2·3·6·15·30일','1·2·3·6·15·30d'))}
+        ${tile('📄', TT('학습 리포트','Study report'), TT('기간별 · 인쇄 가능','by period · printable'))}
       </div>
       <div style="font-size:13px;color:var(--ink-60);margin-bottom:3px;"><b style="font-size:21px;color:var(--ink-100);">$3.99</b>/${TT('월','mo')} · ${TT('연간','yearly')} $39.99 (16%↓)</div>
       <div style="font-size:12px;color:var(--ok);font-weight:700;margin-bottom:16px;">${TT('커피 한 잔 값으로 한 달 — 하루 약 130원','That’s about $0.13 a day')}</div>
@@ -5711,6 +5711,29 @@ function _mrGo(studentId, studentName){
   if (_diffDays(f, t) > 400) { toast(TT('기간이 너무 길어요 (최대 400일)','Range too long (max 400 days)')); return; }
   document.getElementById('mr-overlay')?.remove();
   buildPeriodReport(studentId, studentName, f, t, _mrOrder);
+}
+
+// ── 개인 학습 리포트 (2026-12-21) ──────────────────────────────
+// 학원 전용이던 기간 리포트를 개인 프리미엄에도 연다.
+//
+// 왜: 공식 단어장을 2026-10 에 전원 개방한 뒤로 개인 프리미엄이 파는 것이
+// '스캔 6배' 하나뿐이다. 그런데 한 달에 30장 넘게 쓰는 사람이 전체에서 한 명이다
+// (무료 한도는 60장). 아무도 안 쓰는 6배를 팔고 있었다.
+// 학원이 $2.99 를 내는 진짜 이유는 스캔이 아니라 리포트다 — 결제 안내 문구에
+// 사용자가 직접 그렇게 적어 뒀다. 개인에게도 그 이유를 준다.
+//
+// 데이터는 그대로 쓴다: buildPeriodReport 는 voca_activity 를 user_id 로만
+// 조회하고, RLS 도 user_id = auth.uid() 로 본인 것을 허용한다. 학원 의존성이 없다.
+//
+// 무료에게도 메뉴를 보여준다. 있는 줄 몰라야 할 이유가 없고, 모르면 전환도 없다.
+function openMyReport(){
+  if (!currentUser) { toast(TT('로그인이 필요해요','Please log in')); return; }
+  if (userPlan !== 'premium' && !isOrgStudentActive() && !orgIsAdmin()) {
+    showUpgradePopup('report');
+    return;
+  }
+  const name = userName || (currentUser.email || '').split('@')[0] || TT('나','Me');
+  openMonthlyReport(currentUser.id, name);
 }
 
 async function buildPeriodReport(studentId, studentName, from, to, order){
@@ -7066,6 +7089,7 @@ function showMyMenu() {
         ${pushSupported() ? row('🔔', TT('복습 알림','Review Reminders'), "document.getElementById('my-modal').remove();showPushSettings()") : ''}
         ${row('🌐', TT('언어 설정','Language'), "document.getElementById('my-modal').remove();showLangSettings()")}
         ${row(isDark?'☀️':'🌙', isDark?(TT('라이트 모드','Light Mode')):(TT('다크 모드','Dark Mode')), "document.getElementById('my-modal').remove();toggleDarkMode()")}
+        ${row('📄', TT('학습 리포트','Study Report') + ((userPlan==='premium'||isOrgStudentActive()||orgIsAdmin()) ? '' : ' · ' + TT('프리미엄','Premium')), "document.getElementById('my-modal').remove();openMyReport()")}
         ${userPlan==='premium' && userStripeId && canShowBilling() ? row('💳', TT('구독 관리','Manage Subscription'), "document.getElementById('my-modal').remove();openBillingPortal()") : ''}
         ${_indComp() ? row('🎁', TT('구독 상태 · 결제 내역','Subscription · Invoices'), "document.getElementById('my-modal').remove();showPersonalBilling()") : ''}
         ${!userOrgId ? sec(TT('학원·단체','Academy')) + row('🏫', TT('우리 학원에 추천하기','Recommend to my academy'), "document.getElementById('my-modal').remove();showAcademyRecommend()") : ''}
