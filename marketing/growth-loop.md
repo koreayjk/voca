@@ -2032,3 +2032,57 @@ voca_daily_reports   12-21  130행   studied 15
 
 - 영상 제작: **불가** (잔액 25). 어차피 게이트도 닫혀 있고 인스타 두 계정도 제재 중
 - 크레딧 0짜리 작업(데이터형 변주·카드 교체·자막): 가능
+
+---
+
+# ✅ 2026-12-25 — 6문제 잠정 결과, 라이브에서 직접 확인
+
+배포 후 아무도 레벨테스트를 열지 않아(0건) 미검증 상태였다. Playwright 로 직접 풀었다.
+
+```
+asked 6 →  done=true · softStopped=true · lo=7 hi=9 → result Lv.9
+화면  "여기서 시작하세요 / Lv.9 / 중급 · B2 · 20일
+       6문제로 본 대략의 위치예요 / 6단어 중 2개를 놓쳤어요 / foreseeable · fabulous"
+버튼  [Lv.9 Day 1 바로 시작] [몇 문제 더 풀고 정확히 보기] [직접 고를게요]
+더풀기 → refining=true · done=false · 범위(7~9) 유지한 채 재개
+pageerror 0건
+```
+
+중간값 계산도 맞다: `lo=7, hi=9 → mid 8 → +1 → Lv.9`.
+DB 에도 `provisional_shown {lo:7, hi:9, lv:9, asked:6}` 가 그대로 찍혔다.
+
+## 가는 길에 알게 된 것 — 진입 경로
+
+```
+imvoca.app/        → /lp.html 로 보낸다 (게스트는 랜딩)
+imvoca.app/?lt=1   → 앱이 뜨고 레벨테스트가 열린다
+imvoca.app/ig      → ?lt=1&utm_source=instagram&utm_medium=bio   ← 바이오 링크 정상
+```
+
+처음에 `imvoca.app/` 로 테스트해서 "앱 전역이 전부 undefined, 앱이 죽었나" 하고
+한참 헤맸다. **게스트는 랜딩으로 보내진다.** 앱을 테스트하려면 `?lt=1` 이다.
+
+> ⚠️ 또 하나 내 테스트의 함정: `_lt` 는 `let` 이라 **script scope** 에 있고
+> `window._lt` 가 아니다. `window._lt` 로 읽으면 늘 undefined 라서
+> "앱이 깨졌다"로 오해했다. `isGuest` 는 `function` 선언이라 window 에 있다.
+
+## 🔴 내 봇 트래픽 — 1월 1일 판정에서 빼야 한다
+
+```
+2026-12-25 12:51:52 ~ 12:58:10 UTC   총 14건   context='social'
+  started 5 · first_q_shown 5 · abandoned_mid 1
+  provisional_shown 1 · refine_click 1 · blocked_no_translation 1
+```
+
+**`context` 가 `social` 이라 진짜 유입과 구분되지 않는다.** 12-16 에 "started 35 가
+내 봇이었다"로 한 번 당했는데, 이번에는 알고 찍었으니 시각을 남긴다.
+
+```sql
+-- 1월 1일 판정 때
+where kind='lt_funnel'
+  and not (created_at between '2026-12-25T12:51:00Z' and '2026-12-25T12:59:00Z')
+```
+
+> **다음부터는 라이브 검증 전에 `from` 을 바꿀 수 있는 진입점을 쓴다.**
+> `startLevelTest('bot-verify')` 를 직접 부르면 `context` 로 걸러낼 수 있는데,
+> 이번엔 `?lt=1` 자동 열기를 탔더니 `social` 로 박혔다.
