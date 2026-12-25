@@ -8608,6 +8608,28 @@ function _keepPickerScroll(fn){
 // 단어는 이미 받아둔 공식책 카탈로그에서 뽑으므로 추가 요청이 없다.
 const LT_PER_ROUND = 4;        // 한 레벨에서 묻는 단어 수
 const LT_PASS = 3;             // 이만큼 맞으면 '안다'
+
+// ── 비회원은 6문제에서 잠정 결과를 먼저 본다 (2026-12-24) ──────────
+// 30일 계측: 비회원 92명이 시작해 17명만 완주했다(18%). 그중 62명은 이벤트가
+// 아예 없다 — abandoned_mid 는 closeLevelTest 에서만 찍히는데 탭을 닫으면
+// 그 함수가 안 불린다. 즉 중간에 그냥 나갔다.
+// 이분탐색은 보통 9~16문항이다. 처음 온 사람에게 그건 큰 요구다.
+//
+// 그래서 6문제까지 풀면 **남은 범위의 가운데로 잠정 결과를 보여주고**,
+// 더 정확히 원하는 사람만 이어서 좁힌다.
+//
+// 🔴 **공짜가 아니다.** 시뮬레이션(marketing/tools-ltsim.js) 실측:
+//   끝까지     11.3문항 · 오차 0
+//   6문항/mid   6.9문항 · 평균오차 1.17레벨 · **28% 는 2레벨 이상 빗나간다**
+// 4문항을 아끼는 대신 네 명 중 한 명에게 틀린 레벨을 준다. 그래서
+//   (1) 화면에 "대략의 위치"라고 적고  (2) 더 풀 수 있는 버튼을 둔다.
+// 62명이 아무것도 못 받고 나가는 것보다는 낫다는 판단이지, 손해가 없다는
+// 뜻이 아니다. 일주일 뒤 provisional_shown·refine_click·add_click 으로 판정한다.
+//
+// 🔴 **회원에게는 적용하지 않는다.** 회원은 30일간 39명이 완주하고 24명이
+// 담기를 눌렀다 — 잘 돌고 있는 흐름을 건드릴 이유가 없고, 비회원에게만
+// 적용해야 "한 변수만 바뀐" 비교가 된다.
+const LT_SOFT_STOP = 6;        // 비회원에게 잠정 결과를 보여줄 문항 수
 let _lt = null;
 
 // ── 첫 라운드 단어 미리 받기 ────────────────────────────────────
@@ -8690,7 +8712,8 @@ async function openLevelTest(){
   _lt = { by, levels, lo: levels[0], hi: levels[levels.length-1], pool: [],
           q: [], at: 0, right: 0, asked: 0, missed: [], done: false, result: null,
           shown: false, openedAt: window._ltOpenedAt || Date.now(),
-          from: window._ltFrom || '?' };
+          from: window._ltFrom || '?',
+          softStopped: false, refining: false, sawResult: false };
   _ltRound();
 }
 // 받아온 레벨의 뜻을 오답 보기 풀에 보탠다
@@ -8706,6 +8729,18 @@ async function _ltRound(){
   const t = _lt;
   if (!t) return;
   if (t.lo >= t.hi) { _ltFinish(t.lo); return; }
+  // 비회원이 6문제를 넘겼으면 여기서 한 번 끊고 잠정 결과를 준다.
+  // '더 정확히'를 누르면 t.refining 이 서고 이어서 좁힌다.
+  if (!t.refining && isGuest() && t.asked >= LT_SOFT_STOP) {
+    t.softStopped = true;
+    // 하한(lo)을 쓰면 체계적으로 낮게 나온다 — lo 는 '여기까지는 안다'는
+    // 확인된 바닥이지 추정치가 아니다. 남은 범위의 가운데를 쓰면 오차가
+    // 가운데로 모인다. 시뮬레이션(tools-ltsim.js, 11실력×4000회):
+    //   6문항/lo   평균오차 1.43레벨 · ±1 이내 68%
+    //   6문항/mid  평균오차 1.17레벨 · ±1 이내 72%   ← 같은 문항수에 더 정확
+    _ltFinish(Math.floor((t.lo + t.hi) / 2));
+    return;
+  }
   const mid = Math.floor((t.lo + t.hi + 1) / 2);
   t.mid = mid;
   const row = t.by[mid];
@@ -8749,8 +8784,10 @@ function _ltFinish(level){
   const t = _lt;
   // 마지막으로 '안다' 고 판정된 레벨의 다음부터 시작 (전부 틀리면 Lv.1)
   const start = Math.min(level + (t.right >= LT_PASS || level > t.levels[0] ? 1 : 0), t.levels[t.levels.length-1]);
-  t.done = true; t.result = Math.max(t.levels[0], start);
-  _ltLog('finished', { lv: t.result, asked: t.asked });
+  t.done = true; t.sawResult = true; t.result = Math.max(t.levels[0], start);
+  // 잠정(6문제)인지 끝까지 간 것인지 구분해서 남긴다 — 다음 주 판정의 근거다.
+  _ltLog(t.softStopped ? 'provisional_shown' : 'finished',
+         { lv: t.result, asked: t.asked, lo: t.lo, hi: t.hi });
   _ltRender();
 }
 // 책등 열두 개 — 이 테스트의 진행 표시이자 이 앱만의 표식이다.
@@ -8780,14 +8817,20 @@ function _ltRender(){
          ${t.missed.length > 3 ? `<div class="lt-more">${TX(`외 {v0}개`,`and {v0} more`,{v0:t.missed.length-3})}</div>` : ''}
          <div style="height:24px;"></div>`
       : `<div class="lt-caption" style="margin:24px 0;">${TX(`물어본 {v0}단어를 모두 맞혔어요`,`You got all {v0} words right`,{v0:t.asked})}</div>`;
+    // 6문제로 끊은 결과는 범위가 아직 남아 있다. 정확하다고 말하지 않는다.
+    const approx = t.softStopped
+      ? `<div class="lt-caption" style="margin:4px 0 0;">${TX(`{v0}문제로 본 대략의 위치예요`,`A rough placement from {v0} questions`,{v0:t.asked})}</div>`
+      : '';
     box.innerHTML = `
       <div style="text-align:center;">
         <div style="font-family:var(--font-display);font-size:18px;font-weight:600;color:var(--ink-100);">${TT('여기서 시작하세요','Start here')}</div>
         <div style="font-family:var(--font-display);font-size:48px;font-weight:700;color:var(--accent);margin:8px 0 4px;letter-spacing:-0.02em;line-height:1.1;">Lv.${lv}</div>
         ${meta ? `<div class="lt-caption" style="margin:0;">${esc(meta)}</div>` : ''}
+        ${approx}
       </div>
       <div style="text-align:left;">${evidence}</div>
       <button class="btn btn-solid" style="padding:14px;font-size:14px;" onclick="_ltAdd(${lv})">${TX(`Lv.{v0} Day 1 바로 시작`,`Start Lv.{v0} Day 1`,{v0:(lv)})}</button>
+      ${t.softStopped ? `<button type="button" class="lt-quiet" onclick="_ltRefine()">${TT('몇 문제 더 풀고 정확히 보기','Answer a few more for an exact level')}</button>` : ''}
       <button type="button" class="lt-quiet" onclick="closeLevelTest()">${TT('직접 고를게요','I’ll choose myself')}</button>`;
     return;
   }
@@ -8840,6 +8883,14 @@ async function _ltResumePending(){
     return true;
   } catch(e){ return false; }
 }
+// 잠정 결과에서 '더 정확히' — 멈춘 지점부터 이분탐색을 이어서 좁힌다.
+// t.refining 을 세워 두면 소프트 스톱이 다시 걸리지 않는다.
+function _ltRefine(){
+  const t = _lt; if (!t) return;
+  _ltLog('refine_click', { lv: t.result, asked: t.asked });
+  t.refining = true; t.softStopped = false; t.done = false; t.result = null;
+  _ltRound().catch(e => console.warn('[level test]', e));
+}
 function _ltAdd(lv){
   const b = _ltBooks()[lv];
   _ltLog('add_click', { lv: lv, asked: (_lt && _lt.asked) || 0, found: !!b });
@@ -8860,7 +8911,9 @@ function closeLevelTest(reason){
   //   (reason==='added' : _ltAdd 가 부르는 정상 종료 — 따로 안 남긴다)
   try {
     if (_lt && reason !== 'added') {
-      if (_lt.done) _ltLog('declined_result', { lv: _lt.result, asked: _lt.asked });
+      // done 만 보면, 잠정 결과를 보고 '더 정확히'로 돌아간 사람이 닫을 때
+      // abandoned_mid 로 잘못 센다. 결과를 한 번이라도 봤으면 declined 다.
+      if (_lt.done || _lt.sawResult) _ltLog('declined_result', { lv: _lt.result, asked: _lt.asked, refining: !!_lt.refining });
       else _ltLog('abandoned_mid', {
         asked: _lt.asked,
         shown: !!_lt.shown,                       // false = 문제를 보기도 전에 닫았다(=기다리다 나갔다)
