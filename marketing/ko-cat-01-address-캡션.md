@@ -4,7 +4,7 @@
 
 | 파일 | 올릴 곳 | 엔드카드 | 상태 |
 |---|---|---|---|
-| `ko-cat-01-address-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 사용자 확인 대기 |
+| `ko-cat-01-address-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 예약됨: 2026-12-27 07:00 텍사스 (22:00 한국) |
 | `ko-cat-01-address-ig.mp4` | 인스타그램 `imvoca.app` | `imvoca.app/ig` | 제재 풀린 뒤 |
 
 손으로 올릴 때는 **AI 생성 표시를 직접 켠다.**
