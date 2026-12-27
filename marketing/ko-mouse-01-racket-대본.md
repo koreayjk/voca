@@ -1,4 +1,4 @@
-# ko-mouse-01-racket — 대본 (2026-12-26, 렌더 중 · job f59b8513-14f6-42fb-8ea7-c99238b7c9e8)
+# ko-mouse-01-racket — 대본 (2026-12-26, 완성)
 
 함정 단어 `racket`. **기준 영상(`ko-cat-01-address`) 틀 3호.**
 
