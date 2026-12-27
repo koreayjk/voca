@@ -2149,3 +2149,7 @@ where kind='lt_funnel'
 - **결말의 웃음을 소리로 만들었다.** 크래커 씹는 소리는 원본이 −34dB 로 작아서 20dB 키우고, 그 구간 음악을 1/3로 줄였다
 - 라켓 테에 상표처럼 보이는 무늬가 생겼다 → `delogo` 로 지웠다. 다음부터 프롬프트에 `NO logos or marks on the racket` 처럼 **물건 이름을 짚어서** 쓴다
 - 첫 화면 자막을 주인공 옆 빈자리에 왼쪽 정렬로 놓았다. 가운데 정렬이 늘 답은 아니다
+
+## 게시 확인
+
+- 2026-12-27 07:00 CT `ko-cat-01-address` → https://www.youtube.com/shorts/JLrLizjBENk (Metricool PUBLISHED)
