@@ -4,7 +4,7 @@
 
 | 파일 | 올릴 곳 | 엔드카드 | 상태 |
 |---|---|---|---|
-| `ko-bear-01-bear-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 예약: 2026-12-28 07:00 텍사스 (22:00 한국) |
+| `ko-bear-01-bear-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 게시됨 2026-12-28: https://www.youtube.com/shorts/Gy7eIuFr6tM |
 | `ko-bear-01-bear-ig.mp4` | 인스타그램 `imvoca.app` | `imvoca.app/ig` | 제재 풀린 뒤 |
 
 손으로 올릴 때는 **AI 생성 표시를 직접 켠다.**

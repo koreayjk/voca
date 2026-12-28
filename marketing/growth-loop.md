@@ -2153,3 +2153,4 @@ where kind='lt_funnel'
 ## 게시 확인
 
 - 2026-12-27 07:00 CT `ko-cat-01-address` → https://www.youtube.com/shorts/JLrLizjBENk (Metricool PUBLISHED)
+- 2026-12-28 07:00 CT `ko-bear-01-bear` → https://www.youtube.com/shorts/Gy7eIuFr6tM (Metricool PUBLISHED)
