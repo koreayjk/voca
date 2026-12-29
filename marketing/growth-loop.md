@@ -2155,6 +2155,7 @@ where kind='lt_funnel'
 
 - 2026-12-27 07:00 CT `ko-cat-01-address` → https://www.youtube.com/shorts/JLrLizjBENk (Metricool PUBLISHED)
 - 2026-12-28 07:00 CT `ko-bear-01-bear` → https://www.youtube.com/shorts/Gy7eIuFr6tM (Metricool PUBLISHED)
+- 2026-12-29 07:00 CT `ko-mouse-01-racket` → https://www.youtube.com/shorts/nmFTjbFcd_U (Metricool PUBLISHED)
 
 ---
 
