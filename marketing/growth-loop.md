@@ -2306,3 +2306,14 @@ Metricool 은 여전히 null 이지만 **공개 영상 페이지에 숫자가 �
 - 첫 화면은 고양이 얼굴을 피해 가슴 쪽에 자막을 놓았다
 - 3번 컷 대사 뒤에 2초를 남기라고 쓰니 "안 찾아봤다" 자막 자리가 충분했다
 - 조립을 `tools-edit/plates.sh` · `join.sh` 로 묶었다
+
+---
+
+# ⚠️ 2026-12-30 — Metricool 무료 계정, 유튜브 게시 월 4편 제한
+
+오리 편(12-30 07:00 CT) 게시 실패. Metricool 오류 원문:
+*"Due to high demand, Metricool Free accounts can temporarily publish 4 YouTube videos a month. Wait until the usual limit is back, or move to Starter or Advanced to publish more."*
+
+- 12월 게시 4편(12-26~29)으로 한도를 채웠다. **12-31 기사 편도 같은 이유로 실패할 것으로 본다**
+- 도움말은 무료 게시 수가 "매달 1일에 초기화"된다고 적는다(월 20편 한도 설명). 유튜브 4편 제한도 같은지는 적혀 있지 않다. 같다면 1-01~1-04 는 올라가고 1-05 부터 막힌다
+- 같은 글을 다시 예약해서 밀어 넣지 않는다. 게시 방법이 정해질 때까지 **새 편을 찍지 않는다** (쌓인 편: 오리·기사·자·문장·강아지·동공)
