@@ -4,7 +4,7 @@
 
 | 파일 | 올릴 곳 | 엔드카드 | 상태 |
 |---|---|---|---|
-| `ko-tabby-01-pupil-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 제작 중 (자리: 2027-01-04 07:00 텍사스) |
+| `ko-tabby-01-pupil-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 예약: 2027-01-04 07:00 텍사스 (22:00 한국) |
 | `ko-tabby-01-pupil-ig.mp4` | 인스타그램 `imvoca.app` | `imvoca.app/ig` | 제재 풀린 뒤 |
 
 손으로 올릴 때는 **AI 생성 표시를 직접 켠다.**
