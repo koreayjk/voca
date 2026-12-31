@@ -4,7 +4,7 @@
 
 | 파일 | 올릴 곳 | 엔드카드 | 상태 |
 |---|---|---|---|
-| `ko-knight-01-draw-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 예약: 2026-12-31 07:00 텍사스 (22:00 한국) |
+| `ko-knight-01-draw-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | ⚠️ 자동 게시 실패(Metricool 월 4편 제한). 직접 올리기 대기 |
 | `ko-knight-01-draw-ig.mp4` | 인스타그램 `imvoca.app` | `imvoca.app/ig` | 제재 풀린 뒤 |
 
 손으로 올릴 때는 **AI 생성 표시를 직접 켠다.**
