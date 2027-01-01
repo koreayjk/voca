@@ -2156,6 +2156,7 @@ where kind='lt_funnel'
 - 2026-12-27 07:00 CT `ko-cat-01-address` → https://www.youtube.com/shorts/JLrLizjBENk (Metricool PUBLISHED)
 - 2026-12-28 07:00 CT `ko-bear-01-bear` → https://www.youtube.com/shorts/Gy7eIuFr6tM (Metricool PUBLISHED)
 - 2026-12-29 07:00 CT `ko-mouse-01-racket` → https://www.youtube.com/shorts/nmFTjbFcd_U (Metricool PUBLISHED)
+- 2027-01-01 07:00 CT `ko-ruler-01-ruler` → https://www.youtube.com/shorts/43Rm52ZzboI (Metricool PUBLISHED). **월 4편 한도는 1월 1일에 풀렸다**
 
 ---
 
@@ -2319,3 +2320,20 @@ Metricool 은 여전히 null 이지만 **공개 영상 페이지에 숫자가 �
 - 같은 글을 다시 예약해서 밀어 넣지 않는다. 게시 방법이 정해질 때까지 **새 편을 찍지 않는다** (쌓인 편: 오리·기사·자·문장·강아지·동공)
 
 - **12-31 기사 편도 같은 오류로 실패** (확인 13:12 UTC). 1-01 자 편 결과로 한도가 달마다 풀리는지 알 수 있다
+
+---
+
+# 2027-01-01 — 두 가지 확인
+
+**유튜브 한도는 달마다 풀린다.** 1-01 자 편이 올라갔다. 1월 남은 자리는 3편이고, 1-02 문장 · 1-03 강아지 · 1-04 동공이 쓴다.
+1-05 부터는 2월 1일까지 Metricool 무료로 올릴 수 없다. 오리·기사 편은 직접 올리거나 다른 방법을 써야 한다.
+
+**레벨 테스트 6문제 변경(12-25) 판정: 보류.** 내 봇 시각(12-25 12:51~12:59 UTC) 제외.
+
+| | 시작 | 완주 | 비율 |
+|---|---|---|---|
+| 전 (12-10~12-24) | 73 | 40 | 55% |
+| 후 (12-25~01-01) | 7 | 4 | 57% |
+
+7명으로는 차이를 말할 수 없다. 전 구간에는 그 전 봇 기록이 섞였을 수도 있다. 시작이 30건 쌓이면 다시 본다.
+`provisional_shown`(6문제 잠정 결과)이 진짜 사용자에게서는 0건이다. 완주 4건이 어떤 길로 끝났는지 다음 판정 때 같이 본다.
