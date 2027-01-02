@@ -2157,6 +2157,7 @@ where kind='lt_funnel'
 - 2026-12-28 07:00 CT `ko-bear-01-bear` → https://www.youtube.com/shorts/Gy7eIuFr6tM (Metricool PUBLISHED)
 - 2026-12-29 07:00 CT `ko-mouse-01-racket` → https://www.youtube.com/shorts/nmFTjbFcd_U (Metricool PUBLISHED)
 - 2027-01-01 07:00 CT `ko-ruler-01-ruler` → https://www.youtube.com/shorts/43Rm52ZzboI (Metricool PUBLISHED). **월 4편 한도는 1월 1일에 풀렸다**
+- 2027-01-02 07:00 CT `ko-thief-01-sentence` → https://www.youtube.com/shorts/WX-bbHnYaoI (Metricool PUBLISHED)
 
 ---
 

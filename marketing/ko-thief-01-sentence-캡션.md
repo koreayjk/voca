@@ -4,7 +4,7 @@
 
 | 파일 | 올릴 곳 | 엔드카드 | 상태 |
 |---|---|---|---|
-| `ko-thief-01-sentence-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 예약: 2027-01-02 07:00 텍사스 (22:00 한국) |
+| `ko-thief-01-sentence-yt.mp4` | 유튜브 Shorts | `imvoca.app/yt` | 게시됨 2027-01-02: https://www.youtube.com/shorts/WX-bbHnYaoI |
 | `ko-thief-01-sentence-ig.mp4` | 인스타그램 `imvoca.app` | `imvoca.app/ig` | 제재 풀린 뒤 |
 
 손으로 올릴 때는 **AI 생성 표시를 직접 켠다.**
